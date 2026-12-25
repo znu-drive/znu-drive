@@ -515,29 +515,37 @@ function isViewer(req) {
 const LOGIN_PAGE = `<!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
 <title>درايف الميكاترونكس — دخول</title>
+<script>(function(){try{var t=localStorage.getItem('theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='dark'}})();</script>
 <style>
+:root{--bg:#12151d;--text:#e8eaf2;--muted:#a9b0c4;--glass:rgba(255,255,255,.07);--border:rgba(255,255,255,.16);--input:rgba(0,0,0,.25);--shadow:rgba(0,0,0,.45);color-scheme:dark}
+html[data-theme="light"]{--bg:#f4f1ea;--text:#2a2f3d;--muted:#626a7d;--glass:rgba(255,255,255,.62);--border:rgba(35,50,100,.16);--input:rgba(255,255,255,.75);--shadow:rgba(50,70,140,.3);color-scheme:light}
 *{box-sizing:border-box;font-family:system-ui,'Segoe UI',Tahoma,sans-serif}
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;color:#eef2ff;
-background:radial-gradient(900px 600px at 85% -10%,#3b2d8f55,transparent),radial-gradient(800px 500px at 0% 110%,#0e749055,transparent),#0b1020}
-.card{background:rgba(255,255,255,.07);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-border:1px solid rgba(255,255,255,.16);border-radius:24px;padding:36px 30px;width:min(92vw,380px);
-text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.45);animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;color:var(--text);transition:background-color .45s,color .45s;
+background:radial-gradient(900px 600px at 85% -10%,#7c6cff44,transparent),radial-gradient(800px 500px at 0% 110%,#0ea5b744,transparent),var(--bg)}
+.card{position:relative;background:var(--glass);transition:background-color .45s,border-color .45s;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+border:1px solid var(--border);border-radius:24px;padding:36px 30px;width:min(92vw,380px);
+text-align:center;box-shadow:0 24px 60px var(--shadow);animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
 @keyframes pop{from{opacity:0;transform:scale(.92) translateY(14px)}to{opacity:1;transform:none}}
 .icon{font-size:44px;animation:float 3s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-h1{font-size:22px;margin:10px 0 4px}p{color:#aab4d4;font-size:14px;margin:0 0 20px}
-input{width:100%;padding:13px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.2);
-background:rgba(0,0,0,.25);color:#fff;font-size:16px;text-align:center;outline:none;transition:.25s}
+h1{font-size:22px;margin:10px 0 4px}p{color:var(--muted);font-size:14px;margin:0 0 20px}
+input{width:100%;padding:13px 16px;border-radius:14px;border:1px solid var(--border);
+background:var(--input);color:var(--text);font-size:16px;text-align:center;outline:none;transition:.25s}
 input:focus{border-color:#7c6cff;box-shadow:0 0 0 4px #7c6cff33;transform:scale(1.02)}
 button{width:100%;margin-top:14px;padding:13px;border:0;border-radius:14px;cursor:pointer;
 background:linear-gradient(135deg,#7c6cff,#0ea5b7);color:#fff;font-size:16px;font-weight:700;transition:.2s}
 button:hover{transform:translateY(-2px);box-shadow:0 10px 24px #7c6cff55}
 button:active{transform:scale(.97)}
+.themebtn{position:absolute;top:14px;inset-inline-end:14px;width:42px;height:42px;margin:0;padding:0;border-radius:50%;
+background:var(--glass);border:1px solid var(--border);color:var(--text);font-size:19px;display:grid;place-items:center}
+.themebtn:hover{box-shadow:none}
 .err{color:#ff8fa3;font-size:14px;min-height:20px;margin-top:12px}
 .shake{animation:shake .4s}@keyframes shake{0%,100%{transform:none}25%{transform:translateX(7px)}75%{transform:translateX(-7px)}}
 </style></head><body>
 <div class="card" id="card">
+<button class="themebtn" id="themeBtn" aria-label="تبديل الوضع الليلي والنهاري" title="الوضع الليلي / النهاري"></button>
 <div class="icon">🔐</div>
 <h1>درايف الميكاترونكس</h1>
 <p>اكتب اسمك وكود الدخول عشان تشوف المواد والملفات</p>
@@ -549,7 +557,12 @@ button:active{transform:scale(.97)}
 <script>
 const pw=document.getElementById('pw'),nm=document.getElementById('nm'),err=document.getElementById('err'),card=document.getElementById('card');
 async function login(){
-  if(!nm.value.trim()){err.textContent='اكتب اسمك الأول';nm.focus();return;}
+  if(!nm.value.trim()){err.textContent='اكتب اسمك الأول';nm.focus();
+const themeBtn=document.getElementById('themeBtn');
+function paintTheme(){themeBtn.textContent=document.documentElement.dataset.theme==='light'?'🌙':'☀️'}
+themeBtn.onclick=function(){const next=document.documentElement.dataset.theme==='light'?'dark':'light';
+document.documentElement.dataset.theme=next;try{localStorage.setItem('theme',next)}catch(e){}paintTheme();};
+paintTheme();return;}
   const r=await fetch('/api/site/login',{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({name:nm.value.trim(),password:pw.value})});
   if(r.ok){location.href='/';}
@@ -559,6 +572,11 @@ document.getElementById('go').onclick=login;
 pw.addEventListener('keydown',e=>{if(e.key==='Enter')login();});
 nm.addEventListener('keydown',e=>{if(e.key==='Enter')pw.focus();});
 nm.focus();
+const themeBtn=document.getElementById('themeBtn');
+function paintTheme(){themeBtn.textContent=document.documentElement.dataset.theme==='light'?'🌙':'☀️'}
+themeBtn.onclick=function(){const next=document.documentElement.dataset.theme==='light'?'dark':'light';
+document.documentElement.dataset.theme=next;try{localStorage.setItem('theme',next)}catch(e){}paintTheme();};
+paintTheme();
 </script></body></html>`;
 
 // ---------- visitor log ----------
