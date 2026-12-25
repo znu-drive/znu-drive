@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>درايف الميكاترونكس | ZNU Drive</title>
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" id="themeColor" content="#12151d">
+<meta name="theme-color" id="themeColor" content="#241a1e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>(function(){try{var t=localStorage.getItem('theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='dark'}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0b1020; --glass:rgba(255,255,255,.07); --glass2:rgba(255,255,255,.12);
@@ -323,6 +323,91 @@ body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none;text-ren
   .search input{font-size:16px}
 }
 @media(max-width:430px){.grid{grid-template-columns:1fr}}
+
+/* ===== PCOS Insight style: one template, peach/coral, two fonts, airy ===== */
+:root{
+  --bg:#241a1e;--text:#f7ece7;--muted:#c9a9a0;
+  --glass:rgba(255,240,233,.06);--glass2:rgba(255,240,233,.11);
+  --border:rgba(255,183,158,.18);
+  --accent:#ff7a66;--accent2:#ffb59e;--radius:22px;
+  --header-bg:rgba(36,26,30,.84);--bottom-bg:rgba(36,26,30,.92);
+  --modal-bg:#2e2126;--overlay:rgba(24,14,17,.72);--toast-bg:#33252b;
+  --hero-from:#f7ece7;--shadow:rgba(20,8,10,.42);
+  --glow1:rgba(255,122,102,.20);--glow2:rgba(255,181,158,.13);--glow3:rgba(255,150,130,.06);
+  --tag-bg:rgba(255,122,102,.15);--tag-text:#ffc4b2;--tag-border:rgba(255,150,130,.32);
+  --input-bg:rgba(0,0,0,.28);
+}
+html[data-theme="light"]{
+  --bg:#fff6f0;--text:#3d2c2c;--muted:#8a6f68;
+  --glass:rgba(255,255,255,.72);--glass2:rgba(255,255,255,.95);
+  --border:rgba(217,120,100,.20);
+  --accent:#f26d57;--accent2:#ffb59e;
+  --header-bg:rgba(255,248,243,.86);--bottom-bg:rgba(255,248,243,.94);
+  --modal-bg:#fffaf6;--overlay:rgba(120,70,60,.32);--toast-bg:#fffaf6;
+  --hero-from:#3d2c2c;--shadow:rgba(190,120,100,.22);
+  --glow1:rgba(255,150,130,.30);--glow2:rgba(255,190,165,.34);--glow3:rgba(255,170,150,.14);
+  --tag-bg:rgba(242,109,87,.11);--tag-text:#c94f3d;--tag-border:rgba(242,109,87,.28);
+  --input-bg:rgba(255,255,255,.82);
+}
+body{font-family:'Tajawal',system-ui,sans-serif;font-size:16.5px;line-height:1.8}
+h1,h2,h3,.logo,.hero h1,.stat b,.mainnav button,.levelbar button,.bottomnav button{font-family:'Cairo','Tajawal',sans-serif}
+.bg{background:
+  radial-gradient(640px 420px at 88% -6%,var(--glow1),transparent 62%),
+  radial-gradient(720px 520px at 2% 108%,var(--glow2),transparent 62%),
+  radial-gradient(520px 360px at 52% 46%,var(--glow3),transparent 62%),var(--bg)}
+.bg::before,.bg::after{content:'';position:absolute;border-radius:50%;pointer-events:none}
+.bg::before{width:420px;height:420px;inset-inline-start:-160px;top:12%;
+  border:56px solid rgba(255,150,130,.10)}
+.bg::after{width:300px;height:300px;inset-inline-end:-110px;bottom:6%;
+  background:radial-gradient(circle,rgba(255,181,158,.16),transparent 68%);
+  box-shadow:-120px -180px 0 -70px rgba(255,150,130,.10),-420px 60px 0 -90px rgba(255,181,158,.10)}
+main{max-width:1120px;padding:34px 22px 88px}
+.hero{text-align:center;padding:44px 12px 8px}
+.hero h1{font-size:clamp(2rem,5.4vw,3.2rem);font-weight:900;letter-spacing:-.5px;
+  background:linear-gradient(92deg,var(--hero-from) 30%,var(--accent) 78%,var(--accent2));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:1.02rem;max-width:560px;margin:12px auto 0}
+.hero .stats{gap:14px;margin-top:26px}
+.stat{border-radius:18px;padding:14px 30px;min-width:128px}
+.stat b{font-size:1.5rem;background:none;color:var(--accent);-webkit-text-fill-color:var(--accent)}
+.stat span{font-size:.85rem}
+.filters{margin:30px 0 6px;gap:10px}
+.chip{padding:9px 20px;border-radius:999px}
+.chip.active,.levelbar button.active,.mainnav button.active,.btn.primary{
+  background:linear-gradient(135deg,var(--accent),#ff9478);color:#fff;border-color:transparent;
+  box-shadow:0 10px 26px rgba(242,109,87,.34)}
+.grid{gap:20px;margin-top:26px;grid-template-columns:repeat(auto-fill,minmax(262px,1fr))}
+.card{border-radius:22px}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 36px var(--shadow)}
+.card .art{height:96px}
+.card .art svg{filter:saturate(.72) brightness(1.06)}
+.card .art::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(160deg,rgba(255,181,158,.34),rgba(255,122,102,.14) 55%,transparent)}
+.card .art .code{background:rgba(61,35,32,.55);color:#ffe9e1;z-index:2}
+.card .body{padding:18px 20px 20px;gap:8px}
+.card h3{font-size:1.05rem;line-height:1.55}
+.card .about{font-size:.9rem;line-height:1.85}
+.tag,.tag.hours,.tag.files{background:var(--tag-bg);color:var(--tag-text);border-color:var(--tag-border)}
+.logo .ic{background:linear-gradient(135deg,var(--accent),#ff9478);color:#fff;border-radius:13px}
+.search input{border-radius:999px;padding:12px 44px 12px 18px}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(255,122,102,.20)}
+.row{border-radius:18px;padding:15px 18px}
+.list{gap:12px;margin-top:22px}
+.subjecthead{border-radius:22px;padding:20px 22px;gap:20px;margin-top:18px}
+.subjecthead .art{border-radius:16px;position:relative}
+.subjecthead h2{font-size:1.45rem}
+.modal .box{border-radius:26px}
+.iconbtn:hover{background:linear-gradient(135deg,var(--accent),#ff9478);color:#fff}
+.bottomnav button.active{background:linear-gradient(135deg,rgba(255,122,102,.34),rgba(255,181,158,.34));color:var(--text)}
+.ripple{background:radial-gradient(circle,rgba(255,255,255,.4) 0%,rgba(255,122,102,.22) 45%,transparent 70%)}
+footer{padding:28px 20px 40px}
+@media(max-width:760px){
+  main{padding:20px 16px 104px}
+  .hero{padding-top:24px}
+  .hero .stats{gap:10px}
+  .stat{min-width:104px;padding:12px 18px}
+  .grid{gap:14px}
+}
 </style>
 </head>
 <body>
@@ -445,7 +530,7 @@ const ICONS={
 const icon=n=>ICONS[n]||ICONS.file;
 const $=s=>document.querySelector(s);
 document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
-function paintThemeBtn(){const light=document.documentElement.dataset.theme==='light';const b=document.getElementById('themeBtn');if(b)b.innerHTML=icon(light?'moon':'sun');const m=document.getElementById('themeColor');if(m)m.content=light?'#f4f1ea':'#12151d'}
+function paintThemeBtn(){const light=document.documentElement.dataset.theme==='light';const b=document.getElementById('themeBtn');if(b)b.innerHTML=icon(light?'moon':'sun');const m=document.getElementById('themeColor');if(m)m.content=light?'#fff6f0':'#241a1e'}
 function toggleTheme(){const next=document.documentElement.dataset.theme==='light'?'dark':'light';
   document.documentElement.dataset.theme=next;try{localStorage.setItem('theme',next)}catch(e){}paintThemeBtn()}
 paintThemeBtn();

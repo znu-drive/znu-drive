@@ -517,26 +517,28 @@ const LOGIN_PAGE = `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
 <title>درايف الميكاترونكس — دخول</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <script>(function(){try{var t=localStorage.getItem('theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='dark'}})();</script>
 <style>
-:root{--bg:#12151d;--text:#e8eaf2;--muted:#a9b0c4;--glass:rgba(255,255,255,.07);--border:rgba(255,255,255,.16);--input:rgba(0,0,0,.25);--shadow:rgba(0,0,0,.45);color-scheme:dark}
-html[data-theme="light"]{--bg:#f4f1ea;--text:#2a2f3d;--muted:#626a7d;--glass:rgba(255,255,255,.62);--border:rgba(35,50,100,.16);--input:rgba(255,255,255,.75);--shadow:rgba(50,70,140,.3);color-scheme:light}
-*{box-sizing:border-box;font-family:system-ui,'Segoe UI',Tahoma,sans-serif}
+:root{--bg:#241a1e;--text:#f7ece7;--muted:#c9a9a0;--glass:rgba(255,240,233,.07);--border:rgba(255,183,158,.22);--input:rgba(0,0,0,.28);--shadow:rgba(20,8,10,.45);color-scheme:dark}
+html[data-theme="light"]{--bg:#fff6f0;--text:#3d2c2c;--muted:#8a6f68;--glass:rgba(255,255,255,.72);--border:rgba(217,120,100,.24);--input:rgba(255,255,255,.82);--shadow:rgba(190,120,100,.28);color-scheme:light}
+*{box-sizing:border-box;font-family:'Tajawal',system-ui,'Segoe UI',Tahoma,sans-serif}h1{font-family:'Cairo','Tajawal',sans-serif}
 body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;color:var(--text);transition:background-color .45s,color .45s;
-background:radial-gradient(900px 600px at 85% -10%,#7c6cff44,transparent),radial-gradient(800px 500px at 0% 110%,#0ea5b744,transparent),var(--bg)}
+background:radial-gradient(900px 600px at 85% -10%,rgba(255,122,102,.30),transparent),radial-gradient(800px 500px at 0% 110%,rgba(255,181,158,.26),transparent),var(--bg)}body::before{content:'';position:fixed;width:420px;height:420px;border-radius:50%;inset-inline-start:-170px;top:10%;border:56px solid rgba(255,150,130,.10);pointer-events:none}
 .card{position:relative;background:var(--glass);transition:background-color .45s,border-color .45s;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-border:1px solid var(--border);border-radius:24px;padding:36px 30px;width:min(92vw,380px);
+border:1px solid var(--border);border-radius:28px;padding:42px 34px;width:min(92vw,380px);
 text-align:center;box-shadow:0 24px 60px var(--shadow);animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
 @keyframes pop{from{opacity:0;transform:scale(.92) translateY(14px)}to{opacity:1;transform:none}}
 .icon{font-size:44px;animation:float 3s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-h1{font-size:22px;margin:10px 0 4px}p{color:var(--muted);font-size:14px;margin:0 0 20px}
+h1{font-size:26px;font-weight:900;margin:10px 0 4px}p{color:var(--muted);font-size:14px;margin:0 0 20px}
 input{width:100%;padding:13px 16px;border-radius:14px;border:1px solid var(--border);
 background:var(--input);color:var(--text);font-size:16px;text-align:center;outline:none;transition:.25s}
-input:focus{border-color:#7c6cff;box-shadow:0 0 0 4px #7c6cff33;transform:scale(1.02)}
+input:focus{border-color:#ff7a66;box-shadow:0 0 0 4px rgba(255,122,102,.22);transform:scale(1.02)}
 button{width:100%;margin-top:14px;padding:13px;border:0;border-radius:14px;cursor:pointer;
-background:linear-gradient(135deg,#7c6cff,#0ea5b7);color:#fff;font-size:16px;font-weight:700;transition:.2s}
-button:hover{transform:translateY(-2px);box-shadow:0 10px 24px #7c6cff55}
+background:linear-gradient(135deg,#ff7a66,#ff9478);color:#fff;font-size:16px;font-weight:700;transition:.2s}
+button:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(242,109,87,.4)}
 button:active{transform:scale(.97)}
 .themebtn{position:absolute;top:14px;inset-inline-end:14px;width:42px;height:42px;margin:0;padding:0;border-radius:50%;
 background:var(--glass);border:1px solid var(--border);color:var(--text);font-size:19px;display:grid;place-items:center}
