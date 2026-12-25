@@ -181,6 +181,12 @@ button:active,.chip:active,.iconbtn:active{transform:scale(.93)!important}
   </div>
 </div></div>
 
+<div class="modal" id="visitorsModal"><div class="box">
+  <div class="head"><span class="name">👥 مين دخل الموقع</span>
+    <button class="iconbtn" data-icon="close" onclick="closeVisitors()"></button></div>
+  <div class="pad" id="visitorsBody" style="max-height:65vh;overflow:auto">جاري التحميل...</div>
+</div></div>
+
 <div class="toast" id="toast"></div>
 <input type="file" id="fileInput" hidden>
 
@@ -357,8 +363,45 @@ $('#search').addEventListener('input',e=>{
   },300);
 });
 
+// ---- presence heartbeat (WhatsApp-style active status) ----
+function heartbeat(){fetch('/api/site/heartbeat',{method:'POST'}).catch(()=>{})}
+heartbeat(); setInterval(heartbeat,30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)heartbeat()});
+
 // ---- admin ----
-$('#adminBtn').onclick=()=>{ if(admin)toast('انت داخل كأدمن ✅'); else openModalAnimated('loginModal') };
+$('#adminBtn').onclick=()=>{ if(admin)showVisitors(); else openModalAnimated('loginModal') };
+function fmtTime(t){try{return new Date(t).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'})}catch(_){return t}}
+function ago(t){
+  const s=Math.max(0,(Date.now()-Date.parse(t))/1000);
+  if(s<90)return 'من لحظات';
+  if(s<3600)return `من ${Math.round(s/60)} دقيقة`;
+  if(s<86400)return `من ${Math.round(s/3600)} ساعة`;
+  return `من ${Math.round(s/86400)} يوم`;
+}
+let visitorsTimer=null;
+async function showVisitors(){
+  openModalAnimated('visitorsModal');
+  await refreshVisitors();
+  clearInterval(visitorsTimer);
+  visitorsTimer=setInterval(refreshVisitors,15000);
+}
+async function refreshVisitors(){
+  const body=$('#visitorsBody');
+  const r=await fetch('/api/admin/visitors');
+  if(!r.ok){body.textContent='مش قادر أجيب السجل ❌';return}
+  const d=await r.json();
+  if(!d.people.length){body.innerHTML='<p>لسه محدش دخل الموقع.</p>';return}
+  const online=d.people.filter(p=>p.active).length;
+  body.innerHTML=`<p>نشط دلوقتي: <b>${online}</b> — إجمالي مرات الدخول: <b>${d.total}</b> — عدد الأشخاص: <b>${d.people.length}</b></p>`+
+    d.people.map(p=>`<div class="row" style="align-items:flex-start">
+      <span class="ic">${icon('eye')}</span>
+      <span style="flex:1"><span class="name">${esc(p.name)}</span>
+      ${p.active?'<span style="color:#4ade80">● نشط دلوقتي</span>':`<span style="opacity:.75">نشط ${ago(p.lastSeen)}</span>`}<br>
+      <small>الجهاز: ${esc(p.device?p.device.label:'')} — آخر ظهور: ${fmtTime(p.lastSeen)} — دخل ${p.count} مرة<br>
+      IP: ${esc(p.ip)}</small></span></div>`).join('')+
+    `<p style="opacity:.65"><small>السجل بيتصفر مع إعادة نشر الموقع على الاستضافة المجانية.</small></p>`;
+}
+function closeVisitors(){$('#visitorsModal').classList.remove('open');clearInterval(visitorsTimer)}
 async function login(){
   const r=await fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({password:$('#adminPass').value})});

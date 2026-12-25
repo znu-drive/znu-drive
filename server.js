@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // ZNU Drive — Google Drive-like site, Telegram as cloud storage.
 // No dependencies: plain Node.js http server.
-// Env: PORT, TELEGRAM_BOT_TOKEN, ADMIN_PASSWORD, STORAGE_CHAT_ID
+// Env: PORT, TELEGRAM_BOT_TOKEN, ADMIN_PASSWORD, STORAGE_CHAT_ID, SITE_PASSWORD
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -10,6 +10,9 @@ const crypto = require('crypto');
 const PORT = process.env.PORT || 3000;
 const TOKEN = process.env.TELEGRAM_BOT_TOKEN || '';
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
+// Viewer gate: everyone must enter this code before seeing any data.
+// Override with SITE_PASSWORD env var on the host.
+const SITE_PASSWORD = process.env.SITE_PASSWORD || 'Znu-frvDG9zin7kf';
 const STORAGE_CHAT_ID = process.env.STORAGE_CHAT_ID || '';
 const ROOT = __dirname;
 const CATALOG_PATH = path.join(ROOT, 'catalog.json');
@@ -151,6 +154,118 @@ function isAdmin(req) {
     Buffer.from(adminCookieValue()));
 }
 
+// ---------- site (viewer) auth ----------
+function siteCookieValue(name) {
+  const sig = crypto.createHmac('sha256', SITE_PASSWORD)
+    .update('znu-drive-site:' + name).digest('hex');
+  return Buffer.from(name, 'utf8').toString('base64url') + '.' + sig;
+}
+function viewerName(req) {
+  const cookie = req.headers.cookie || '';
+  const m = cookie.match(/site=([A-Za-z0-9_-]+)\.([a-f0-9]{64})/);
+  if (!m) return null;
+  let name;
+  try { name = Buffer.from(m[1], 'base64url').toString('utf8'); } catch (_) { return null; }
+  const expected = siteCookieValue(name).split('.')[1];
+  return crypto.timingSafeEqual(Buffer.from(m[2]), Buffer.from(expected)) ? name : null;
+}
+function isViewer(req) {
+  return isAdmin(req) || !!viewerName(req);
+}
+const LOGIN_PAGE = `<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>درايف الميكاترونكس — دخول</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui,'Segoe UI',Tahoma,sans-serif}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;color:#eef2ff;
+background:radial-gradient(900px 600px at 85% -10%,#3b2d8f55,transparent),radial-gradient(800px 500px at 0% 110%,#0e749055,transparent),#0b1020}
+.card{background:rgba(255,255,255,.07);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+border:1px solid rgba(255,255,255,.16);border-radius:24px;padding:36px 30px;width:min(92vw,380px);
+text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.45);animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{opacity:0;transform:scale(.92) translateY(14px)}to{opacity:1;transform:none}}
+.icon{font-size:44px;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+h1{font-size:22px;margin:10px 0 4px}p{color:#aab4d4;font-size:14px;margin:0 0 20px}
+input{width:100%;padding:13px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.2);
+background:rgba(0,0,0,.25);color:#fff;font-size:16px;text-align:center;outline:none;transition:.25s}
+input:focus{border-color:#7c6cff;box-shadow:0 0 0 4px #7c6cff33;transform:scale(1.02)}
+button{width:100%;margin-top:14px;padding:13px;border:0;border-radius:14px;cursor:pointer;
+background:linear-gradient(135deg,#7c6cff,#0ea5b7);color:#fff;font-size:16px;font-weight:700;transition:.2s}
+button:hover{transform:translateY(-2px);box-shadow:0 10px 24px #7c6cff55}
+button:active{transform:scale(.97)}
+.err{color:#ff8fa3;font-size:14px;min-height:20px;margin-top:12px}
+.shake{animation:shake .4s}@keyframes shake{0%,100%{transform:none}25%{transform:translateX(7px)}75%{transform:translateX(-7px)}}
+</style></head><body>
+<div class="card" id="card">
+<div class="icon">🔐</div>
+<h1>درايف الميكاترونكس</h1>
+<p>اكتب اسمك وكود الدخول عشان تشوف المواد والملفات</p>
+<input id="nm" type="text" placeholder="اسمك" autocomplete="name" style="margin-bottom:12px">
+<input id="pw" type="password" placeholder="كود الدخول" autocomplete="current-password">
+<button id="go">دخول</button>
+<div class="err" id="err"></div>
+</div>
+<script>
+const pw=document.getElementById('pw'),nm=document.getElementById('nm'),err=document.getElementById('err'),card=document.getElementById('card');
+async function login(){
+  if(!nm.value.trim()){err.textContent='اكتب اسمك الأول';nm.focus();return;}
+  const r=await fetch('/api/site/login',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({name:nm.value.trim(),password:pw.value})});
+  if(r.ok){location.href='/';}
+  else{err.textContent='الكود غلط، جرب تاني';card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake');}
+}
+document.getElementById('go').onclick=login;
+pw.addEventListener('keydown',e=>{if(e.key==='Enter')login();});
+nm.addEventListener('keydown',e=>{if(e.key==='Enter')pw.focus();});
+nm.focus();
+</script></body></html>`;
+
+// ---------- visitor log ----------
+// Stored in visitors.json next to the server. On Render free tier the disk is
+// ephemeral: the log resets on every redeploy/restart.
+const VISITORS_PATH = path.join(ROOT, 'visitors.json');
+let visitors = [];
+try { visitors = JSON.parse(fs.readFileSync(VISITORS_PATH, 'utf8')); } catch (_) { visitors = []; }
+// Live presence (WhatsApp-style): name -> last heartbeat time. In-memory only.
+const presence = new Map();
+function touchPresence(req, name) {
+  const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '')
+    .split(',')[0].trim();
+  presence.set(name, {
+    lastSeen: new Date().toISOString(), ip,
+    ua: String(req.headers['user-agent'] || '').slice(0, 300),
+  });
+}
+function recordVisitor(req, name) {
+  name = String(name).slice(0, 80);
+  touchPresence(req, name);
+  const p = presence.get(name);
+  visitors.push({ name, time: p.lastSeen, ip: p.ip, ua: p.ua });
+  if (visitors.length > 5000) visitors = visitors.slice(-5000);
+  try { fs.writeFileSync(VISITORS_PATH, JSON.stringify(visitors)); } catch (_) {}
+}
+
+function deviceInfo(ua) {
+  ua = String(ua || '');
+  const type = /iPad|Tablet/i.test(ua) ? 'تابلت'
+    : /Mobile|Android|iPhone|iPod/i.test(ua) ? 'موبايل' : 'كمبيوتر';
+  let os = 'غير معروف';
+  if (/iPhone|iPad|iPod/i.test(ua)) os = 'iOS';
+  else if (/Android/i.test(ua)) os = 'Android';
+  else if (/Windows/i.test(ua)) os = 'Windows';
+  else if (/Mac OS X|Macintosh/i.test(ua)) os = 'macOS';
+  else if (/Linux/i.test(ua)) os = 'Linux';
+  let browser = 'غير معروف';
+  if (/Edg\//i.test(ua)) browser = 'Edge';
+  else if (/OPR\/|Opera/i.test(ua)) browser = 'Opera';
+  else if (/SamsungBrowser/i.test(ua)) browser = 'Samsung Internet';
+  else if (/Firefox\//i.test(ua)) browser = 'Firefox';
+  else if (/Chrome\//i.test(ua)) browser = 'Chrome';
+  else if (/Safari\//i.test(ua)) browser = 'Safari';
+  return { type, os, browser, label: `${type} · ${os} · ${browser}` };
+}
+
 // ---------- http helpers ----------
 function json(res, status, obj) {
   const body = JSON.stringify(obj);
@@ -198,6 +313,38 @@ const server = http.createServer(async (req, res) => {
   const u = new URL(req.url, 'http://localhost');
   const p = u.pathname;
   try {
+    // ---- viewer gate ----
+    if (p === '/login') {
+      if (isViewer(req)) { res.writeHead(302, { Location: '/' }); return res.end(); }
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+      return res.end(LOGIN_PAGE);
+    }
+    if (p === '/api/site/login' && req.method === 'POST') {
+      const body = JSON.parse((await readBody(req, 10240)).toString('utf8') || '{}');
+      const name = String(body.name || '').trim();
+      if (!name) return json(res, 400, { error: 'name required' });
+      if (body.password === SITE_PASSWORD) {
+        recordVisitor(req, name);
+        res.writeHead(200, {
+          'Content-Type': 'application/json',
+          'Set-Cookie': `site=${siteCookieValue(name)}; HttpOnly; Path=/; Max-Age=2592000; SameSite=Lax`,
+        });
+        return res.end(JSON.stringify({ ok: true }));
+      }
+      return json(res, 401, { error: 'wrong code' });
+    }
+    if (!isViewer(req) && p !== '/api/admin/login') {
+      if (p.startsWith('/api/')) return json(res, 401, { error: 'site password required' });
+      res.writeHead(302, { Location: '/login' });
+      return res.end();
+    }
+
+    if (p === '/api/site/heartbeat' && req.method === 'POST') {
+      const name = viewerName(req);
+      if (name) touchPresence(req, name);
+      return json(res, 200, { ok: true });
+    }
+
     // ---- public API ----
     if (p === '/api/catalog') return json(res, 200, publicCatalog());
 
@@ -247,6 +394,34 @@ const server = http.createServer(async (req, res) => {
 
     if (p.startsWith('/api/admin/')) {
       if (!isAdmin(req)) return json(res, 401, { error: 'admin only' });
+
+      if (p === '/api/admin/visitors') {
+        const byName = {};
+        for (const v of visitors) {
+          if (!byName[v.name]) byName[v.name] = { name: v.name, count: 0, last: v.time, ip: v.ip, ua: v.ua };
+          byName[v.name].count++;
+          if (v.time >= byName[v.name].last) {
+            byName[v.name].last = v.time; byName[v.name].ip = v.ip; byName[v.name].ua = v.ua;
+          }
+        }
+        const now = Date.now();
+        const people = Object.values(byName).map(person => {
+          const pres = presence.get(person.name);
+          const lastSeen = pres ? pres.lastSeen : person.last;
+          return {
+            ...person,
+            lastSeen,
+            active: !!pres && (now - Date.parse(pres.lastSeen)) < 75000,
+            device: deviceInfo(pres ? pres.ua : person.ua),
+          };
+        }).sort((a, b) => b.lastSeen.localeCompare(a.lastSeen));
+        return json(res, 200, {
+          total: visitors.length,
+          people,
+          log: [...visitors].reverse().slice(0, 200)
+            .map(v => ({ ...v, device: deviceInfo(v.ua) })),
+        });
+      }
 
       if (p === '/api/admin/upload' && req.method === 'POST') {
         if (!TOKEN || !STORAGE_CHAT_ID) return json(res, 503, { error: 'TELEGRAM_BOT_TOKEN / STORAGE_CHAT_ID not configured' });
