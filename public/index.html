@@ -418,6 +418,82 @@ footer{padding:28px 20px 40px}
   .stat{min-width:104px;padding:12px 18px}
   .grid{gap:14px}
 }
+
+/* ===== PowerPoint spirit: Morph + layers + staggered entrances + Slide Zoom =====
+   Same elements glide between states (View Transitions), transparent art is
+   stacked in layers under the text, titles/elements float in one after
+   another, and section changes feel like a gentle Slide Zoom.
+   Calm teal only — no red/pink. All motion stays light and eye-friendly. */
+@view-transition{navigation:auto}
+.topbar{view-transition-name:site-header}
+.bottomnav{view-transition-name:site-bottomnav}
+.logo{view-transition-name:morph-logo}
+.hero{view-transition-name:morph-hero}
+.hero h1{view-transition-name:page-title}
+.filters{view-transition-name:morph-filters}
+::view-transition-group(*){animation-duration:.55s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+::view-transition-old(root){animation:morph-out .32s cubic-bezier(.22,1,.36,1) both}
+::view-transition-new(root){animation:morph-in .48s cubic-bezier(.22,1,.36,1) both}
+@keyframes morph-out{to{opacity:0;transform:translateY(-10px) scale(.988);filter:blur(2px)}}
+@keyframes morph-in{from{opacity:0;transform:translateY(16px) scale(.988);filter:blur(2px)}}
+/* named elements morph in place: no cross-fade blur, just glide + resize */
+::view-transition-old(site-header),::view-transition-new(site-header),
+::view-transition-old(site-bottomnav),::view-transition-new(site-bottomnav),
+::view-transition-old(morph-logo),::view-transition-new(morph-logo),
+::view-transition-old(morph-hero),::view-transition-new(morph-hero),
+::view-transition-old(page-title),::view-transition-new(page-title),
+::view-transition-old(morph-filters),::view-transition-new(morph-filters){
+  animation:none;mix-blend-mode:normal}
+/* staggered Fade / Float In, short sequential timings */
+@keyframes float-in{from{opacity:0;transform:translateY(18px) scale(.992)}to{opacity:1;transform:none}}
+.hero h1,.hero p,.hero .stat,.filters .chip,.crumbs,.subjecthead,.toolbar,.storagebar{
+  animation:float-in .55s cubic-bezier(.22,1,.36,1) both}
+.hero p{animation-delay:70ms}
+.hero .stat:nth-child(1){animation-delay:140ms}
+.hero .stat:nth-child(2){animation-delay:210ms}
+.hero .stat:nth-child(3){animation-delay:280ms}
+.filters .chip:nth-child(1){animation-delay:60ms}.filters .chip:nth-child(2){animation-delay:110ms}
+.filters .chip:nth-child(3){animation-delay:160ms}.filters .chip:nth-child(4){animation-delay:210ms}
+.filters .chip:nth-child(5){animation-delay:260ms}.filters .chip:nth-child(6){animation-delay:310ms}
+.subjecthead{animation-delay:60ms}
+.toolbar,.storagebar{animation-delay:130ms}
+.card,.row{animation-name:float-in;animation-duration:.5s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+/* Slide Zoom feel between sections (fallback when View Transitions is absent) */
+#app.entering{animation:slide-zoom .5s cubic-bezier(.22,1,.36,1) both}
+#app.leaving{opacity:0;transform:scale(.985);filter:blur(2px)}
+@keyframes slide-zoom{from{opacity:0;transform:scale(.972) translateY(10px);filter:blur(2px)}to{opacity:1;transform:none;filter:none}}
+/* layered transparent art under the text */
+.hero .layer{position:absolute;pointer-events:none;border-radius:50%}
+.hero .layer-ring{width:340px;height:340px;inset-inline-end:-130px;top:-150px;
+  border:44px solid rgba(95,201,184,.13)}
+.hero .layer-ring2{width:210px;height:210px;inset-inline-start:-80px;bottom:-120px;
+  border:30px solid rgba(127,216,201,.12)}
+.hero .layer-orb{width:260px;height:260px;inset-inline-start:12%;top:-110px;
+  background:radial-gradient(circle,rgba(127,216,201,.22),transparent 68%)}
+.hero .layer-dots{width:170px;height:110px;inset-inline-end:6%;bottom:14px;border-radius:0;opacity:.5;
+  background-image:radial-gradient(rgba(95,201,184,.45) 2px,transparent 2.6px);background-size:18px 18px}
+.card .art::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:url('/assets/hero-bg.webp') center/cover no-repeat;opacity:.20;
+  filter:saturate(1.05) brightness(1.05)}
+html[data-theme="light"] .card .art::before{opacity:.30}
+.card .art::after{z-index:1}
+.card .art .code{z-index:2}
+.subjecthead{position:relative;overflow:hidden}
+.subjecthead::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background:url('/assets/hero-bg.webp') center/cover no-repeat;opacity:var(--hero-img);
+  filter:saturate(1.1) contrast(1.03)}
+.subjecthead::after{content:'';position:absolute;width:280px;height:280px;border-radius:50%;
+  inset-inline-end:-120px;top:-150px;border:38px solid rgba(95,201,184,.12);pointer-events:none}
+.subjecthead>*{position:relative;z-index:1}
+.subjecthead .art{box-shadow:0 12px 30px var(--shadow)}
+/* big bold titles, like the closing slide */
+.hero h1{font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.25}
+.subjecthead h2{font-size:clamp(1.5rem,3.6vw,2.1rem);font-weight:900;line-height:1.4}
+.card h3{font-weight:800}
+@media (prefers-reduced-motion:reduce){
+  ::view-transition-group(*),::view-transition-old(root),::view-transition-new(root){animation:none!important}
+  .hero h1,.hero p,.hero .stat,.filters .chip,.crumbs,.subjecthead,.toolbar,.storagebar,.card,.row{animation:none!important}
+}
 </style>
 </head>
 <body>
@@ -661,7 +737,7 @@ function renderHome(){
   const subjects=catalog.subjects.filter(s=>level==='الكل'||s.level===level);
   const total=catalog.subjects.reduce((a,s)=>a+countFiles(s),0);
   $('#app').innerHTML=`
-    <div class="hero"><h1>مواد هندسة الميكاترونكس</h1>
+    <div class="hero"><span class="layer layer-orb"></span><span class="layer layer-ring"></span><span class="layer layer-ring2"></span><span class="layer layer-dots"></span><h1>مواد هندسة الميكاترونكس</h1>
     <p>درايف مواد جامعة الزقازيق الأهلية — محاضرات وسكاشن وشيتات مرتبة بالمستوى والترم</p>
     <div class="stats">
       <div class="stat"><b>${catalog.subjects.length}</b><span>مادة</span></div>
@@ -670,9 +746,9 @@ function renderHome(){
     </div></div>
     <div class="filters">${levels.map(l=>`<button class="chip ${l===level?'active':''}" onclick="setLevel('${l}')">${icon(levelIcon[l]||'book')} ${l.replace('Level ','مستوى ')}</button>`).join('')}</div>
     <div class="grid">${subjects.map((s,i)=>{const c=countFiles(s),inf=s.info||{};return`
-      <div class="card ${c?'':'empty'}" style="animation-delay:${i*35}ms" onclick="openSubject('${s.id}')">
-        <div class="art">${courseArt(s)}${inf.code?`<span class="code">${esc(inf.code)}</span>`:''}</div>
-        <div class="body"><h3>${esc(s.name.replace(/\s*\([^)]*\)\s*$/,''))}</h3>
+      <div class="card ${c?'':'empty'}" style="animation-delay:${Math.min(i,14)*40}ms;view-transition-name:card-${s.id}" onclick="openSubject('${s.id}')">
+        <div class="art" style="view-transition-name:art-${s.id}">${courseArt(s)}${inf.code?`<span class="code">${esc(inf.code)}</span>`:''}</div>
+        <div class="body"><h3 style="view-transition-name:title-${s.id}">${esc(s.name.replace(/\s*\([^)]*\)\s*$/,''))}</h3>
         <div class="about">${esc(inf.about||'')}</div>
         <div class="tags">
           <span class="tag">${s.level.replace('Level ','مستوى ')} • ترم ${s.semester}</span>
@@ -695,8 +771,8 @@ function renderFolder(){
   const files=node.files||[];
   $('#app').innerHTML=`
     <div class="crumbs">${crumbs}</div>
-    ${!current.path.length?`<div class="subjecthead"><div class="art">${courseArt(s)}</div>
-      <div><h2>${esc(s.name)}</h2><div class="about">${esc((s.info||{}).about||'')}</div>
+    ${!current.path.length?`<div class="subjecthead" style="view-transition-name:card-${s.id}"><div class="art" style="view-transition-name:art-${s.id}">${courseArt(s)}</div>
+      <div><h2 style="view-transition-name:title-${s.id}">${esc(s.name)}</h2><div class="about">${esc((s.info||{}).about||'')}</div>
       <div class="tags" style="margin-top:8px"><span class="tag">${s.level.replace('Level ','مستوى ')} • ترم ${s.semester}</span>
       <span class="tag hours">الساعات المعتمدة: ${(s.info||{}).credit_hours??'—'}</span>
       <span class="tag files">${countFiles(s)} ملف</span></div></div></div>`:''}
@@ -709,11 +785,11 @@ function renderFolder(){
       <button class="btn" onclick="newFolder()">${icon('folderPlus')}فولدر جديد</button></div>`:''}
     <div class="list">
     ${folders.map(([name,child],i)=>`
-      <div class="row" style="animation-delay:${i*40}ms;cursor:pointer" onclick='openSubject("${s.id}",${JSON.stringify([...current.path,name])})'>
+      <div class="row" style="animation-delay:${Math.min(i,12)*45}ms;view-transition-name:row-${i};cursor:pointer" onclick='openSubject("${s.id}",${JSON.stringify([...current.path,name])})'>
         <span class="ic">${icon('folder')}</span><span class="name">${esc(name)}</span>
         <span class="meta">${countFiles(child)} ملف</span></div>`).join('')}
     ${files.map((f,i)=>`
-      <div class="row" style="animation-delay:${(folders.length+i)*40}ms">
+      <div class="row" style="animation-delay:${Math.min(folders.length+i,12)*45}ms;view-transition-name:row-${folders.length+i}">
         <span class="ic">${fileIcon(f.name,f.kind)}</span>
         <span class="name">${esc(f.name)}<div class="meta">${esc(fileMeta(f))}</div></span>
         <span class="actions">
@@ -784,9 +860,9 @@ $('#search').addEventListener('input',e=>{
     const {results}=await (await fetch('/api/search?q='+encodeURIComponent(q))).json();
     transition(()=>{$('#app').innerHTML=`<div class="crumbs"><a onclick="goHome()">${icon('home')} الرئيسية</a> ← نتائج البحث عن «${esc(q)}» (${results.length})</div>
     <div class="list">${results.map((r,i)=>{
-      if(r.type==='subject')return`<div class="row" style="cursor:pointer" onclick="openSubject('${r.subjectId}')"><span class="ic">${icon('book')}</span><span class="name">${esc(r.subjectName)}</span><span class="meta">مادة</span></div>`;
-      if(r.type==='folder')return`<div class="row" style="cursor:pointer" onclick='openSubject("${r.subjectId}",${JSON.stringify(r.folderPath)})'><span class="ic">${icon('folder')}</span><span class="name">${esc(r.name)}</span><span class="meta">${esc(r.subjectName)}</span></div>`;
-      return`<div class="row"><span class="ic">${fileIcon(r.name,r.kind)}</span>
+      if(r.type==='subject')return`<div class="row" style="animation-delay:${Math.min(i,12)*45}ms;view-transition-name:row-${i};cursor:pointer" onclick="openSubject('${r.subjectId}')"><span class="ic">${icon('book')}</span><span class="name">${esc(r.subjectName)}</span><span class="meta">مادة</span></div>`;
+      if(r.type==='folder')return`<div class="row" style="animation-delay:${Math.min(i,12)*45}ms;view-transition-name:row-${i};cursor:pointer" onclick='openSubject("${r.subjectId}",${JSON.stringify(r.folderPath)})'><span class="ic">${icon('folder')}</span><span class="name">${esc(r.name)}</span><span class="meta">${esc(r.subjectName)}</span></div>`;
+      return`<div class="row" style="animation-delay:${Math.min(i,12)*45}ms;view-transition-name:row-${i}"><span class="ic">${fileIcon(r.name,r.kind)}</span>
         <span class="name">${esc(r.name)}<div class="meta">${esc(r.subjectName)}${r.folderPath.length?' ← '+r.folderPath.map(esc).join(' ← '):''}${fileMeta(r)?' • '+esc(fileMeta(r)):''}</div></span>
         <span class="actions"><button class="iconbtn" onclick="preview('${r.key}','${esc(r.name).replace(/'/g,'')}')">${icon('eye')}معاينة</button>
         <a class="iconbtn" href="/api/file/${r.key}/download">${icon('download')}تحميل</a></span></div>`;
