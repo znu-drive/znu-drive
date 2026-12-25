@@ -1,0 +1,29 @@
+name: unzip-site
+on:
+  push:
+    paths: ['znu-drive-site.zip']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract latest site
+        run: |
+          set -e
+          mkdir -p /tmp/site
+          unzip -o znu-drive-site.zip -d /tmp/site
+          SRC=/tmp/site
+          if [ ! -f "$SRC/server.js" ]; then SRC=$(dirname "$(find /tmp/site -name server.js | head -1)"); fi
+          echo "SRC=$SRC"
+          ls -la "$SRC"
+          cp -a "$SRC"/. .
+          rm -rf .admin-password bin znu-drive-site.zip .github/workflows/unzip.yml
+          find . -name '.admin-password' -delete
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git commit -m "Update site from latest zip" || echo "no changes"
+          git push
