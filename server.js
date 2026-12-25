@@ -521,11 +521,11 @@ const LOGIN_PAGE = `<!DOCTYPE html>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <script>(function(){try{var t=localStorage.getItem('theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='dark'}})();</script>
 <style>
-:root{--bg:#241a1e;--text:#f7ece7;--muted:#c9a9a0;--glass:rgba(255,240,233,.07);--border:rgba(255,183,158,.22);--input:rgba(0,0,0,.28);--shadow:rgba(20,8,10,.45);color-scheme:dark}
-html[data-theme="light"]{--bg:#fff6f0;--text:#3d2c2c;--muted:#8a6f68;--glass:rgba(255,255,255,.72);--border:rgba(217,120,100,.24);--input:rgba(255,255,255,.82);--shadow:rgba(190,120,100,.28);color-scheme:light}
+:root{--bg:#0f1d1f;--text:#e9f4f2;--muted:#9db8b4;--glass:rgba(22,40,43,.72);--border:rgba(120,210,195,.24);--input:rgba(0,0,0,.28);--shadow:rgba(4,18,20,.45);--imgop:.22;color-scheme:dark}
+html[data-theme="light"]{--bg:#f2f8f7;--text:#21383a;--muted:#5f7a78;--glass:rgba(255,255,255,.78);--border:rgba(20,120,110,.22);--input:rgba(255,255,255,.85);--shadow:rgba(40,110,105,.25);--imgop:.65;color-scheme:light}
 *{box-sizing:border-box;font-family:'Tajawal',system-ui,'Segoe UI',Tahoma,sans-serif}h1{font-family:'Cairo','Tajawal',sans-serif}
 body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;color:var(--text);transition:background-color .45s,color .45s;
-background:radial-gradient(900px 600px at 85% -10%,rgba(255,122,102,.30),transparent),radial-gradient(800px 500px at 0% 110%,rgba(255,181,158,.26),transparent),var(--bg)}body::before{content:'';position:fixed;width:420px;height:420px;border-radius:50%;inset-inline-start:-170px;top:10%;border:56px solid rgba(255,150,130,.10);pointer-events:none}
+background:var(--bg)}body::before{content:'';position:fixed;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(13,148,136,.12)),url('/assets/hero-bg.webp') center/cover no-repeat;opacity:var(--imgop);filter:saturate(1.12) contrast(1.04) brightness(1.03);pointer-events:none}body::after{content:'';position:fixed;width:420px;height:420px;border-radius:50%;inset-inline-start:-170px;top:10%;border:56px solid rgba(95,201,184,.12);pointer-events:none}
 .card{position:relative;background:var(--glass);transition:background-color .45s,border-color .45s;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
 border:1px solid var(--border);border-radius:28px;padding:42px 34px;width:min(92vw,380px);
 text-align:center;box-shadow:0 24px 60px var(--shadow);animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
@@ -535,15 +535,15 @@ text-align:center;box-shadow:0 24px 60px var(--shadow);animation:pop .45s cubic-
 h1{font-size:26px;font-weight:900;margin:10px 0 4px}p{color:var(--muted);font-size:14px;margin:0 0 20px}
 input{width:100%;padding:13px 16px;border-radius:14px;border:1px solid var(--border);
 background:var(--input);color:var(--text);font-size:16px;text-align:center;outline:none;transition:.25s}
-input:focus{border-color:#ff7a66;box-shadow:0 0 0 4px rgba(255,122,102,.22);transform:scale(1.02)}
+input:focus{border-color:#2bb3a3;box-shadow:0 0 0 4px rgba(43,179,163,.22);transform:scale(1.02)}
 button{width:100%;margin-top:14px;padding:13px;border:0;border-radius:14px;cursor:pointer;
-background:linear-gradient(135deg,#ff7a66,#ff9478);color:#fff;font-size:16px;font-weight:700;transition:.2s}
-button:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(242,109,87,.4)}
+background:linear-gradient(135deg,#0d9488,#2bb3a3);color:#fff;font-size:16px;font-weight:700;transition:.2s}
+button:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(13,148,136,.38)}
 button:active{transform:scale(.97)}
 .themebtn{position:absolute;top:14px;inset-inline-end:14px;width:42px;height:42px;margin:0;padding:0;border-radius:50%;
 background:var(--glass);border:1px solid var(--border);color:var(--text);font-size:19px;display:grid;place-items:center}
 .themebtn:hover{box-shadow:none}
-.err{color:#ff8fa3;font-size:14px;min-height:20px;margin-top:12px}
+.err{color:#e8a458;font-size:14px;min-height:20px;margin-top:12px}
 .shake{animation:shake .4s}@keyframes shake{0%,100%{transform:none}25%{transform:translateX(7px)}75%{transform:translateX(-7px)}}
 </style></head><body>
 <div class="card" id="card">
@@ -667,13 +667,18 @@ function parseMultipart(body, contentType) {
   return null;
 }
 
-const STATIC_TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon' };
+const STATIC_TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.ico': 'image/x-icon' };
 
 const server = http.createServer(async (req, res) => {
   const u = new URL(req.url, 'http://localhost');
   const p = u.pathname;
   try {
     // ---- viewer gate ----
+    if (p === '/assets/hero-bg.webp') {
+      const fp = path.join(PUBLIC_DIR, 'assets', 'hero-bg.webp');
+      if (fs.existsSync(fp)) { res.writeHead(200, { 'Content-Type': 'image/webp', 'Cache-Control': 'public, max-age=86400' }); return fs.createReadStream(fp).pipe(res); }
+      res.writeHead(404); return res.end();
+    }
     if (p === '/login') {
       if (isViewer(req)) { res.writeHead(302, { Location: '/' }); return res.end(); }
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
