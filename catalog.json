@@ -1,0 +1,2572 @@
+{
+ "generated_at": "2026-12-25T00:27:12.601Z",
+ "subjects": [
+  {
+   "id": "s1",
+   "name": "رياضيات هندسية 1 (EMP001)",
+   "level": "Level 000",
+   "semester": 1,
+   "files": [],
+   "folders": {
+    "د/ نورهان علاء": {
+     "files": [
+      {
+       "key": "f16d99b775c3ff0d5",
+       "name": "Math_videos.docx",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDAWsRX6ePseLqRAXn6N_uLkD-OuVlAAIkIAACCuGIUMhIQDHw9b0CPQQ"
+      }
+     ],
+     "folders": {
+      "Derivatives": {
+       "files": [
+        {
+         "key": "fa630d508ce510ec6",
+         "name": "Appendix0.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDAmsRX63AhAtKl3jTXfb23pczTrgVAAIlIAACCuGIUAABJ889EGC_5T0E"
+        },
+        {
+         "key": "f26c56b3e8ee82723",
+         "name": "Derivative_Lect1.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDA2sRX7F_dmt8mXo_HWwErIpYce0OAAImIAACCuGIUOytPP8JQo9-PQQ"
+        },
+        {
+         "key": "f7178e5848be99e8d",
+         "name": "Derivative_Lect2.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDBGsRX7aDyNsZvb140ypLPsXeeR3EAAInIAACCuGIUGndciNwUgERPQQ"
+        },
+        {
+         "key": "f4b9d39fef34a359a",
+         "name": "Sheet_Derivative_1.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDBWsRX7qo4EN7g2EybvzJIYMhPp2NAAIoIAACCuGIUP9F2Q1uRvQaPQQ"
+        },
+        {
+         "key": "f0ad2a180d9163376",
+         "name": "Sheet_Derivative_2.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDBmsRX72bC-xyW1m2UFKiK4AB8zq4AAIpIAACCuGIULx_PhDb78y4PQQ"
+        }
+       ],
+       "folders": {}
+      },
+      "Function": {
+       "files": [],
+       "folders": {
+        "Lect1": {
+         "files": [
+          {
+           "key": "f7bea32e7e1a550de",
+           "name": "1-Ch1_Lect1_Function definitions1.pdf",
+           "kind": "document",
+           "added_at": "2026-12-03 19:46",
+           "telegram_file_id": "BQACAgQAAxkDAAIDCGsRX8HtkSdxCAtRLX14EkSJ3_2JAAIrIAACCuGIUJTES_QCifh-PQQ"
+          }
+         ],
+         "folders": {}
+        },
+        "Lect2": {
+         "files": [
+          {
+           "key": "f205e2f93004dc06d",
+           "name": "2-Ch1_Lect2_Graphs of Functions.pdf",
+           "kind": "document",
+           "added_at": "2026-12-03 19:46",
+           "telegram_file_id": "BQACAgQAAxkDAAIDCmsRX8TLYd-xvbhY9Y8WD5xGU1Y1AAItIAACCuGIUEPBaNl_Nm60PQQ"
+          }
+         ],
+         "folders": {}
+        },
+        "Lect3": {
+         "files": [
+          {
+           "key": "f6c3fab25d35ca542",
+           "name": "3-Ch1_Lect3_Graphs of Functions.pdf",
+           "kind": "document",
+           "added_at": "2026-12-03 19:46",
+           "telegram_file_id": "BQACAgQAAxkDAAIDDGsRX8eqsfdG70W3kqV9qFPT-V9mAAIvIAACCuGIUJFj7PjgrYqyPQQ"
+          }
+         ],
+         "folders": {}
+        },
+        "Lect4": {
+         "files": [
+          {
+           "key": "faa4c38de8de5cd02",
+           "name": "4-Ch1_Lect4_composite&inverse func.pdf",
+           "kind": "document",
+           "added_at": "2026-12-03 19:46",
+           "telegram_file_id": "BQACAgQAAxkDAAIDDmsRX8omLnmv-HaatdiyLoeaqbu2AAIxIAACCuGIULdw7PgI7X1TPQQ"
+          }
+         ],
+         "folders": {}
+        },
+        "Lect5": {
+         "files": [
+          {
+           "key": "f93c5a9b919f66c38",
+           "name": "5-Ch1_Lect5_Expon&log func.pdf",
+           "kind": "document",
+           "added_at": "2026-12-03 19:46",
+           "telegram_file_id": "BQACAgQAAxkDAAIDEWsRX9Bst3Ww2tiqTLB8BNrncgtJAAI0IAACCuGIUMOJcFPyQT0SPQQ"
+          }
+         ],
+         "folders": {}
+        },
+        "Sheet": {
+         "files": [
+          {
+           "key": "f9b61ea01992a7a09",
+           "name": "Homework1.pdf",
+           "kind": "document",
+           "added_at": "2026-12-03 19:46",
+           "telegram_file_id": "BQACAgQAAxkDAAIDE2sRX9QeFvvsuHY5e6ohXh_ZM9i2AAI2IAACCuGIUBJJI43Pr4tHPQQ"
+          },
+          {
+           "key": "f31997eecb166e503",
+           "name": "Sheet1_Ch1.pdf",
+           "kind": "document",
+           "added_at": "2026-12-03 19:46",
+           "telegram_file_id": "BQACAgQAAxkDAAIDFWsRX9lHYvMHdsay5n5qBnRWn-T9AAI4IAACCuGIUFbfXRfAp_aGPQQ"
+          }
+         ],
+         "folders": {}
+        }
+       }
+      },
+      "Matrcies": {
+       "files": [],
+       "folders": {
+        "Lect1": {
+         "files": [
+          {
+           "key": "ff741062d2898b367",
+           "name": "Matrcies_Lect1.pdf",
+           "kind": "document",
+           "added_at": "2026-12-03 19:46",
+           "telegram_file_id": "BQACAgQAAxkDAAIDGWsRX-FnehTotNjqxOszmrf0sMY_AAI8IAACCuGIUJ9iWKcI2Sy8PQQ"
+          }
+         ],
+         "folders": {}
+        },
+        "Lect2": {
+         "files": [
+          {
+           "key": "f3770b3a6684ae222",
+           "name": "Matrcies_Lect2.pdf",
+           "kind": "document",
+           "added_at": "2026-12-03 19:46",
+           "telegram_file_id": "BQACAgQAAxkDAAIDG2sRX-cn98Nx1Yb3xHLXEduZZpasAAI-IAACCuGIUH-A-dBkhjZOPQQ"
+          }
+         ],
+         "folders": {}
+        },
+        "Sheet": {
+         "files": [
+          {
+           "key": "f4abbf514d905cb6d",
+           "name": "Sheet_Matrices_1.pdf",
+           "kind": "document",
+           "added_at": "2026-12-03 19:46",
+           "telegram_file_id": "BQACAgQAAxkDAAIDHmsRX-sjl_ZOtbUdFLpXCNdH5DEbAAJBIAACCuGIUArRFcJP-1DHPQQ"
+          },
+          {
+           "key": "f7620bcacf218904d",
+           "name": "Sheet_Matrices_2.pdf",
+           "kind": "document",
+           "added_at": "2026-12-03 19:46",
+           "telegram_file_id": "BQACAgQAAxkDAAIDIWsRX-4kCU3x2Z9ZrGKm_qHpC5hgAAJEIAACCuGIULKo7lTIcnwJPQQ"
+          }
+         ],
+         "folders": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "s2",
+   "name": "فيزياء هندسية 1 (EMP002)",
+   "level": "Level 000",
+   "semester": 1,
+   "files": [],
+   "folders": {
+    "د/ ميلاد سمير عوض": {
+     "files": [],
+     "folders": {
+      "Lec1_Circular Motion": {
+       "files": [
+        {
+         "key": "fcbf8b3756e43afb8",
+         "name": "Circular_Motion.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDHGsRX-fkGRptWxn2d0O4TKPdSsZ3AAI_IAACCuGIUOVnxsnafIypPQQ"
+        },
+        {
+         "key": "f80cefa2cb6cca885",
+         "name": "Uniform_Circular_Motion.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDH2sRX-uDJhq1EmQj_FPvdhdrj0IoAAJCIAACCuGIUDvZ__wpt23KPQQ"
+        }
+       ],
+       "folders": {
+        "Quiz": {
+         "files": [
+          {
+           "key": "f762a85c7232484a5",
+           "name": "Online Quiz (2)_The Law of Gravity.pdf",
+           "kind": "document",
+           "added_at": "2026-12-03 19:46",
+           "telegram_file_id": "BQACAgQAAxkDAAIDImsRX-9_O6bZb3NnRuWb1WsQSdhWAAJFIAACCuGIUATLF5MUsolbPQQ"
+          },
+          {
+           "key": "fe8cbf9331820aee2",
+           "name": "Online Quiz on Uniform Circular Motion.pdf",
+           "kind": "document",
+           "added_at": "2026-12-03 19:46",
+           "telegram_file_id": "BQACAgQAAxkDAAIDJGsRX_L5zQXuFotYRydlhvBA5VP9AAJHIAACCuGIUHhKxohR0tuJPQQ"
+          }
+         ],
+         "folders": {}
+        },
+        "Sheet": {
+         "files": [
+          {
+           "key": "f7de87634f8b846ae",
+           "name": "1-_Solved_Problems_on__Circuilar_Motion.pdf",
+           "kind": "document",
+           "added_at": "2026-12-03 19:46",
+           "telegram_file_id": "BQACAgQAAxkDAAIDJmsRX_UfRHiJSVZ-7ypK161clSPVAAJJIAACCuGIUKVcSli6TC-GPQQ"
+          },
+          {
+           "key": "f719ab7f23532ea16",
+           "name": "2-_Tutorial_(1)___Uniform_Circular_Motion.pdf",
+           "kind": "document",
+           "added_at": "2026-12-03 19:46",
+           "telegram_file_id": "BQACAgQAAxkDAAIDKGsRX_h7BNrOLuZvz1SKlh8-TOPmAAJLIAACCuGIUNX1JxxHGrjaPQQ"
+          }
+         ],
+         "folders": {}
+        }
+       }
+      },
+      "Lec2_Gravity force lab": {
+       "files": [],
+       "folders": {
+        "Lab_Gravity and orbits Lab": {
+         "files": [
+          {
+           "key": "f53f13046a1cc5bcd",
+           "name": "gravity-and-orbits_en.html",
+           "kind": "document",
+           "added_at": "2026-12-03 19:46",
+           "telegram_file_id": "BQACAgQAAxkDAAIDKmsRX_2lPwV2T0QxutLq1U3CBbU9AAJNIAACCuGIUJqTse-y_aQwPQQ"
+          },
+          {
+           "key": "f29d44db4af8f7f97",
+           "name": "Lab(2)_Gravity and Orbits Lab Simulation.pdf",
+           "kind": "document",
+           "added_at": "2026-12-03 19:46",
+           "telegram_file_id": "BQACAgQAAxkDAAIDLGsRYAAB0z0wSHjptDJABXc9a6XcwAACTyAAAgrhiFDBjSDsizfzPD0E"
+          }
+         ],
+         "folders": {}
+        },
+        "Lab_Gravity force Lab": {
+         "files": [
+          {
+           "key": "f0dc8662cec883b8e",
+           "name": "gravity-force-lab_en.pdf",
+           "kind": "document",
+           "added_at": "2026-12-03 19:46",
+           "telegram_file_id": "BQACAgQAAxkDAAIDL2sRYANNvR6U1QYKDJajKEK1dPeyAAJSIAACCuGIUJMCZ47AIqsTPQQ"
+          },
+          {
+           "key": "f0355544aca44566a",
+           "name": "gravity-force-lab_en.html",
+           "kind": "document",
+           "added_at": "2026-12-03 19:46",
+           "telegram_file_id": "BQACAgQAAxkDAAIDM2sRYAfHDcKCTUbLityXyZtQbmCRAAJWIAACCuGIUGXHspeW7M4IPQQ"
+          },
+          {
+           "key": "f00ccd84057f48623",
+           "name": "Lab_Gravity Force Lab Simulation.pdf",
+           "kind": "document",
+           "added_at": "2026-12-03 19:46",
+           "telegram_file_id": "BQACAgQAAxkDAAIDNmsRYAtYpfO5YIerPdORTfKZLsDpAAJZIAACCuGIUEZR8DP2Hcp-PQQ"
+          }
+         ],
+         "folders": {}
+        }
+       }
+      },
+      "Lec2_The Law of gravity": {
+       "files": [
+        {
+         "key": "f161d9a4d4bcccd08",
+         "name": "the law of gravity _1_A.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDOWsRYA64eNGvcAMpd9CrxashqMlnAAJcIAACCuGIUBc27L6090TpPQQ"
+        },
+        {
+         "key": "fe9eb2e2acba68f6f",
+         "name": "The law of gravity _1.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDPGsRYBKoDNaREzMGYb0pBo_s4FH2AAJfIAACCuGIULPgnSTRJoIAAT0E"
+        },
+        {
+         "key": "fc9a0a8d811dc80ea",
+         "name": "The law of gravity _2.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDQGsRYBZjuVI963ZCMXvRBf1sIaMKAAJjIAACCuGIUMzViWhz_MGjPQQ"
+        },
+        {
+         "key": "f785f2f2ed49f2369",
+         "name": "The law of gravity _3.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDQ2sRYBzQit-ZwbXjcjFbvT_a-_KvAAJmIAACCuGIUNk6q14LfxN_PQQ"
+        },
+        {
+         "key": "f59366faad7dca9ca",
+         "name": "the law of Gravity part_2_A.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDRWsRYCA-DpgqPpglZzHny6Am26XRAAJoIAACCuGIUNfPq1V8TNExPQQ"
+        }
+       ],
+       "folders": {
+        "Sheet": {
+         "files": [
+          {
+           "key": "fae3b26d9ddf28bdf",
+           "name": "Tutorial Sheet law of gravity_L1_T1.pdf",
+           "kind": "document",
+           "added_at": "2026-12-03 19:46",
+           "telegram_file_id": "BQACAgQAAxkDAAIDR2sRYCMFMI3LNIiFfZy_xX-MBX2YAAJqIAACCuGIUOjqCrSrFFZtPQQ"
+          },
+          {
+           "key": "f10b45722dd660896",
+           "name": "Tutorial Sheet law of gravity_L2_T2.pdf",
+           "kind": "document",
+           "added_at": "2026-12-03 19:46",
+           "telegram_file_id": "BQACAgQAAxkDAAIDSWsRYCbhFaTt-8j5rYWKFwdF17ETAAJsIAACCuGIUAHmTYNpadSPPQQ"
+          }
+         ],
+         "folders": {}
+        }
+       }
+      },
+      "lec3_Elasticity": {
+       "files": [
+        {
+         "key": "fe8169f0aae6b620d",
+         "name": "Elasticity_Arabic.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDS2sRYCpkLiqe1KANQTWN-LTuELLXAAJuIAACCuGIUBTlvapWbhYiPQQ"
+        },
+        {
+         "key": "f896d4556a3116e3b",
+         "name": "Elasticity.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDTmsRYC7X0LYDU9j9EeS37wbpgQs1AAJxIAACCuGIUL9N311v_WZvPQQ"
+        },
+        {
+         "key": "f34c3a36c937230bf",
+         "name": "Tutorial Sheet on Elasticicty.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDUGsRYDIHtaukXC3cVWi0jnLK7h9jAAJzIAACCuGIUEOtgpEI5a8yPQQ"
+        }
+       ],
+       "folders": {}
+      },
+      "Lec4_Simple Harmonic motion": {
+       "files": [
+        {
+         "key": "fa79aab60e9b1b40e",
+         "name": "S.H.M..pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDU2sRYDevzqm_DIl2-jvnYpVBwR5fAAJ2IAACCuGIUPpIjtnikO_UPQQ"
+        },
+        {
+         "key": "f317d7b15e83fb854",
+         "name": "SHM_MCQ.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDVWsRYDpbPaYpVtg6IGL_A66QOX0DAAJ4IAACCuGIUGlMASrZOelpPQQ"
+        },
+        {
+         "key": "fb4e26943c0d375d2",
+         "name": "Simple Harmonic Motion.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDV2sRYD6Kv3MNnKUTW0WFu0O2XE_RAAJ6IAACCuGIUMZYkMVpwyDmPQQ"
+        },
+        {
+         "key": "f0dbdc416499a9c4b",
+         "name": "Tutorial sheet on Simple Harmonic Motion.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDWWsRYEHEOVGX5dDjvkVP3bO7AeLFAAJ8IAACCuGIUMu9LN6syTtdPQQ"
+        }
+       ],
+       "folders": {
+        "SHM": {
+         "files": [
+          {
+           "key": "f554577d41fa841b1",
+           "name": "Zag prep Simple Harmonic Motion SHM.pdf",
+           "kind": "document",
+           "added_at": "2026-12-03 19:46",
+           "telegram_file_id": "BQACAgQAAxkDAAIDXWsRYEjeBfGzsLTeg9A_X2Vb-fXlAAKAIAACCuGIUDyeWNtNAAFdIT0E"
+          },
+          {
+           "key": "f49de1a09cf14e00e",
+           "name": "Zag prep. SHM solved problems .pdf",
+           "kind": "document",
+           "added_at": "2026-12-03 19:46",
+           "telegram_file_id": "BQACAgQAAxkDAAIDYGsRYE7xi3ALM5rzCnYpRumrxdVDAAKDIAACCuGIUPverp2yt1kEPQQ"
+          }
+         ],
+         "folders": {}
+        }
+       }
+      },
+      "Lec5_ temperature & Heat": {
+       "files": [
+        {
+         "key": "f6c534c12a61ed40b",
+         "name": "Heat and first law of thermodynamics.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDYmsRYFKMxjDmzyX4QO1229DI84AFAAKFIAACCuGIUKkYiidFfvQIPQQ"
+        },
+        {
+         "key": "f50ddc011372c5002",
+         "name": "Temperature.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDZGsRYFYrOUE5TnGp1oKHxJLbGOHoAAKHIAACCuGIUGj0Q12c_6dVPQQ"
+        }
+       ],
+       "folders": {
+        "Sheets": {
+         "files": [
+          {
+           "key": "f7fd796ef17ab5abf",
+           "name": "Tutorial sheet Heat and the first law of thermodynamics.pdf",
+           "kind": "document",
+           "added_at": "2026-12-03 19:46",
+           "telegram_file_id": "BQACAgQAAxkDAAIDZmsRYFlT_Phv0C-CbjIR9OeaF_9DAAKJIAACCuGIUCyoRZGMiEgQPQQ"
+          },
+          {
+           "key": "f9352bd3e5369ad72",
+           "name": "Tutorial sheet on Temperature.pdf",
+           "kind": "document",
+           "added_at": "2026-12-03 19:46",
+           "telegram_file_id": "BQACAgQAAxkDAAIDaGsRYFzuKs4ddtjaSlSCPI7qXcUUAAKLIAACCuGIUHDXeWYJ7Ys0PQQ"
+          }
+         ],
+         "folders": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "s3",
+   "name": "ميكانيكا هندسية 1 (EMP003)",
+   "level": "Level 000",
+   "semester": 1,
+   "files": [],
+   "folders": {
+    "Lec1_Force Vectors 2D": {
+     "files": [
+      {
+       "key": "f202076a96a8edae7",
+       "name": "1._Force_Vectors_2D.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDLmsRYAK7RqLX1MVsezkZ9vbEnmFfAAJRIAACCuGIUEPQe7z4tO65PQQ"
+      },
+      {
+       "key": "f9a4d5b9762b2ed8e",
+       "name": "WhatsApp Image 2022-10-07 at 13.54.07 (1).jpeg",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDMWsRYAXo0BlbLgAB6TUIXJLR8jDx7wACVCAAAgrhiFBflWjNRfQ9fD0E"
+      },
+      {
+       "key": "f7ec0107b75e93df7",
+       "name": "WhatsApp Image 2022-10-07 at 13.54.07 (2).jpeg",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDMmsRYAfb_K-fm6y_EEhgk7w5M1PjAAJVIAACCuGIUFq3UYLN1EDePQQ"
+      },
+      {
+       "key": "f28e1dada0f27724e",
+       "name": "WhatsApp Image 2022-10-07 at 13.54.07 (3).jpeg",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDNWsRYAp406AOAdPz_-UBY7634aMWAAJYIAACCuGIUK8JtxEJjdI9PQQ"
+      },
+      {
+       "key": "f900a9874d699170d",
+       "name": "WhatsApp Image 2022-10-07 at 13.54.07.jpeg",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDN2sRYAwAAa2jvxis3LJdKBkm_-iBXAACWiAAAgrhiFB91Yzl3WDG1j0E"
+      }
+     ],
+     "folders": {}
+    },
+    "Lec2_Force Vectors 3D": {
+     "files": [
+      {
+       "key": "f700b1daa31e206d4",
+       "name": "2. Force Vectors 3D.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDOmsRYA8ImWetOJfF_ZXx7ypD7VgdAAJdIAACCuGIUJg_Fa9vfzKJPQQ"
+      },
+      {
+       "key": "f7703391960b299e4",
+       "name": "lec 2 whiteboard.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDPWsRYBIS8ORGhpOt3iMEFTGqJwABzgACYCAAAgrhiFBFPqg36nte1z0E"
+      },
+      {
+       "key": "f3b51c3a1677c3f27",
+       "name": "section 2.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDP2sRYBZZ6uFbV1QeMlThj7X4Is-EAAJiIAACCuGIUMI3a6iYlcrAPQQ"
+      }
+     ],
+     "folders": {}
+    },
+    "Lec3_Moments 2D": {
+     "files": [
+      {
+       "key": "f2a6a2a7dc1bf5287",
+       "name": "3. Moments (2D).pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDQWsRYBnVFwF1Gg_k1N7u_y4uYpgVAAJkIAACCuGIUHcAAUHRbEeE1z0E"
+      },
+      {
+       "key": "fa879811b58a36906",
+       "name": "hw6.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDQmsRYBv-qzcaOihaeNVruysL6xbRAAJlIAACCuGIUFy4gSAFfyWWPQQ"
+      },
+      {
+       "key": "f7db295faf8b2d2e0",
+       "name": "Lec 3 whiteboard.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDRGsRYB8fm23ZIgXEPyDzllMdhP_KAAJnIAACCuGIUMBamy6_DVWbPQQ"
+      },
+      {
+       "key": "fc32ca8de7cbadbf9",
+       "name": "Sec 3 whiteboard.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDRmsRYCKj9OOG1vaLKq_E1ll8KJtVAAJpIAACCuGIUPKDSqdGaLzRPQQ"
+      }
+     ],
+     "folders": {}
+    },
+    "Lec4_Moments 3D": {
+     "files": [
+      {
+       "key": "f2b0459f756d4ec93",
+       "name": "4. Moments (3D).pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDSGsRYCSUbANMy2yXVFaLQT_4EJREAAJrIAACCuGIUBLqoxzXCFJSPQQ"
+      },
+      {
+       "key": "f2ea069ac712f2f23",
+       "name": "Lecture 4 whiteboard.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDSmsRYCckKRxOTok11F4RxBJaL2i_AAJtIAACCuGIUJ1Ur5M9z1E8PQQ"
+      },
+      {
+       "key": "f08761bfba1014436",
+       "name": "Section 4 whiteboard.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDTGsRYCoOPDT5bc79Sn7I_wl_Bmt9AAJvIAACCuGIUEZhhUWJQxbUPQQ"
+      }
+     ],
+     "folders": {}
+    },
+    "Lec5_Equivalent Systems 1": {
+     "files": [
+      {
+       "key": "f07387b2db78ef1e7",
+       "name": "4. Equivalent systems 1.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDTWsRYC25hBM-SPlxCw9sCX_8AlCJAAJwIAACCuGIUJ5cnfAJjbB6PQQ"
+      },
+      {
+       "key": "ff8c835663c4b109a",
+       "name": "Lecture 5 whiteboard.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDT2sRYDBeHZjScCJpilHd1ar5x9c1AAJyIAACCuGIULFjS-HvBsKEPQQ"
+      },
+      {
+       "key": "f7838c276adc624c1",
+       "name": "Section 5 whiteboard.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDUWsRYDP9f732e2ISMt-JbRdSpr-xAAJ0IAACCuGIUHSn9CniJiMOPQQ"
+      },
+      {
+       "key": "fbf549d2c23cbf359",
+       "name": "Sheet (Four) Equivalent systems.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDUmsRYDb3buZ8ixI6LTbVJ_faebyMAAJ1IAACCuGIUIv3h8JxNMwFPQQ"
+      }
+     ],
+     "folders": {}
+    },
+    "Lec5_Equivalent Systems 2": {
+     "files": [
+      {
+       "key": "fc1cecfac33bd4abb",
+       "name": "5. Equivalent systems 2.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDVGsRYDkhBdoFkbHRcwLELdWKGpPMAAJ3IAACCuGIULGJUOpq98R8PQQ"
+      },
+      {
+       "key": "fcc3b7ae91c66d957",
+       "name": "5. Sheet (Five) Equivalent systems.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDVmsRYDyLNNlJkKADhqmBbrr7L6CHAAJ5IAACCuGIULbE2qlZ6vXxPQQ"
+      },
+      {
+       "key": "fde2159ee508e9d3d",
+       "name": "IMG-20221107-WA0001.jpg",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDWGsRYD_tsKQnHvnfrxqKGFonCOKfAAJ7IAACCuGIUPdNZbbzcNOUPQQ"
+      },
+      {
+       "key": "f1cce59eb5b138fca",
+       "name": "IMG-20221107-WA0005.jpg",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDWmsRYEGKdZTq9o7v4AqjwKImwnELAAJ9IAACCuGIUFcWDOBF4TW2PQQ"
+      },
+      {
+       "key": "f6ce4ce9c88210177",
+       "name": "IMG-20221107-WA0006.jpg",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDW2sRYEQwSWlfo2CU44Fjc9viPlFwAAJ-IAACCuGIUJ-ft8f7wa6-PQQ"
+      },
+      {
+       "key": "ffb8d0993cb945ab2",
+       "name": "IMG-20221107-WA0007.jpg",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDXGsRYEc7BH1y2z2K8Zqbcc4xKPGhAAJ_IAACCuGIUFMflOo23L8IPQQ"
+      }
+     ],
+     "folders": {}
+    },
+    "Lec6_Equilibrium": {
+     "files": [
+      {
+       "key": "f010a2847a446c14d",
+       "name": "Lecture 8.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDXmsRYEm7wHmnGAKBycWqxW5Sz86RAAKBIAACCuGIUOnpVYeSHm2uPQQ"
+      },
+      {
+       "key": "ff8296b2e109e1862",
+       "name": "Section 8.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDX2sRYE3EO74Tf8tgQS_z23eXhjpgAAKCIAACCuGIUNGCUcdo2JEtPQQ"
+      },
+      {
+       "key": "faf70cc9d1e9ab2b3",
+       "name": "Sheet 6.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDYWsRYFDtMyrHM8tqNR_tu6Qcat83AAKEIAACCuGIULNgkWodLcWWPQQ"
+      }
+     ],
+     "folders": {}
+    },
+    "Lec7_Equilibrium 3D": {
+     "files": [
+      {
+       "key": "fce52f1290c4da722",
+       "name": "Lecture 9.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDY2sRYFPzxmcL_b-8BxTheCuMp4CbAAKGIAACCuGIUJavf1HZFqJqPQQ"
+      },
+      {
+       "key": "f6efc0afd5f58d5a3",
+       "name": "Sheet 7 Equilibrium 3D.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDZWsRYFaGbCDhf4srT9gMIBLtFEf0AAKIIAACCuGIUDfVJViGotg9PQQ"
+      }
+     ],
+     "folders": {}
+    },
+    "Lec8_Frames and machine": {
+     "files": [
+      {
+       "key": "f43066ed1a7687c14",
+       "name": "lec10-7.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDZ2sRYFqOA7F4JumRQUbJ01RfeEtfAAKKIAACCuGIUAM93mwoH0yQPQQ"
+      },
+      {
+       "key": "fe1efe478c86a37f3",
+       "name": "lec10-8.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDaWsRYFx2ILqnDHxkm2vBMk1aBx5-AAKMIAACCuGIUHgIIVlukclwPQQ"
+      },
+      {
+       "key": "f9ed2a9005a56d128",
+       "name": "Lecture 10.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDamsRYGA_Mclj0MU8u6oZJE4LwxP7AAKNIAACCuGIUP7bNxv32WcOPQQ"
+      },
+      {
+       "key": "f9090b3f7d284c67b",
+       "name": "Sheet 8 Frames and Machines.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDa2sRYGMaDYEWIUTgav8cYdwH--i8AAKOIAACCuGIUJhmf18PQ0IPPQQ"
+      }
+     ],
+     "folders": {}
+    },
+    "Lec9_friction": {
+     "files": [
+      {
+       "key": "fda58307cca13a73b",
+       "name": "Friction Sheet.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDbGsRYGY703el85VE0OYAASjoXDByagACjyAAAgrhiFAjnYUF3mdBuz0E"
+      },
+      {
+       "key": "f23fa97dcae3feed5",
+       "name": "Lecture 12.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDbWsRYGmFKVSmsDT0lUottbczLi5HAAKQIAACCuGIUEY73qI0hq6jPQQ"
+      }
+     ],
+     "folders": {}
+    },
+    "Revision": {
+     "files": [
+      {
+       "key": "fcbb20e4fc24e7d54",
+       "name": "Model Video without solution.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDbmsRYGybDzbhbRyRYPWNzpS154NGAAKRIAACCuGIUM-Da7tF-irYPQQ"
+      },
+      {
+       "key": "f7a3dbc63c04d8f80",
+       "name": "Model Video.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDb2sRYHC2uWI1lrNVxSfXZyfTiSNaAAKSIAACCuGIUMZXup6nuO9jPQQ"
+      }
+     ],
+     "folders": {}
+    },
+    "Static": {
+     "files": [
+      {
+       "key": "fd0cd430d42d6b70e",
+       "name": "1544514199.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDcGsRYHQXJSAx5IIouo36r7g9VVp2AAKTIAACCuGIUMKAyD-pWLgXPQQ"
+      },
+      {
+       "key": "ff8bccf2b1151ef81",
+       "name": "equilibrium in 2d.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDcWsRYHgXf0oM2DcLedSWPonLmdemAAKUIAACCuGIUBSSnu0zuNXKPQQ"
+      },
+      {
+       "key": "f0d0081b22a26484e",
+       "name": "equilibrium in 3D.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDcmsRYHzPDVyPzN0gqGYJj7Ahsc8jAAKVIAACCuGIUAvd3ctz2RlcPQQ"
+      },
+      {
+       "key": "f15a447c863429276",
+       "name": "equivalent systems.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDc2sRYIKq8ICZSfia_L3-BzPOpqWMAAKWIAACCuGIUBAG1iYQuJjTPQQ"
+      },
+      {
+       "key": "fb60bc433bfdd850b",
+       "name": "forces in 2d.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDdGsRYIb8uyyxwLzb1NBSjefTpp6DAAKXIAACCuGIUMfPYG7aZK64PQQ"
+      },
+      {
+       "key": "f72208ac8c11889e2",
+       "name": "forces in 3d.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDdWsRYIwrlgHZdyqsChWVCR3z5b2_AAKYIAACCuGIULOoMI7StnvtPQQ"
+      }
+     ],
+     "folders": {}
+    }
+   }
+  },
+  {
+   "id": "s4",
+   "name": "كيمياء هندسية (ENE001)",
+   "level": "Level 000",
+   "semester": 1,
+   "files": [],
+   "folders": {
+    "Ahmed yaot": {
+     "files": [
+      {
+       "key": "fd27f7c44f189ccca",
+       "name": "Chapter [1] شرح م احمد ياقوت.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDB2sRX74t4ZWa1Q774ibXz2COisAxAAIqIAACCuGIUG4Bj-6HnZm9PQQ"
+      },
+      {
+       "key": "f6854e542969e52dd",
+       "name": "Chapter [2] شرح م احمد ياقوت.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDCWsRX8IAAVseyIfuOJklxyI2uAkbAgACLCAAAgrhiFA22VosLPy99z0E"
+      },
+      {
+       "key": "f4a28c66560f42f2a",
+       "name": "Chapter [3] شرح م احمد ياقوت.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDC2sRX8Z0pOl_Ub8Tm2ZCBaoVbOznAAIuIAACCuGIUPHj4gwEiMOdPQQ"
+      }
+     ],
+     "folders": {}
+    },
+    "Lecture 1": {
+     "files": [
+      {
+       "key": "ff3a8f24433227069",
+       "name": "Chapter 1 Sheet 1 solution.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDDWsRX8l8FCqsepHceDIfcf-7tBXZAAIwIAACCuGIUEnLAAHW_TMMHj0E"
+      },
+      {
+       "key": "f4bed4cc340a8a76c",
+       "name": "Lecture_1_-_Chapter_1.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDD2sRX81CWp8Js30lq3cQDzIBZ-3hAAIyIAACCuGIUF6RWA3wsD_nPQQ"
+      },
+      {
+       "key": "f9ba054a70c3008b9",
+       "name": "Sheet_1__Stoichiometry.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDEGsRX9AQLc3l3_2wDSW8dX0oQQouAAIzIAACCuGIUPbAWAJMvyIXPQQ"
+      }
+     ],
+     "folders": {}
+    },
+    "Lecture 2": {
+     "files": [
+      {
+       "key": "fdf7abcf023d18b0c",
+       "name": "Lecture 2 - Chapter 2 - Part 1.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDEmsRX9NKXy6wUjD0pQTfSBgod5YdAAI1IAACCuGIUK5Uc2y4UuKnPQQ"
+      },
+      {
+       "key": "fe6656da399970c01",
+       "name": "Lecture 2 - Sheet 2 - Part 1.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDFGsRX9ceJsQXDnDVUbcKgwof3hBxAAI3IAACCuGIUHibDuhTConwPQQ"
+      },
+      {
+       "key": "f9167f14411c1c2ce",
+       "name": "Sheet 2 States of matter.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDFmsRX9lvdq5iHpjuwcuHcjqm8oIDAAI5IAACCuGIUHJy23O7iDONPQQ"
+      }
+     ],
+     "folders": {}
+    },
+    "Lecture 3": {
+     "files": [
+      {
+       "key": "f18783cb4bcff6c07",
+       "name": "Lecture 3 - Chapter 2 - Part 2.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDF2sRX91WdxVW42F-AvJ-w05qfAL4AAI6IAACCuGIUEjYj-A1CDhRPQQ"
+      },
+      {
+       "key": "fdf8a561bc134deff",
+       "name": "Sheet 2 - Part 2.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDGGsRX-D9oFiP18D1nJc7_IkzjnaRAAI7IAACCuGIUCLhwihsHZ7mPQQ"
+      }
+     ],
+     "folders": {}
+    },
+    "Lecture 4": {
+     "files": [
+      {
+       "key": "faa7de5574a5d8717",
+       "name": "Lecture 4 - Chapter 3.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDGmsRX-QQ1aDqNysTXLmAlHykPCRtAAI9IAACCuGIUBF-OdDvtZkiPQQ"
+      },
+      {
+       "key": "f33a0916f3e1d9532",
+       "name": "Sheet 3 Solutions Chemistry.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDHWsRX-hxn498IyA38SUuN_952AABIwACQCAAAgrhiFCbX2MCfXeGbz0E"
+      }
+     ],
+     "folders": {}
+    },
+    "Lecture 5": {
+     "files": [
+      {
+       "key": "f7a92a4e1cadcba80",
+       "name": "Lecture 5 - Chapter 3.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDIGsRX-wRtI1ithBzTDmA87frS875AAJDIAACCuGIUO2BJ3B7mbiQPQQ"
+      }
+     ],
+     "folders": {}
+    },
+    "Lecture 6": {
+     "files": [
+      {
+       "key": "f2f4d1866cfce2609",
+       "name": "Lecture 6 - Chapter 4 Chemical Equilibrium.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDI2sRX_DDYDMz2Q-b4QyZqQZUGvZKAAJGIAACCuGIUK-qFIC749S4PQQ"
+      },
+      {
+       "key": "ff19d341b95ac575f",
+       "name": "Sheet 4 Equilibrium (AutoRecovered).pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDJWsRX_P8yQrksZBiSYMMP-UshjARAAJIIAACCuGIUHu-00F_IF9ZPQQ"
+      }
+     ],
+     "folders": {}
+    },
+    "Lecture 7": {
+     "files": [
+      {
+       "key": "fbd1351bda26ceefe",
+       "name": "Lecture 7 - Chapter 4 Chemical Equilibrium.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDJ2sRX_ZS23FuMe5hb9uDvzDflINMAAJKIAACCuGIULOj7EJNLH_oPQQ"
+      }
+     ],
+     "folders": {}
+    },
+    "Lecture 8": {
+     "files": [
+      {
+       "key": "fe49e5606e6192619",
+       "name": "Lecture 8 - Chapter 5 Thermochemistry.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDKWsRX_r9-wGE27sEdc0vJQLKkHMyAAJMIAACCuGIUIewJbMDfz30PQQ"
+      },
+      {
+       "key": "f984ca8f458bd4742",
+       "name": "Sheet - Thermochemistry.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDK2sRX_7QiQw6s2ixpdW8_8Qm80QzAAJOIAACCuGIUCJe0DFgxurNPQQ"
+      }
+     ],
+     "folders": {}
+    },
+    "Lecture 9": {
+     "files": [
+      {
+       "key": "fa1290f6345b4b312",
+       "name": "Lecture 9 - Chapter 6 Fuels and Combustion.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDLWsRYAJQA_PzQyxysYUE9F9UC9wOAAJQIAACCuGIUMqGLtfEEqRYPQQ"
+      },
+      {
+       "key": "fd599e524d9a062be",
+       "name": "Sheet-Fuels and combustion.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDMGsRYAV0IkGqXXV5N7pKtFAjJrPMAAJTIAACCuGIUHaUtUvKrkmZPQQ"
+      }
+     ],
+     "folders": {}
+    },
+    "Lecture 10": {
+     "files": [
+      {
+       "key": "f45eb570a98025ef0",
+       "name": "Lecture 10 - Chapter 7 Rate of Reaction.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDNGsRYAg-PyRWJVtkDAkqwP4I2NOmAAJXIAACCuGIUH-nAhH809TdPQQ"
+      },
+      {
+       "key": "f20a7e99b37e52bc7",
+       "name": "Lecture 10 - Chapter 7 Rate of Reaction.pptx",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDOGsRYA0Uu53n-SoXkX96yZMhWK9uAAJbIAACCuGIUPerNYdS7o8HPQQ"
+      }
+     ],
+     "folders": {}
+    },
+    "Oral": {
+     "files": [
+      {
+       "key": "fbc56398cfb83bab1",
+       "name": "Oral ZNU.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDO2sRYBGMgUAErwx9OpD1ffGtZZMFAAJeIAACCuGIUC1n3GEajG99PQQ"
+      },
+      {
+       "key": "f0eb2a5fdc519c8de",
+       "name": "اسئلة استرشادية شفوي الكيمياء2023.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDPmsRYBXTTd9laDeuhVS6Sx1M9ZsXAAJhIAACCuGIUEFpHw3eecp2PQQ"
+      }
+     ],
+     "folders": {}
+    }
+   }
+  },
+  {
+   "id": "s5",
+   "name": "رسم هندسي وإسقاط 1 (DPE011)",
+   "level": "Level 000",
+   "semester": 1,
+   "files": [],
+   "folders": {
+    "د/ شريف رضوان": {
+     "files": [],
+     "folders": {
+      "Drawing": {
+       "files": [
+        {
+         "key": "f4d728595e048e946",
+         "name": "drawing_book_term_1.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIC-GsRX3oCS5eBl7BQ7pGB-6enO4O9AAIbIAACCuGIUJYQVnPylcGxPQQ"
+        }
+       ],
+       "folders": {}
+      },
+      "Projection": {
+       "files": [
+        {
+         "key": "f1f7449615634cb30",
+         "name": "New Microsoft Word Document.docx",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIC-msRX4C6ZzqdUbfp9dIGXnKY8dlEAAIdIAACCuGIUGVd0OPJHwTmPQQ"
+        },
+        {
+         "key": "fbfbc3bd2d42f39b6",
+         "name": "Sheet Problems Term 1.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIC-WsRX33KrtdFx6KFb6Hw7hyfBbsCAAIcIAACCuGIUCqwwJJ0uZFhPQQ"
+        }
+       ],
+       "folders": {
+        "Chapter 1": {
+         "files": [
+          {
+           "key": "f44e06d32f2961bb3",
+           "name": "Ch1-Representation of The point-DR Sherif Radwan.pdf",
+           "kind": "document",
+           "added_at": "2026-12-03 19:46",
+           "telegram_file_id": "BQACAgQAAxkDAAIC-2sRX4NPGU4ugIMlatbftgRimCjnAAIeIAACCuGIUESqrppnsihbPQQ"
+          },
+          {
+           "key": "f67d64c36bacf1894",
+           "name": "ch1-Sheet Solution of The Point-DR Sherif Radwan.pdf",
+           "kind": "document",
+           "added_at": "2026-12-03 19:46",
+           "telegram_file_id": "BQACAgQAAxkDAAIC_GsRX4b1HDBr98JFvgH7d6AwtYTZAAIfIAACCuGIUNlcBdMfuzsaPQQ"
+          }
+         ],
+         "folders": {}
+        },
+        "Chapter 2": {
+         "files": [
+          {
+           "key": "f406b554db09d05b8",
+           "name": "Ch2-Representation of The straight line-DR Sherif Radwan.pdf",
+           "kind": "document",
+           "added_at": "2026-12-03 19:46",
+           "telegram_file_id": "BQACAgQAAxkDAAIC_WsRX4kSt4wYKjNucCiWd6jkunzZAAIgIAACCuGIUMYSJ1zaGGv0PQQ"
+          },
+          {
+           "key": "f559d4a299e34f919",
+           "name": "Ch2-Sheet solution of The straight line-DR Sherif Radwan.pdf",
+           "kind": "document",
+           "added_at": "2026-12-03 19:46",
+           "telegram_file_id": "BQACAgQAAxkDAAIC_msRX4x4oPV2a7PAZLGNXjN_zIQLAAIhIAACCuGIUNrblxOVWIngPQQ"
+          }
+         ],
+         "folders": {}
+        },
+        "Chapter 3": {
+         "files": [
+          {
+           "key": "fd088e72e70ab4f8f",
+           "name": "Ch3-Representation of The plane-Dr Sherif Radwan.pdf",
+           "kind": "document",
+           "added_at": "2026-12-03 19:46",
+           "telegram_file_id": "BQACAgQAAxkDAAIC_2sRX5BE5seJzI6jtHM0E8Y-3ct-AAIiIAACCuGIUONF6yWFpkzrPQQ"
+          },
+          {
+           "key": "f1db1f7cb5f372217",
+           "name": "Ch3-Sheet Solution of The plane-Dr Sherif Radwan.pdf",
+           "kind": "document",
+           "added_at": "2026-12-03 19:46",
+           "telegram_file_id": "BQACAgQAAxkDAAIDAAFrEV-Tit18qktJy49k4LAyl58cLAACIyAAAgrhiFB4CwckI8ltgT0E"
+          }
+         ],
+         "folders": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "s6",
+   "name": "لغة أجنبية فنية (TFL001)",
+   "level": "Level 000",
+   "semester": 1,
+   "files": [],
+   "folders": {
+    "د/ دعاء أحمد": {
+     "files": [
+      {
+       "key": "f88639166331c69a8",
+       "name": "DOC-20221230-WA0008..pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIC9msRX2IivyvlxRwdW5vGXQgf1s2YAAIZIAACCuGIUKMRmGOJ2RVdPQQ"
+      },
+      {
+       "key": "f36bd16db2d03f01a",
+       "name": "الجامعة_الاهلية_اللغة_انجليزى_(4).pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIC92sRX2XHhvgH7fl6gKJLbMuHnL9uAAIaIAACCuGIUFsftLZQHBqrPQQ"
+      }
+     ],
+     "folders": {}
+    }
+   }
+  },
+  {
+   "id": "s7",
+   "name": "رياضيات هندسية 2 (EMP005)",
+   "level": "Level 000",
+   "semester": 2,
+   "files": [],
+   "folders": {
+    "د/ نورهان علاء": {
+     "files": [
+      {
+       "key": "f12ea3fcbfec4e634",
+       "name": "maths....pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDmWsRYYtsVTrXI-hsuTJiEWyb8D8WAAK8IAACCuGIUGYPdslfk_W8PQQ"
+      }
+     ],
+     "folders": {
+      "Lecture 1 _week 1": {
+       "files": [
+        {
+         "key": "f7b3e890a8480bc39",
+         "name": "conic parabola Norhan.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDnGsRYY_4_oURKdJtm9mlOsWyAbP9AAK_IAACCuGIUCBVWWnAFPQ3PQQ"
+        },
+        {
+         "key": "f29b48e211814eb74",
+         "name": "Conic Sections القطوع المخروطية_parabola.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDnmsRYZR8gmiF4se9tsIuh1VZxrV3AALBIAACCuGIUL0rmqqvVHRdPQQ"
+        },
+        {
+         "key": "f20da7194f083b490",
+         "name": "whiteboard_doc_010544.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDoGsRYZifgqlbE_Dt1T84eSc3Fu-BAALEIAACCuGIUI9c2RKI7cTXPQQ"
+        }
+       ],
+       "folders": {
+        "Sheet1": {
+         "files": [
+          {
+           "key": "f89fff548ccf6d886",
+           "name": "Conic Sections القطوع المخروطية_sheet.pdf",
+           "kind": "document",
+           "added_at": "2026-12-03 19:46",
+           "telegram_file_id": "BQACAgQAAxkDAAIDoWsRYZzxQpYzqEdRs8CB8W6wXO44AALFIAACCuGIUIupzGG49YaTPQQ"
+          }
+         ],
+         "folders": {}
+        }
+       }
+      },
+      "Lecture 2_week 2": {
+       "files": [
+        {
+         "key": "f97ac2a3ce4ea5de9",
+         "name": "conic Ellipse Norhan.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDo2sRYaFjCbJr0JALJBnuI1pNs44nAALHIAACCuGIUIsyEH8jQoFAPQQ"
+        },
+        {
+         "key": "f9810e36d7a0ef5e9",
+         "name": "Conic Sections القطوع المخروطية_Ellipse.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDpWsRYaUtL_1hfENJ5pDYA9l7Jp4jAALJIAACCuGIUCJANMGBKLEJPQQ"
+        }
+       ],
+       "folders": {}
+      },
+      "Lecture 3_Week3": {
+       "files": [
+        {
+         "key": "fadbbda253e136508",
+         "name": "conic hyperabola Norhan.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDpmsRYanaxLFu-u2orWnJfSPYsyueAALKIAACCuGIUDcjEPBCZojlPQQ"
+        },
+        {
+         "key": "fd6ec10cacbb0b157",
+         "name": "Conic Sections القطوع المخروطية_hyperabo.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDqGsRYa2f8SqQIxICofaQiTT5mdDFAALMIAACCuGIUMsQCPuN0L3vPQQ"
+        }
+       ],
+       "folders": {}
+      },
+      "Week(4)": {
+       "files": [
+        {
+         "key": "fd60864f96ab9a618",
+         "name": "Ch_1_Indefinite Integral.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDqmsRYbBuAyeGGnfGXrbRgbu9NrTGAALOIAACCuGIUMNH_XNmmOeVPQQ"
+        },
+        {
+         "key": "fb1320236ad514ae0",
+         "name": "Sheet1_Indefinite Integration.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDrGsRYbOiOaYCZ7o1JTB_jLaLJnbfAALQIAACCuGIUEbYKlwO6hANPQQ"
+        },
+        {
+         "key": "f214b59feb53cc029",
+         "name": "whiteboard_doc.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDrWsRYbf4ZtEFbPA0lLlX9oXjMeJyAALRIAACCuGIUNRSB1P87qw9PQQ"
+        },
+        {
+         "key": "f829ef1a9c44dd889",
+         "name": "ملخص تفاضل و تكامل.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDrmsRYbv2jg0l1iyuDLmhS4JPgcSpAALSIAACCuGIUKIAAfoOA_iFNT0E"
+        }
+       ],
+       "folders": {}
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "s8",
+   "name": "فيزياء هندسية 2 (EMP006)",
+   "level": "Level 000",
+   "semester": 2,
+   "files": [],
+   "folders": {
+    "Week(4)": {
+     "files": [
+      {
+       "key": "fcad9885c9b43e2ad",
+       "name": "board 5-3-2023.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDimsRYW4Ft13LjykwDgPAAAH4XqtImwACrSAAAgrhiFDTjJwCqe09Gz0E"
+      }
+     ],
+     "folders": {}
+    },
+    "Week(5)": {
+     "files": [
+      {
+       "key": "fb703053938d7f77d",
+       "name": "whiteboard_doc_021651.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDjmsRYXKm8MzIOaQ-ZHJ9Qghu9N9wAAKxIAACCuGIUGbv3mOkHIpGPQQ"
+      }
+     ],
+     "folders": {}
+    },
+    "2nd term prep 2023": {
+     "files": [
+      {
+       "key": "f5d389e155b9ffa8c",
+       "name": "2nd term prep 2023.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDf2sRYWQss5c1wXJe-AP08q0ujQ_8AAKiIAACCuGIULjuwxyAUt4WPQQ"
+      },
+      {
+       "key": "f37bd41e1f7195748",
+       "name": "IMG-20230214-WA0003.jpg",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDg2sRYWee0__TT24vuQnFZNnADe-3AAKmIAACCuGIUA_x8smSIVM9PQQ"
+      },
+      {
+       "key": "fbdbfd83575cbdf53",
+       "name": "IMG-20230214-WA0004.jpg",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDhmsRYWoara-H8F_K61yQmu0uDp9YAAKpIAACCuGIUOFavil5hMhhPQQ"
+      }
+     ],
+     "folders": {}
+    }
+   }
+  },
+  {
+   "id": "s9",
+   "name": "رسم هندسي وإسقاط 2 (DPE012)",
+   "level": "Level 000",
+   "semester": 2,
+   "files": [],
+   "folders": {
+    "د/ شريف رضوان": {
+     "files": [],
+     "folders": {
+      "Drawing": {
+       "files": [
+        {
+         "key": "fad8b7c2c3bbe5d49",
+         "name": "CHAPTER ( 1 ) Pictorial projection ( pdf ) (1).pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDemsRYV-U1x1mNLjz-w3rrXHdoyYdAAKdIAACCuGIUMObmSvSFkZCPQQ"
+        },
+        {
+         "key": "fb30748b5a2c84408",
+         "name": "Engineering drawing book t2.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDfmsRYWRsgQuL0WgC38vF7Ebro8xwAAKhIAACCuGIUIVMw1etReh-PQQ"
+        }
+       ],
+       "folders": {}
+      },
+      "Projection": {
+       "files": [
+        {
+         "key": "f4df203dc6d8f4240",
+         "name": "Ch4-Auxiliary projection.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDgmsRYWcOvZ3rtf49JPjM1Fmh7nXKAAKlIAACCuGIUPIm4OZBFiCYPQQ"
+        },
+        {
+         "key": "fe651f8c987e1a889",
+         "name": "شيت الاسقاط المساعد .pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDhWsRYWmBlrYRvOBvMiV4rLGBPXPsAAKoIAACCuGIUIt-xCHiG8mCPQQ"
+        },
+        {
+         "key": "fabbe027d505f4861",
+         "name": "شيتات الإسقاط ف2 .pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDiWsRYW7RzbQ3EGCbojnQsgf3faKMAAKsIAACCuGIUBhuvUdGZe9OPQQ"
+        }
+       ],
+       "folders": {}
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "s10",
+   "name": "ميكانيكا هندسية 2 (EMP007)",
+   "level": "Level 000",
+   "semester": 2,
+   "files": [],
+   "folders": {
+    "Lecture 1 _week 1": {
+     "files": [
+      {
+       "key": "facf1556514d7969c",
+       "name": "Homework Sheets 2023.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDd2sRYVLmPVKp_CPAdxd6htWzIxQgAAKaIAACCuGIUIEnIix4uHRfPQQ"
+      },
+      {
+       "key": "fdf97cb4d3d6ce255",
+       "name": "Sheet 1 .pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDeGsRYVfAqrPlF6fAapafN6HYZxrnAAKbIAACCuGIUAMrHh1rAAFlNj0E"
+      },
+      {
+       "key": "f7c307ff8f8b9ba92",
+       "name": "whiteboard_doc_١١٣٤٥٦.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDeWsRYVmZ6_i3R3zNEkejSQwNxAcPAAKcIAACCuGIUDqF5f6cmDVtPQQ"
+      }
+     ],
+     "folders": {}
+    },
+    "Lecture 2_week 2": {
+     "files": [
+      {
+       "key": "f69c73f61ee7f3fa5",
+       "name": "whiteboard_doc_114730.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDe2sRYV9zF-0Y4gu4919O-dHC1sQdAAKeIAACCuGIUKGBt3VOsT-yPQQ"
+      }
+     ],
+     "folders": {}
+    }
+   }
+  },
+  {
+   "id": "s11",
+   "name": "تكنولوجيا إنتاج (DPE001)",
+   "level": "Level 000",
+   "semester": 2,
+   "files": [],
+   "folders": {
+    "Chapter 1": {
+     "files": [
+      {
+       "key": "f8a59414f8b30eea2",
+       "name": "1-INDUSTRIAL SAFETY.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDmGsRYYm3jrruSzfy27YGJsSCillEAAK7IAACCuGIUPDgSC_AKubsPQQ"
+      }
+     ],
+     "folders": {}
+    },
+    "Chapter 2": {
+     "files": [
+      {
+       "key": "fa928c201670c868f",
+       "name": "2_engineering materials.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDmmsRYYxs2sR7ztlqGNiz0jfubecpAAK9IAACCuGIUHoC-_TovC5JPQQ"
+      },
+      {
+       "key": "f36b323f94cceab95",
+       "name": "Assignment 2.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDm2sRYY-SX7l9JJvNbzbeeITEF_E1AAK-IAACCuGIUJCuLIOP0lbhPQQ"
+      },
+      {
+       "key": "fc9042f8451ba500d",
+       "name": "Example_Eng Materials.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDnWsRYZKUV88AARHfn5o5RlEHSsECWQACwCAAAgrhiFA2fFY_hROxCj0E"
+      }
+     ],
+     "folders": {}
+    },
+    "Chapter 3": {
+     "files": [
+      {
+       "key": "ff00b6e161c52bda7",
+       "name": "7-Machining Processes.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDn2sRYZWpRxpPN8oZXSVh1FOkxy-OAALCIAACCuGIUDZLG3JCRbrYPQQ"
+      },
+      {
+       "key": "f9ee9636b3e559ffe",
+       "name": "Drilling.mp4",
+       "kind": "video",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BAACAgQAAxkDAAIDr2sRYcOAfYUvWj1AwLQ607dD-hc1AALTIAACCuGIUC4ZibfUujx4PQQ"
+      },
+      {
+       "key": "f8a274e10f864a3cf",
+       "name": "Grinding Machines-Bench and surface Grinding.mp4",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDpGsRYaT63v4b2Z-K-DBI1JdECGhbAALIIAACCuGIUAG3kdPM26A2PQQ"
+      },
+      {
+       "key": "f16144fe294651544",
+       "name": "machining workshop.mp4",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDp2sRYax548Gmpkg_nVxFw8rZyrhEAALLIAACCuGIUM6T2-csayOmPQQ"
+      }
+     ],
+     "folders": {}
+    },
+    "Week(5)": {
+     "files": [
+      {
+       "key": "fb834ee051b461522",
+       "name": "ASSIGNMENT_Machining.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDqWsRYa9hLy3L2biq-UfaUrfrMQKQAALNIAACCuGIUJ86p7cgmye3PQQ"
+      },
+      {
+       "key": "ffe3ddd54e8cd6d76",
+       "name": "Forming Dr. Shaker.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDq2sRYbIhxZOOrM7prSNVWd0UpuqJAALPIAACCuGIULNm7aNbh_gHPQQ"
+      }
+     ],
+     "folders": {}
+    },
+    "روابط الكلاس روم": {
+     "files": [
+      {
+       "key": "f79f5aa5145244bfb",
+       "name": "google classroom Groups links.docx",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDl2sRYYUc9OtCG_6_sVY51EQwOZYKAAK6IAACCuGIUOXCL_zjMIBLPQQ"
+      }
+     ],
+     "folders": {}
+    }
+   }
+  },
+  {
+   "id": "s12",
+   "name": "مقدمة حاسب وبرمجة (CSE001)",
+   "level": "Level 000",
+   "semester": 2,
+   "files": [],
+   "folders": {
+    "Chapter 1": {
+     "files": [
+      {
+       "key": "f90a1f5984a2b5b96",
+       "name": "Lecture1_introduction.pdf",
+       "kind": "document",
+       "added_at": "2026-12-03 19:46",
+       "telegram_file_id": "BQACAgQAAxkDAAIDfGsRYWG1QNpcNz4CiJy9x8qCDAs4AAKfIAACCuGIUOVRC2Q3C7O8PQQ"
+      }
+     ],
+     "folders": {}
+    },
+    "Chapter 2": {
+     "files": [],
+     "folders": {
+      "Lecture 1 _week 2": {
+       "files": [
+        {
+         "key": "ff74442d46f3325c0",
+         "name": "Chapter2ver1.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDgGsRYWWH5V0vZx0pDj1T-UJX7n2dAAKjIAACCuGIUHX_aUpGnxypPQQ"
+        },
+        {
+         "key": "f8094d1cd7f900d9c",
+         "name": "Lab0_Installation.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDhGsRYWjIRrec8q0p_0vKHzKnL8DNAAKnIAACCuGIUEjO9IHntVm5PQQ"
+        },
+        {
+         "key": "fc8c6d7173d46095a",
+         "name": "Lab1.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDiGsRYWxPRXaqe9WpH4qUU_2SmchoAAKrIAACCuGIUFICAAFN1PhqFT0E"
+        }
+       ],
+       "folders": {}
+      },
+      "Lecture 2 _week 3": {
+       "files": [
+        {
+         "key": "f7a1718b0e18a9c77",
+         "name": "Chapter2ver2.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDjGsRYXAwSqL5iuHkLsu8gM82i3w5AAKvIAACCuGIUMXu1ZX0mC66PQQ"
+        },
+        {
+         "key": "f3e2355d2710a2f3e",
+         "name": "Lab2.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDj2sRYXMvR80t5H79FtiKkpfRvqcjAAKyIAACCuGIULAS_sAYyh-hPQQ"
+        }
+       ],
+       "folders": {}
+      },
+      "Lecture 3_week 4": {
+       "files": [
+        {
+         "key": "f688f6d7790d04e47",
+         "name": "Assignemnt1.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDkWsRYXbSaYRDbX75iDcDtu8cH6o1AAK0IAACCuGIUG01Zd6K-G7xPQQ"
+        },
+        {
+         "key": "f05e6ecd1a1e7b860",
+         "name": "Lab3.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDk2sRYXmV7s7KxZnk6O_AAAFePPnBsQACtiAAAgrhiFCny5pz7FsKwD0E"
+        }
+       ],
+       "folders": {}
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "s13",
+   "name": "تاريخ الهندسة والتكنولوجيا (HUM001)",
+   "level": "Level 000",
+   "semester": 2,
+   "files": [],
+   "folders": {
+    "د/ مروة أحمد عبدالباقى سالم": {
+     "files": [],
+     "folders": {
+      "Lecture 1": {
+       "files": [
+        {
+         "key": "fffce103396f2e206",
+         "name": "مادة تاريخ الهندسة_1 محاضره 1.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDfWsRYWNjPAWFE9X-IadMmjaB5CxUAAKgIAACCuGIUI1i_gMcP-2uPQQ"
+        }
+       ],
+       "folders": {}
+      },
+      "Lecture 2": {
+       "files": [
+        {
+         "key": "fd9e5476317d38e41",
+         "name": "مادة تاريخ الهندسة_2 محاضره 2.pptx.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDgWsRYWeCLL4SUy5Gr2vEtEzetF21AAKkIAACCuGIUHFkLGQ_Loc_PQQ"
+        }
+       ],
+       "folders": {}
+      },
+      "Lecture 3": {
+       "files": [
+        {
+         "key": "f73761254fc7afe02",
+         "name": "مادة تاريخ الهندسة_3.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDh2sRYWqItxj2vK3sJzwnapOkNs1qAAKqIAACCuGIUPITKQyHMijLPQQ"
+        }
+       ],
+       "folders": {}
+      },
+      "Lecture 4": {
+       "files": [
+        {
+         "key": "fe9fe79a14a2ad06b",
+         "name": "QUIZ 1_2.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDi2sRYW5k5L0uokkjoIvdQ8W6WfMTAAKuIAACCuGIUCggH-QLH0FePQQ"
+        },
+        {
+         "key": "fdb238663fb5d6c6a",
+         "name": "QUIZ 1_3.pptx.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDjWsRYXIX6OelQE92G2agJQZITn9JAAKwIAACCuGIUHMcTaftj8sIPQQ"
+        },
+        {
+         "key": "ff5304670d211a078",
+         "name": "QUIZ 1_4.pptx.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDkGsRYXXhnXzUiwYsViGHIlQhzC5QAAKzIAACCuGIUD0EUWBtIBepPQQ"
+        },
+        {
+         "key": "f057871c9ec3b5d25",
+         "name": "QUIZ 1_GROUP1.pptx.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDkmsRYXgmP8QxRJ6vGRaFAtO58weKAAK1IAACCuGIUJkr7wV9WjHhPQQ"
+        },
+        {
+         "key": "f5df2041cf08189e7",
+         "name": "اسئله.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDlGsRYXuNSEnvsGlh5_a5oY1wYMezAAK3IAACCuGIUBbPwAopQbhOPQQ"
+        },
+        {
+         "key": "fbc177565a97fff36",
+         "name": "تاريخ الهندسة 4.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDlWsRYX-1JE36Xp5XivApbuaj53PMAAK4IAACCuGIULtQW-Ddh0nePQQ"
+        }
+       ],
+       "folders": {}
+      },
+      "Lecture 5": {
+       "files": [
+        {
+         "key": "f9ec4d5f3ec0e5fde",
+         "name": "تاريخ الهندسة 5.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAIDlmsRYYM6tGT_eAyJ-xrHc1V5YmjcAAK5IAACCuGIUM57AhHuMzlxPQQ"
+        }
+       ],
+       "folders": {}
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "s14",
+   "name": "رياضيات هندسية 3 (EMP101)",
+   "level": "Level 100",
+   "semester": 1,
+   "files": [],
+   "folders": {}
+  },
+  {
+   "id": "s15",
+   "name": "ديناميكا حرارية (MPE102)",
+   "level": "Level 100",
+   "semester": 1,
+   "files": [],
+   "folders": {}
+  },
+  {
+   "id": "s16",
+   "name": "ميكانيكا الآلات (DPE101)",
+   "level": "Level 100",
+   "semester": 1,
+   "files": [],
+   "folders": {}
+  },
+  {
+   "id": "s17",
+   "name": "نظرية الدوائر (EPE102)",
+   "level": "Level 100",
+   "semester": 1,
+   "files": [],
+   "folders": {}
+  },
+  {
+   "id": "s18",
+   "name": "المواد الهندسية (MTE101)",
+   "level": "Level 100",
+   "semester": 1,
+   "files": [],
+   "folders": {}
+  },
+  {
+   "id": "s19",
+   "name": "تطبيقات حاسب (CSE101)",
+   "level": "Level 100",
+   "semester": 1,
+   "files": [],
+   "folders": {}
+  },
+  {
+   "id": "s20",
+   "name": "مدخل إلى القانون (HUM101)",
+   "level": "Level 100",
+   "semester": 2,
+   "files": [],
+   "folders": {}
+  },
+  {
+   "id": "s21",
+   "name": "رسم الماكينات (DPE102)",
+   "level": "Level 100",
+   "semester": 2,
+   "files": [],
+   "folders": {}
+  },
+  {
+   "id": "s22",
+   "name": "مقدمة في الميكاترونيكس (MPE104)",
+   "level": "Level 100",
+   "semester": 2,
+   "files": [],
+   "folders": {}
+  },
+  {
+   "id": "s23",
+   "name": "تحليل الإجهادات (DPE103)",
+   "level": "Level 100",
+   "semester": 2,
+   "files": [],
+   "folders": {}
+  },
+  {
+   "id": "s24",
+   "name": "أنظمة كهربية (EPE101)",
+   "level": "Level 100",
+   "semester": 2,
+   "files": [],
+   "folders": {}
+  },
+  {
+   "id": "s25",
+   "name": "الطرق العددية (EMP104)",
+   "level": "Level 100",
+   "semester": 2,
+   "files": [],
+   "folders": {}
+  },
+  {
+   "id": "s26",
+   "name": "سمينار 1 (HUMxxx)",
+   "level": "Level 200",
+   "semester": 1,
+   "files": [],
+   "folders": {}
+  },
+  {
+   "id": "s27",
+   "name": "إدارة المشاريع الهندسية",
+   "level": "Level 200",
+   "semester": 1,
+   "files": [],
+   "folders": {}
+  },
+  {
+   "id": "s28",
+   "name": "الإحصاء الهندسي (INE202)",
+   "level": "Level 200",
+   "semester": 1,
+   "files": [],
+   "folders": {}
+  },
+  {
+   "id": "s29",
+   "name": "نظرية الماكينات والآليات (DPE203)",
+   "level": "Level 200",
+   "semester": 1,
+   "files": [],
+   "folders": {}
+  },
+  {
+   "id": "s30",
+   "name": "هندسة الإلكترونيات (ECE201)",
+   "level": "Level 200",
+   "semester": 1,
+   "files": [],
+   "folders": {}
+  },
+  {
+   "id": "s31",
+   "name": "ميكانيكا موائع (MPE201)",
+   "level": "Level 200",
+   "semester": 1,
+   "files": [],
+   "folders": {}
+  },
+  {
+   "id": "s32",
+   "name": "عمليات التصنيع (DPE204)",
+   "level": "Level 200",
+   "semester": 1,
+   "files": [],
+   "folders": {}
+  },
+  {
+   "id": "s33",
+   "name": "الدوائر الإلكترونية (ECE202)",
+   "level": "Level 200",
+   "semester": 2,
+   "files": [],
+   "folders": {}
+  },
+  {
+   "id": "s34",
+   "name": "اقتصاد هندسي (INE207)",
+   "level": "Level 200",
+   "semester": 2,
+   "files": [],
+   "folders": {}
+  },
+  {
+   "id": "s35",
+   "name": "تصميم أجزاء الماكينات (DPE202)",
+   "level": "Level 200",
+   "semester": 2,
+   "files": [],
+   "folders": {}
+  },
+  {
+   "id": "s36",
+   "name": "اهتزازات ميكانيكية (DPE201)",
+   "level": "Level 200",
+   "semester": 2,
+   "files": [],
+   "folders": {}
+  },
+  {
+   "id": "s37",
+   "name": "انتقال الحرارة والكتلة (MPE202)",
+   "level": "Level 200",
+   "semester": 2,
+   "files": [],
+   "folders": {}
+  },
+  {
+   "id": "s38",
+   "name": "التصميم المنطقي الرقمي (CSE202)",
+   "level": "Level 200",
+   "semester": 2,
+   "files": [],
+   "folders": {}
+  },
+  {
+   "id": "s39",
+   "name": "تصميم منظومات الميكاترونيات (DPE302)",
+   "level": "Level 300",
+   "semester": 1,
+   "files": [],
+   "folders": {}
+  },
+  {
+   "id": "s40",
+   "name": "القياسات وأجهزة القياس (MPE308)",
+   "level": "Level 300",
+   "semester": 1,
+   "files": [],
+   "folders": {}
+  },
+  {
+   "id": "s41",
+   "name": "طرق البحث العلمي (HUMxxx)",
+   "level": "Level 300",
+   "semester": 1,
+   "files": [],
+   "folders": {}
+  },
+  {
+   "id": "s42",
+   "name": "إلكترونيات القدرة (EPE302)",
+   "level": "Level 300",
+   "semester": 1,
+   "files": [],
+   "folders": {}
+  },
+  {
+   "id": "s43",
+   "name": "تصميم المنظومات الميكانيكية (DPE301)",
+   "level": "Level 300",
+   "semester": 1,
+   "files": [],
+   "folders": {}
+  },
+  {
+   "id": "s44",
+   "name": "الطاقة المتجددة (MPE310)",
+   "level": "Level 300",
+   "semester": 1,
+   "files": [],
+   "folders": {}
+  },
+  {
+   "id": "s45",
+   "name": "المعالجات الدقيقة (CSE301)",
+   "level": "Level 300",
+   "semester": 1,
+   "files": [],
+   "folders": {}
+  },
+  {
+   "id": "s46",
+   "name": "نظرية التحكم (DPE308)",
+   "level": "Level 300",
+   "semester": 2,
+   "files": [],
+   "folders": {}
+  },
+  {
+   "id": "s47",
+   "name": "نظرية النظم المتكاملة (ECE305)",
+   "level": "Level 300",
+   "semester": 2,
+   "files": [],
+   "folders": {}
+  },
+  {
+   "id": "s48",
+   "name": "الروبوتات 1 (DPE306)",
+   "level": "Level 300",
+   "semester": 2,
+   "files": [],
+   "folders": {}
+  },
+  {
+   "id": "s49",
+   "name": "النمذجة والمحاكاة (DPE307)",
+   "level": "Level 300",
+   "semester": 2,
+   "files": [],
+   "folders": {}
+  },
+  {
+   "id": "s50",
+   "name": "المحركات والمشغلات (CSE304)",
+   "level": "Level 300",
+   "semester": 2,
+   "files": [],
+   "folders": {}
+  },
+  {
+   "id": "s51",
+   "name": "آلات موائع (MPE302)",
+   "level": "Level 300",
+   "semester": 2,
+   "files": [],
+   "folders": {}
+  },
+  {
+   "id": "s52",
+   "name": "المتحكمات المنطقية (CSE302)",
+   "level": "Level 300",
+   "semester": 2,
+   "files": [],
+   "folders": {}
+  },
+  {
+   "id": "s53",
+   "name": "الكهروميكانيكا والتحكم في الحركة (DPE408)",
+   "level": "Level 400",
+   "semester": 1,
+   "files": [],
+   "folders": {
+    "د/ احمد شعير": {
+     "files": [],
+     "folders": {
+      "1-Lectures": {
+       "files": [],
+       "folders": {
+        "1- 3-ph_IM": {
+         "files": [],
+         "folders": {
+          "1-Lec_1": {
+           "files": [
+            {
+             "key": "f4d716fd04f7f08a2",
+             "name": "DPE_408_Ch1_Lec1.pdf",
+             "kind": "document",
+             "added_at": "2026-12-03 19:46",
+             "telegram_file_id": "BQACAgQAAxkDAAMDaxDK38a-hgjfYi6jbT728UntjhoAAv8jAAI-boFQ-zwBSL5ugJk9BA"
+            }
+           ],
+           "folders": {}
+          },
+          "2-Lec_2": {
+           "files": [
+            {
+             "key": "ff883130677f39746",
+             "name": "DPE_408_Ch1_Lec2.pdf",
+             "kind": "document",
+             "added_at": "2026-12-03 19:46",
+             "telegram_file_id": "BQACAgQAAxkDAAMEaxDK4J3umbqJnbBUpniPUB2MSFAAAyQAAj5ugVCghxMp22x1nz0E"
+            }
+           ],
+           "folders": {}
+          },
+          "3-Lec_3": {
+           "files": [
+            {
+             "key": "fe5774cc343fdb9bb",
+             "name": "DPE_408_Ch1_Lec3.pdf",
+             "kind": "document",
+             "added_at": "2026-12-03 19:46",
+             "telegram_file_id": "BQACAgQAAxkDAAMFaxDK4pVu2K9gT65Jkc5YBKVKYekAAgEkAAI-boFQM-TEilddcsY9BA"
+            }
+           ],
+           "folders": {}
+          },
+          "4-Lec_4": {
+           "files": [
+            {
+             "key": "f0c8793550182197c",
+             "name": "DPE_408_Ch1_Lec4.pdf",
+             "kind": "document",
+             "added_at": "2026-12-03 19:46",
+             "telegram_file_id": "BQACAgQAAxkDAAMGaxDK5OXzLLiN_Wsx2zgMhkmlwZsAAgIkAAI-boFQfcHsGu3pVJM9BA"
+            }
+           ],
+           "folders": {}
+          }
+         }
+        },
+        "2- 1-ph_IM": {
+         "files": [
+          {
+           "key": "f8ae64fde5af4e9d6",
+           "name": "DPE_408_Ch2_Lec1.pdf",
+           "kind": "document",
+           "added_at": "2026-12-03 19:46",
+           "telegram_file_id": "BQACAgQAAxkDAAMHaxDK5op0bE038fgcdod-IwmlS0wAAgMkAAI-boFQ2wYSlosWg_I9BA"
+          }
+         ],
+         "folders": {}
+        }
+       }
+      },
+      "2-Sheets": {
+       "files": [],
+       "folders": {
+        "1-Sheet_1": {
+         "files": [
+          {
+           "key": "f00df76d236226502",
+           "name": "Sheet_1.pdf",
+           "kind": "document",
+           "added_at": "2026-12-03 19:46",
+           "telegram_file_id": "BQACAgQAAxkDAAMIaxDK555-BynL2nxNUIMkyXdXMh4AAgQkAAI-boFQjqqY1ZmFVug9BA"
+          },
+          {
+           "key": "ff733292f92f1ef04",
+           "name": "Sheet_1__Sol.pdf",
+           "kind": "document",
+           "added_at": "2026-12-03 19:46",
+           "telegram_file_id": "BQACAgQAAxkDAAMJaxDK6fZnwOA8m8ADVrhy8HdzGYAAAgUkAAI-boFQgJjO0U3FtXM9BA"
+          }
+         ],
+         "folders": {}
+        },
+        "2-Sheet_2": {
+         "files": [
+          {
+           "key": "f023b83ac24bf0cba",
+           "name": "Sheet_2_Machine_(2).pdf",
+           "kind": "document",
+           "added_at": "2026-12-03 19:46",
+           "telegram_file_id": "BQACAgQAAxkDAAMKaxDK69zBS3-L8wbCGULU9RSBrhwAAgYkAAI-boFQUMF2jrLYaSU9BA"
+          },
+          {
+           "key": "f195eee0e4aeff01c",
+           "name": "Sheet_2_Machine-2_Sol_(1-5).pdf",
+           "kind": "document",
+           "added_at": "2026-12-03 19:46",
+           "telegram_file_id": "BQACAgQAAxkDAAMLaxDK7mFMqTdN2VcS6fIfK1TYRCsAAgckAAI-boFQiKxv2So5E2I9BA"
+          },
+          {
+           "key": "f6d20b0747cf524b9",
+           "name": "Sheet_2_Machine-2_Sol_(6-11).pdf",
+           "kind": "document",
+           "added_at": "2026-12-03 19:46",
+           "telegram_file_id": "BQACAgQAAxkDAAMMaxDK8uVq9afJYW4R2ef6dMFjGVwAAggkAAI-boFQOdt1X92lz3c9BA"
+          }
+         ],
+         "folders": {}
+        },
+        "3-Sheet_3": {
+         "files": [
+          {
+           "key": "f5c2cbf3ad3fd07c7",
+           "name": "Sheet_3_Machine_(2).pdf",
+           "kind": "document",
+           "added_at": "2026-12-03 19:46",
+           "telegram_file_id": "BQACAgQAAxkDAAMNaxDK9F3UYgv6oxeBpijEpPVgn6gAAgkkAAI-boFQKyXkLhVjkGg9BA"
+          },
+          {
+           "key": "f181f128e72faa709",
+           "name": "Solution_Sheet_3_Machine_(2).pdf",
+           "kind": "document",
+           "added_at": "2026-12-03 19:46",
+           "telegram_file_id": "BQACAgQAAxkDAAMOaxDK9fwpByvmWjGVJb49e6gvuEYAAgokAAI-boFQPwJEt32dEl09BA"
+          }
+         ],
+         "folders": {}
+        }
+       }
+      },
+      "3-Reports": {
+       "files": [
+        {
+         "key": "f98b1f481e7e050e2",
+         "name": "Report_1.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAMPaxDK9uJJeCwxDQq5QSbGc6nwpH4AAgskAAI-boFQaNLEhOfgu5c9BA"
+        },
+        {
+         "key": "fdae42c08839526fa",
+         "name": "Report_2.pdf",
+         "kind": "document",
+         "added_at": "2026-12-03 19:46",
+         "telegram_file_id": "BQACAgQAAxkDAAMQaxDK9-CEdyzq0m8-Fvcar01-JEAAAgwkAAI-boFQ8c1cnXgi4sQ9BA"
+        }
+       ],
+       "folders": {}
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "s54",
+   "name": "التصميم والتصنيع بالحاسب (CAD/CAM)",
+   "level": "Level 400",
+   "semester": 1,
+   "files": [],
+   "folders": {}
+  },
+  {
+   "id": "s55",
+   "name": "تطبيقات الحاسب في الميكاترونيك (DPE401)",
+   "level": "Level 400",
+   "semester": 1,
+   "files": [],
+   "folders": {}
+  },
+  {
+   "id": "s56",
+   "name": "تكنولوجيا المحاكاة (DPE407)",
+   "level": "Level 400",
+   "semester": 1,
+   "files": [],
+   "folders": {
+    "د/ دعاء عبد النعيم": {
+     "files": [],
+     "folders": {
+      "1-Lectures": {
+       "files": [
+        {
+         "key": "f353fa3c61e030070",
+         "name": "Lecture_1_Foundations.pdf",
+         "kind": "document",
+         "added_at": "2026-12-25 02:06",
+         "telegram_file_id": "BQACAgQAAxkDAAIJIWsts2lYBuWHv1pTeLE_06gaVB98AAIzKAAC3TdoURf17i6CeihGPQQ"
+        },
+        {
+         "key": "f72479887b38407b4",
+         "name": "Lecture_2_DES_Fundamentals.pdf",
+         "kind": "document",
+         "added_at": "2026-12-25 02:06",
+         "telegram_file_id": "BQACAgQAAxkDAAIJImsts2wLOneS9kHhkPZ9FMA9SwABKwACNCgAAt03aFH_vN_heDL26j0E"
+        },
+        {
+         "key": "fc57193c7514a3e53",
+         "name": "Lecture_3_Random_Number_Generation.pdf",
+         "kind": "document",
+         "added_at": "2026-12-25 02:06",
+         "telegram_file_id": "BQACAgQAAxkDAAIJI2sts25Z4XAqAhoSIuMW7RYoMhSSAAI1KAAC3TdoUY3OKu8inKUBPQQ"
+        },
+        {
+         "key": "fcf7e7bb9dce5af4b",
+         "name": "Lecture_4_DES_Handrun.pdf",
+         "kind": "document",
+         "added_at": "2026-12-25 02:06",
+         "telegram_file_id": "BQACAgQAAxkDAAIJJGsts29slmYKGgTOwSiqjGTIq6-BAAI2KAAC3TdoUfylqFE6f7sCPQQ"
+        },
+        {
+         "key": "fa2b76269e7854078",
+         "name": "Lecture_5_Queuing_Theory_Part1.pdf",
+         "kind": "document",
+         "added_at": "2026-12-25 02:06",
+         "telegram_file_id": "BQACAgQAAxkDAAIJJWsts3B084Dqyk31BR9CJ93ZxjJHAAI3KAAC3TdoUYstZGSm6nXjPQQ"
+        },
+        {
+         "key": "f015c9d32bc0905c5",
+         "name": "Lecture_6_Queuing_Theory_Part2.pdf",
+         "kind": "document",
+         "added_at": "2026-12-25 02:06",
+         "telegram_file_id": "BQACAgQAAxkDAAIJJmsts3Hg9YcyU3jXi2iwoNcTHH0OAAI4KAAC3TdoUQABuKGmORp9zT0E"
+        },
+        {
+         "key": "f554eba6a5b76aef3",
+         "name": "Lecture_7_Simio_Part1.pdf",
+         "kind": "document",
+         "added_at": "2026-12-25 02:06",
+         "telegram_file_id": "BQACAgQAAxkDAAIJJ2sts3MOdyy6Co-L9cHXt4CAotOBAAI5KAAC3TdoUTzp2gIN3RcCPQQ"
+        },
+        {
+         "key": "f94fcffb492effe62",
+         "name": "Lecture_8_Simio_Part2.pdf",
+         "kind": "document",
+         "added_at": "2026-12-25 02:06",
+         "telegram_file_id": "BQACAgQAAxkDAAIJKGsts3T7xJAVw6gySjkvMzqyi1ndAAI6KAAC3TdoUYri6pjUTIDhPQQ"
+        },
+        {
+         "key": "f06c86f13874da3a3",
+         "name": "Lecture_8_Robotic_Arm_Station.pdf",
+         "kind": "document",
+         "added_at": "2026-12-25 02:06",
+         "telegram_file_id": "BQACAgQAAxkDAAIJKWsts3YjJVnifPvWcNghxmlsqJ-8AAI7KAAC3TdoUadknftgfOzDPQQ"
+        },
+        {
+         "key": "f75b2c97a2b022335",
+         "name": "Lecture_9_Simio_Part3.pdf",
+         "kind": "document",
+         "added_at": "2026-12-25 02:06",
+         "telegram_file_id": "BQACAgQAAxkDAAIJKmsts3jPhnwePnQUGmQkro-6CpchAAI8KAAC3TdoUQdT8Gy5EvsvPQQ"
+        }
+       ],
+       "folders": {}
+      },
+      "2-Sections": {
+       "files": [
+        {
+         "key": "ff1cd76b597c4857f",
+         "name": "Section_2.pdf",
+         "kind": "document",
+         "added_at": "2026-12-25 02:06",
+         "telegram_file_id": "BQACAgQAAxkDAAIJK2sts3ld9At5kmawsietyebDTBu0AAI9KAAC3TdoUfvpcUcTODKrPQQ"
+        },
+        {
+         "key": "fb76134d2521ce3d2",
+         "name": "Section_3.pdf",
+         "kind": "document",
+         "added_at": "2026-12-25 02:06",
+         "telegram_file_id": "BQACAgQAAxkDAAIJLGsts3u89DIYoeB0bhyyKFoGAVbbAAI-KAAC3TdoUbqslcUHxcE9PQQ"
+        },
+        {
+         "key": "f882869b480acee1b",
+         "name": "Section_4.pdf",
+         "kind": "document",
+         "added_at": "2026-12-25 02:06",
+         "telegram_file_id": "BQACAgQAAxkDAAIJLWsts3zXgdQM---ufek4qx95AtIXAAI_KAAC3TdoUUe995AnS3kqPQQ"
+        },
+        {
+         "key": "f5fcc2b084b219e82",
+         "name": "Section_5.pdf",
+         "kind": "document",
+         "added_at": "2026-12-25 02:06",
+         "telegram_file_id": "BQACAgQAAxkDAAIJLmsts34QqimJi-NvaXtKn_OAtf9EAAJAKAAC3TdoUaR9eZVtCrHOPQQ"
+        }
+       ],
+       "folders": {}
+      },
+      "3-Worksheets": {
+       "files": [
+        {
+         "key": "f0faddaca180fd81f",
+         "name": "Worksheet_1.pdf",
+         "kind": "document",
+         "added_at": "2026-12-25 02:06",
+         "telegram_file_id": "BQACAgQAAxkDAAIJL2sts38psKp_1EOXdEra6kUO08NAAAJBKAAC3TdoUVkVREUulZMoPQQ"
+        },
+        {
+         "key": "ffb43a70f7c214826",
+         "name": "Worksheet_2.pdf",
+         "kind": "document",
+         "added_at": "2026-12-25 02:06",
+         "telegram_file_id": "BQACAgQAAxkDAAIJMGsts4DiIzZI52BpdoDD2OgwPMIYAAJCKAAC3TdoURVI5RWQ4EkvPQQ"
+        },
+        {
+         "key": "f969a867ab4da0f88",
+         "name": "Worksheet_3.pdf",
+         "kind": "document",
+         "added_at": "2026-12-25 02:06",
+         "telegram_file_id": "BQACAgQAAxkDAAIJMWsts4Kq5CBDQH9M2Tydds3O_BrqAAJDKAAC3TdoUZCxMJV4FcExPQQ"
+        },
+        {
+         "key": "f92667a9a2a90999a",
+         "name": "Worksheet_4.pdf",
+         "kind": "document",
+         "added_at": "2026-12-25 02:06",
+         "telegram_file_id": "BQACAgQAAxkDAAIJMmsts4NxOqYj0ibxA2nqCmdxNFThAAJEKAAC3TdoUdCc0cIqqPeTPQQ"
+        },
+        {
+         "key": "f827835927d7cd5b8",
+         "name": "Worksheet_5.pdf",
+         "kind": "document",
+         "added_at": "2026-12-25 02:06",
+         "telegram_file_id": "BQACAgQAAxkDAAIJM2sts4TG0CAUQY-hpD6ilUtKg7AdAAJFKAAC3TdoUZJsLTgJ8TJIPQQ"
+        }
+       ],
+       "folders": {}
+      },
+      "4-Reports": {
+       "files": [
+        {
+         "key": "ff605e0e2e993fab7",
+         "name": "Report_1.pdf",
+         "kind": "document",
+         "added_at": "2026-12-25 02:06",
+         "telegram_file_id": "BQACAgQAAxkDAAIJNGsts4aK3vUC4U_fJrl3lcbE6zsiAAJGKAAC3TdoUaJfZ4dHcG3kPQQ"
+        }
+       ],
+       "folders": {}
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "s57",
+   "name": "المتحكمات الدقيقة (CSE401)",
+   "level": "Level 400",
+   "semester": 1,
+   "files": [],
+   "folders": {}
+  },
+  {
+   "id": "s58",
+   "name": "مشروع مختار 1 (MPE402)",
+   "level": "Level 400",
+   "semester": 1,
+   "files": [],
+   "folders": {}
+  },
+  {
+   "id": "s59",
+   "name": "الروبوتات 2 (DPE403)",
+   "level": "Level 400",
+   "semester": 2,
+   "files": [],
+   "folders": {}
+  },
+  {
+   "id": "s60",
+   "name": "مشروع مختار 2 (DPE404)",
+   "level": "Level 400",
+   "semester": 2,
+   "files": [],
+   "folders": {}
+  },
+  {
+   "id": "s61",
+   "name": "أنظمة قوى الموائع (MPE405)",
+   "level": "Level 400",
+   "semester": 2,
+   "files": [],
+   "folders": {}
+  }
+ ]
+}

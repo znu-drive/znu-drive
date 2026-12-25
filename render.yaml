@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: znu-drive
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: STORAGE_CHAT_ID
+        sync: false
