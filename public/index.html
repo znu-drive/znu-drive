@@ -153,6 +153,22 @@ max-height:92vh;display:flex;flex-direction:column;overflow:hidden}
 #modalBodyWrap{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}
 #modalBody{flex:1;min-height:0;display:flex;flex-direction:column}
 .modal iframe{width:100%;height:58vh;border:none;background:#fff;flex:1}
+.pdfview{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--surface2)}
+.pdfbar{position:relative;z-index:6;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;
+padding:8px 10px;border-bottom:1px solid var(--border);background:var(--surface)}
+.pdfbar button{min-height:38px;padding:4px 13px;border-radius:999px;border:1px solid var(--border);
+background:var(--surface2);color:var(--text);font-weight:800;font-size:.88rem}
+.pdfbar button:disabled{opacity:.38;cursor:default}
+.pdfbar .pginfo{display:inline-flex;align-items:center;gap:5px;font-weight:800;color:var(--muted);font-size:.88rem}
+.pdfbar input{width:52px;padding:7px 4px;border-radius:10px;border:1px solid var(--border);background:var(--input);
+color:var(--text);font-family:inherit;font-size:16px;font-weight:800;text-align:center;outline:none}
+.pdfbar .zoomval{min-width:52px;text-align:center;font-weight:800;color:var(--muted);font-size:.88rem}
+.pdfscroll{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;direction:ltr;
+background:rgba(0,0,0,.14);padding:12px}
+.pdfscroll canvas{display:block;margin:0 auto;background:#fff;border-radius:4px;box-shadow:0 6px 24px rgba(0,0,0,.28)}
+.pdfmsg{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+padding:28px 20px;text-align:center;color:var(--muted);font-weight:700}
+.modal .box.full .pdfview{height:calc(100dvh - 230px)}
 .modal img,.modal video{max-width:100%;max-height:58vh;object-fit:contain;background:#000;margin:0 auto}
 .modal audio{width:100%;padding:24px}
 .modal pre{white-space:pre-wrap;word-break:break-word;max-height:58vh;overflow:auto;padding:18px 20px;
@@ -547,7 +563,8 @@ function toggleStudyMode(){const box=document.querySelector('#modal .box');if(!b
   const full=box.classList.toggle('full');
   $('#modalFull').innerHTML=icon('expand')+(full?'تصغير':'مذاكرة');
   if(full&&box.requestFullscreen)box.requestFullscreen().catch(()=>{});
-  if(!full&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
+  if(!full&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+  if(pdfState&&pdfState.doc)setTimeout(()=>renderPdfPage(),350)}
 function setSort(v){sortMode=v;store.set('sortMode',v);renderHome()}
 function setView(v){viewMode=v;store.set('viewMode',v);renderHome()}
 function pinnedIds(){return (siteInfo.pinned||[]).map(p=>typeof p==='string'?p:(p.id||p.subjectId)).filter(Boolean)}
@@ -928,7 +945,7 @@ async function preview(key){
   const url='/api/file/'+key+'/preview';
   const body=$('#modalBody');
   paintPreviewFoot();paintWatermark();
-  if(e==='pdf')body.innerHTML=`<iframe src="${url}" title="معاينة"></iframe>`;
+  if(e==='pdf'){body.innerHTML=pdfViewerHTML();openModal('modal');initPdfViewer(url,key,token);return}
   else if(['png','jpg','jpeg','gif','webp','svg'].includes(e))body.innerHTML=`<img src="${url}" alt="">`;
   else if(['mp4','webm','mov'].includes(e))body.innerHTML=`<video src="${url}" controls autoplay></video>`;
   else if(['mp3','wav','ogg','m4a'].includes(e))body.innerHTML=`<audio src="${url}" controls autoplay></audio>`;
@@ -955,6 +972,131 @@ async function preview(key){
      <a class="btn primary" href="/api/file/${key}/download">${icon('download')}تنزيل الملف</a></div>`;
   openModal('modal');
 }
+
+/* ---- PDF viewer (PDF.js: renders pages as canvas, works on mobile) ---- */
+const PDFJS_URL='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+const PDFJS_WORKER='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+let pdfLibPromise=null,pdfState=null;
+function loadPdfLib(){
+  if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);
+  if(pdfLibPromise)return pdfLibPromise;
+  pdfLibPromise=new Promise((resolve,reject)=>{
+    const sc=document.createElement('script');sc.src=PDFJS_URL;sc.async=true;
+    const to=setTimeout(()=>reject(new Error('pdfjs timeout')),20000);
+    sc.onload=()=>{clearTimeout(to);
+      if(window.pdfjsLib){window.pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS_WORKER;resolve(window.pdfjsLib)}
+      else reject(new Error('pdfjs missing'))};
+    sc.onerror=()=>{clearTimeout(to);pdfLibPromise=null;reject(new Error('pdfjs load failed'))};
+    document.head.appendChild(sc)});
+  return pdfLibPromise}
+function pdfViewerHTML(){
+  return `<div class="pdfview">
+    <div class="pdfbar">
+      <button id="pdfPrev" onclick="pdfGoPage(-1)" disabled>› السابق</button>
+      <span class="pginfo">صفحة <input id="pdfPageInput" type="number" min="1" value="1"
+        onchange="pdfJumpPage(this.value)" aria-label="رقم الصفحة"> من <span id="pdfTotal">…</span></span>
+      <button id="pdfNext" onclick="pdfGoPage(1)" disabled>التالي ‹</button>
+      <button id="pdfZoomOut" onclick="pdfZoom(-1)" disabled aria-label="تصغير">−</button>
+      <span class="zoomval" id="pdfZoomVal">100%</span>
+      <button id="pdfZoomIn" onclick="pdfZoom(1)" disabled aria-label="تكبير">+</button>
+      <button id="pdfFit" onclick="pdfFitWidth()" disabled>ملء العرض</button>
+    </div>
+    <div class="pdfscroll" id="pdfScroll"><div class="pdfmsg" id="pdfMsg">جارٍ تحميل الملف…</div>
+      <canvas id="pdfCanvas" hidden></canvas></div>
+  </div>`}
+function pdfFail(key,msg){
+  const scroll=$('#pdfScroll');if(!scroll)return;
+  scroll.innerHTML=`<div class="pdfmsg"><p>${msg}</p>
+    <a class="btn primary" href="/api/file/${key}/download">${icon('download')}تنزيل الملف</a></div>`}
+function destroyPdf(){
+  if(pdfState){
+    if(pdfState.renderTask){try{pdfState.renderTask.cancel()}catch(_){}}
+    if(pdfState.doc){try{pdfState.doc.destroy()}catch(_){}}
+    pdfState=null}}
+async function initPdfViewer(url,key,token){
+  destroyPdf();
+  const state={doc:null,page:1,total:0,zoom:1,renderTask:null,token,key};
+  pdfState=state;
+  try{
+    const [lib,r]=await Promise.all([loadPdfLib(),fetch(url,{credentials:'same-origin'})]);
+    if(token!==previewToken||pdfState!==state)return;
+    if(!r.ok){
+      let m='تعذّر تحميل الملف للمعاينة حالياً.';
+      try{const d=await r.json();if(d&&d.error)m=d.error}catch(_){}
+      pdfFail(key,m+' يمكنك تنزيله على جهازك.');return}
+    const buf=await r.arrayBuffer();
+    if(token!==previewToken||pdfState!==state)return;
+    const head=new Uint8Array(buf.slice(0,5));
+    if(String.fromCharCode(...head)!=='%PDF-'){pdfFail(key,'هذا الملف ليس PDF صالحاً للمعاينة.');return}
+    state.doc=await lib.getDocument({data:buf}).promise;
+    if(token!==previewToken||pdfState!==state){destroyPdf();return}
+    state.total=state.doc.numPages;
+    const totalEl=$('#pdfTotal');if(totalEl)totalEl.textContent=state.total;
+    const input=$('#pdfPageInput');if(input)input.max=state.total;
+    await renderPdfPage();
+  }catch(err){
+    if(token!==previewToken||pdfState!==state)return;
+    pdfFail(key,'تعذّرت معاينة هذا الملف داخل الموقع. جرّب تنزيله على جهازك.')}
+}
+async function renderPdfPage(){
+  const state=pdfState;if(!state||!state.doc)return;
+  const scroll=$('#pdfScroll'),canvas=$('#pdfCanvas'),msg=$('#pdfMsg');
+  if(!scroll||!canvas)return;
+  if(state.renderTask){try{state.renderTask.cancel()}catch(_){}state.renderTask=null}
+  try{
+    const page=await state.doc.getPage(state.page);
+    if(pdfState!==state||state.token!==previewToken)return;
+    const base=page.getViewport({scale:1});
+    const avail=Math.max(240,scroll.clientWidth-24);
+    const fit=avail/base.width;
+    const dpr=Math.min(window.devicePixelRatio||1,2);
+    const viewport=page.getViewport({scale:fit*state.zoom*dpr});
+    canvas.width=Math.floor(viewport.width);canvas.height=Math.floor(viewport.height);
+    canvas.style.width=Math.floor(viewport.width/dpr)+'px';
+    canvas.style.height=Math.floor(viewport.height/dpr)+'px';
+    if(msg)msg.remove();
+    canvas.hidden=false;
+    state.renderTask=page.render({canvasContext:canvas.getContext('2d'),viewport});
+    await state.renderTask.promise;
+    state.renderTask=null;
+    if(pdfState!==state)return;
+    scroll.scrollTop=0;
+    updatePdfBar();
+  }catch(err){
+    if(err&&err.name==='RenderingCancelledException')return;
+    if(pdfState!==state||state.token!==previewToken)return;
+    pdfFail(state.key,'تعذّر عرض هذه الصفحة. جرّب تنزيل الملف على جهازك.')}}
+function updatePdfBar(){
+  const state=pdfState;if(!state)return;
+  const set=(id,fn)=>{const el=document.getElementById(id);if(el)fn(el)};
+  set('pdfPrev',el=>el.disabled=state.page<=1);
+  set('pdfNext',el=>el.disabled=state.page>=state.total);
+  set('pdfZoomOut',el=>el.disabled=state.zoom<=0.5);
+  set('pdfZoomIn',el=>el.disabled=state.zoom>=3);
+  set('pdfFit',el=>el.disabled=state.zoom===1);
+  set('pdfPageInput',el=>{el.value=state.page;el.max=state.total});
+  set('pdfTotal',el=>el.textContent=state.total||'…');
+  set('pdfZoomVal',el=>el.textContent=Math.round(state.zoom*100)+'%')}
+function pdfGoPage(d){
+  const state=pdfState;if(!state||!state.doc)return;
+  const next=Math.min(state.total,Math.max(1,state.page+d));
+  if(next===state.page)return;state.page=next;updatePdfBar();renderPdfPage()}
+function pdfJumpPage(v){
+  const state=pdfState;if(!state||!state.doc)return;
+  const n=parseInt(v,10);
+  if(!Number.isFinite(n)){updatePdfBar();return}
+  state.page=Math.min(state.total,Math.max(1,n));updatePdfBar();renderPdfPage()}
+function pdfZoom(d){
+  const state=pdfState;if(!state||!state.doc)return;
+  state.zoom=Math.min(3,Math.max(0.5,Math.round((state.zoom+d*0.25)*100)/100));
+  updatePdfBar();renderPdfPage()}
+let pdfResizeTimer=null;
+window.addEventListener('resize',()=>{if(!pdfState||!pdfState.doc)return;
+  clearTimeout(pdfResizeTimer);pdfResizeTimer=setTimeout(()=>renderPdfPage(),250)});
+function pdfFitWidth(){
+  const state=pdfState;if(!state||!state.doc)return;
+  state.zoom=1;updatePdfBar();renderPdfPage()}
+
 function paintPreviewFoot(){
   const foot=$('#modalFoot');if(!foot||!currentFile)return;
   const key=currentFile.key;
@@ -1009,7 +1151,7 @@ function printPreview(){
 function closeModal(){const box=document.querySelector('#modal .box');if(box)box.classList.remove('full');
   $('#modalFull').innerHTML=icon('expand')+'مذاكرة';
   if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
-  previewToken++;
+  previewToken++;destroyPdf();
   closeModalById('modal');$('#modalBody').innerHTML='';$('#modalFoot').innerHTML='';currentFile=null}
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
 
@@ -1452,6 +1594,9 @@ document.addEventListener('keydown',e=>{
     else if($('#visitorsModal').classList.contains('open'))closeVisitors();
     else if($('#statsModal').classList.contains('open'))closeStats();
     return}
+  if($('#modal').classList.contains('open')&&pdfState&&pdfState.doc&&!typing){
+    if(e.key==='ArrowLeft'){e.preventDefault();pdfGoPage(1);return}
+    if(e.key==='ArrowRight'){e.preventDefault();pdfGoPage(-1);return}}
   if(typing||e.ctrlKey||e.metaKey||e.altKey)return;
   if(e.key==='1')goHome();
   else if(e.key==='2')goLevels();
