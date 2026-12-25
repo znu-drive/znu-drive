@@ -259,6 +259,7 @@ const ICONS={
  empty:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8.5 11h5"/></svg>'
 };
 const icon=n=>ICONS[n]||ICONS.file;
+const $=s=>document.querySelector(s);
 document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
 $('#modalDownload').innerHTML=icon('download')+'تحميل';
 function setAdminBtn(){$('#adminBtn').innerHTML=icon(admin?'check':'lock')+'الأدمن';
@@ -289,7 +290,6 @@ function closeModalAnimated(id){const m=document.getElementById(id);
 function closeLogin(){closeModalAnimated('loginModal')}
 
 let catalog=null, admin=false, level='الكل', current=null; // current={subjectId,path:[]}
-const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3200)}
 function countFiles(n){return (n.files||[]).length+Object.values(n.folders||{}).reduce((a,c)=>a+countFiles(c),0)}
