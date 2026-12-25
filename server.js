@@ -1,10 +1,14 @@
 #!/usr/bin/env node
 // ZNU Drive — cloud drive site.
 // No dependencies: plain Node.js http server.
-// Env: PORT, ADMIN_PASSWORD, SITE_PASSWORD, GITHUB_TOKEN, GITHUB_REPO
-// Uploads are stored independently in the project repository under files/
-// via the GitHub API when GITHUB_TOKEN is set; otherwise they are stored
-// locally on the server disk (temporary on free hosting).
+// Env: PORT, ADMIN_PASSWORD, SITE_PASSWORD,
+//      R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET,
+//      GITHUB_TOKEN, GITHUB_REPO
+// Upload destinations (admin picks; default = first configured):
+// 1) Cloudflare R2 (S3-compatible) when the four R2_* vars are set (durable)
+// 2) Google Drive when the GOOGLE_* OAuth vars are set (durable)
+// 3) project repository under files/ via the GitHub API (GITHUB_TOKEN)
+// 4) local server disk (temporary on free hosting)
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -17,7 +21,28 @@ const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
 // Override with SITE_PASSWORD env var on the host.
 const SITE_PASSWORD = process.env.SITE_PASSWORD || 'Znu-frvDG9zin7kf';
 const STORAGE_CHAT_ID = process.env.STORAGE_CHAT_ID || '';
-// Independent upload storage (no chat app involved):
+// Cloudflare R2 storage (S3-compatible, signed by hand with SigV4 below).
+const R2_ACCOUNT_ID = process.env.R2_ACCOUNT_ID || '';
+const R2_ACCESS_KEY_ID = process.env.R2_ACCESS_KEY_ID || '';
+const R2_SECRET_ACCESS_KEY = process.env.R2_SECRET_ACCESS_KEY || '';
+const R2_BUCKET = process.env.R2_BUCKET || '';
+const R2_ENABLED = !!(R2_ACCOUNT_ID && R2_ACCESS_KEY_ID && R2_SECRET_ACCESS_KEY && R2_BUCKET);
+// Endpoint override exists for local testing against a mock S3 server.
+const R2_ENDPOINT = (process.env.R2_ENDPOINT ||
+  `https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com`).replace(/\/$/, '');
+// Google Drive storage via Drive API + OAuth refresh token.
+const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID || '';
+const GOOGLE_CLIENT_SECRET = process.env.GOOGLE_CLIENT_SECRET || '';
+const GOOGLE_REFRESH_TOKEN = process.env.GOOGLE_REFRESH_TOKEN || '';
+const GOOGLE_DRIVE_FOLDER_ID = process.env.GOOGLE_DRIVE_FOLDER_ID || '';
+const DRIVE_ENABLED = !!(GOOGLE_CLIENT_ID && GOOGLE_CLIENT_SECRET && GOOGLE_REFRESH_TOKEN);
+// Base overrides exist for local testing against a mock Drive API.
+const GOOGLE_TOKEN_URL = process.env.GOOGLE_TOKEN_URL || 'https://oauth2.googleapis.com/token';
+const DRIVE_API = (process.env.GOOGLE_DRIVE_API_BASE ||
+  'https://www.googleapis.com/drive/v3').replace(/\/$/, '');
+const DRIVE_UPLOAD_API = (process.env.GOOGLE_DRIVE_UPLOAD_BASE ||
+  'https://www.googleapis.com/upload/drive/v3').replace(/\/$/, '');
+// Independent upload storage fallback (no chat app involved):
 // - GITHUB_TOKEN set  -> file is committed to GITHUB_REPO under files/ (durable)
 // - not set           -> file is kept in ./uploads on this server (temporary)
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN || '';
@@ -25,7 +50,7 @@ const GITHUB_REPO = process.env.GITHUB_REPO || 'znu-drive/znu-drive';
 const GITHUB_BRANCH = process.env.GITHUB_BRANCH || 'main';
 const GITHUB_API = (process.env.GITHUB_API_BASE || 'https://api.github.com').replace(/\/$/, '');
 const UPLOADS_DIR = path.join(__dirname, 'uploads');
-const MAX_UPLOAD = 25 * 1024 * 1024; // practical limit for one API commit
+const MAX_UPLOAD = (R2_ENABLED ? 50 : 25) * 1024 * 1024; // per-file upload limit
 // Per-person access codes with expiry, created by the admin (e.g. 10/30/365 days).
 // Stored in codes.json next to the server. On Render free tier the disk is
 // ephemeral: codes reset on every redeploy/restart. SITE_PASSWORD above stays
@@ -159,6 +184,135 @@ function mimeOf(name) {
 }
 
 // ---------- independent file storage ----------
+// --- Cloudflare R2 (S3 API, AWS Signature Version 4 signed by hand) ---
+function sha256hex(data) {
+  return crypto.createHash('sha256').update(data).digest('hex');
+}
+function hmac(key, data) {
+  return crypto.createHmac('sha256', key).update(data).digest();
+}
+// RFC3986 encoding for S3 canonical URI segments.
+function s3Encode(str) {
+  return encodeURIComponent(str).replace(/[!'()*]/g,
+    c => '%' + c.charCodeAt(0).toString(16).toUpperCase());
+}
+async function r2Request(method, key, body, contentType) {
+  const payload = body || Buffer.alloc(0);
+  const payloadHash = sha256hex(payload);
+  const now = new Date();
+  const amzDate = now.toISOString().replace(/[:-]|\.\d{3}/g, '');
+  const dateStamp = amzDate.slice(0, 8);
+  const region = 'auto'; // R2 uses the "auto" region
+  const canonicalUri = '/' + [R2_BUCKET, ...key.split('/')].map(s3Encode).join('/');
+  const host = new URL(R2_ENDPOINT).host;
+  const headers = {
+    host,
+    'x-amz-content-sha256': payloadHash,
+    'x-amz-date': amzDate,
+  };
+  if (contentType) headers['content-type'] = contentType;
+  const signedHeaderNames = Object.keys(headers).sort();
+  const canonicalHeaders = signedHeaderNames.map(h => `${h}:${headers[h].trim()}\n`).join('');
+  const signedHeaders = signedHeaderNames.join(';');
+  const canonicalRequest = [method, canonicalUri, '', canonicalHeaders,
+    signedHeaders, payloadHash].join('\n');
+  const scope = `${dateStamp}/${region}/s3/aws4_request`;
+  const stringToSign = ['AWS4-HMAC-SHA256', amzDate, scope,
+    sha256hex(canonicalRequest)].join('\n');
+  const kDate = hmac('AWS4' + R2_SECRET_ACCESS_KEY, dateStamp);
+  const kRegion = hmac(kDate, region);
+  const kService = hmac(kRegion, 's3');
+  const kSigning = hmac(kService, 'aws4_request');
+  const signature = crypto.createHmac('sha256', kSigning)
+    .update(stringToSign).digest('hex');
+  headers.Authorization = `AWS4-HMAC-SHA256 Credential=${R2_ACCESS_KEY_ID}/${scope}, ` +
+    `SignedHeaders=${signedHeaders}, Signature=${signature}`;
+  delete headers.host; // fetch sets Host itself
+  return fetch(R2_ENDPOINT + canonicalUri, {
+    method, headers, body: method === 'GET' || method === 'DELETE' ? undefined : payload,
+  });
+}
+async function r2Upload(key, filename, data) {
+  const objectKey = `files/${key}-${safeRepoName(filename)}`;
+  const res = await r2Request('PUT', objectKey, data, mimeOf(filename));
+  if (!res.ok) throw new Error('r2 upload ' + res.status);
+  return objectKey;
+}
+async function r2Fetch(objectKey) {
+  const res = await r2Request('GET', objectKey);
+  if (!res.ok) return null;
+  return Buffer.from(await res.arrayBuffer());
+}
+async function r2Delete(objectKey) {
+  const res = await r2Request('DELETE', objectKey);
+  return res.ok || res.status === 404;
+}
+
+// --- Google Drive (Drive API v3, OAuth refresh token) ---
+let driveTokenCache = { token: '', expiresAt: 0 };
+async function driveAccessToken() {
+  if (driveTokenCache.token && Date.now() < driveTokenCache.expiresAt - 60000) {
+    return driveTokenCache.token;
+  }
+  const res = await fetch(GOOGLE_TOKEN_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({
+      client_id: GOOGLE_CLIENT_ID,
+      client_secret: GOOGLE_CLIENT_SECRET,
+      refresh_token: GOOGLE_REFRESH_TOKEN,
+      grant_type: 'refresh_token',
+    }),
+  });
+  if (!res.ok) throw new Error('drive token ' + res.status);
+  const data = await res.json();
+  driveTokenCache = {
+    token: data.access_token,
+    expiresAt: Date.now() + (data.expires_in || 3600) * 1000,
+  };
+  return driveTokenCache.token;
+}
+async function driveUpload(filename, data) {
+  const token = await driveAccessToken();
+  const boundary = 'znu-drive-' + crypto.randomBytes(12).toString('hex');
+  const metadata = { name: filename };
+  if (GOOGLE_DRIVE_FOLDER_ID) metadata.parents = [GOOGLE_DRIVE_FOLDER_ID];
+  const body = Buffer.concat([
+    Buffer.from(`--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n` +
+      JSON.stringify(metadata) + `\r\n--${boundary}\r\nContent-Type: ${mimeOf(filename)}\r\n\r\n`),
+    data,
+    Buffer.from(`\r\n--${boundary}--\r\n`),
+  ]);
+  const res = await fetch(`${DRIVE_UPLOAD_API}/files?uploadType=multipart&fields=id`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${token}`,
+      'Content-Type': `multipart/related; boundary=${boundary}`,
+    },
+    body,
+  });
+  if (!res.ok) throw new Error('drive upload ' + res.status);
+  const created = await res.json();
+  if (!created.id) throw new Error('drive upload: no id');
+  return created.id;
+}
+async function driveFetch(fileId) {
+  const token = await driveAccessToken();
+  const res = await fetch(`${DRIVE_API}/files/${encodeURIComponent(fileId)}?alt=media`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  if (!res.ok) return null;
+  return Buffer.from(await res.arrayBuffer());
+}
+async function driveDelete(fileId) {
+  const token = await driveAccessToken();
+  const res = await fetch(`${DRIVE_API}/files/${encodeURIComponent(fileId)}`, {
+    method: 'DELETE',
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  return res.ok || res.status === 404;
+}
+
 function githubHeaders(raw) {
   return {
     'Accept': raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json',
@@ -240,13 +394,31 @@ async function serveFile(req, res, key, inline) {
   const hit = findFile(key);
   if (!hit) return json(res, 404, { error: 'file not found' });
   const f = hit.file;
-  // 1) Uploaded to the project repository (durable, independent storage)
+  // 1) Uploaded to Cloudflare R2 cloud storage (durable)
+  if (f.r2_key) {
+    if (!R2_ENABLED) {
+      return json(res, 503, { error: 'خدمة التخزين السحابي غير مفعّلة حالياً' });
+    }
+    const buf = await r2Fetch(f.r2_key);
+    if (!buf) return json(res, 502, { error: 'تعذر الوصول للملف من التخزين السحابي' });
+    return sendBuffer(req, res, buf, f.name, inline);
+  }
+  // 2) Uploaded to Google Drive (durable)
+  if (f.drive_id) {
+    if (!DRIVE_ENABLED) {
+      return json(res, 503, { error: 'خدمة التخزين السحابي غير مفعّلة حالياً' });
+    }
+    const buf = await driveFetch(f.drive_id);
+    if (!buf) return json(res, 502, { error: 'تعذر الوصول للملف من التخزين السحابي' });
+    return sendBuffer(req, res, buf, f.name, inline);
+  }
+  // 3) Uploaded to the project repository (durable, independent storage)
   if (f.github_path) {
     const buf = await githubFetch(f.github_path);
     if (!buf) return json(res, 502, { error: 'تعذر الوصول للملف من التخزين السحابي' });
     return sendBuffer(req, res, buf, f.name, inline);
   }
-  // 2) Uploaded to this server's local disk (temporary fallback)
+  // 4) Uploaded to this server's local disk (temporary fallback)
   if (f.local_path) {
     const localPath = path.join(UPLOADS_DIR, path.basename(f.local_path));
     if (!fs.existsSync(localPath)) {
@@ -254,7 +426,7 @@ async function serveFile(req, res, key, inline) {
     }
     return sendBuffer(req, res, fs.readFileSync(localPath), f.name, inline);
   }
-  // 3) Legacy catalog files kept in the previous cloud storage
+  // 5) Legacy catalog files kept in the previous cloud storage
   if (!TOKEN || !f.telegram_file_id) {
     return json(res, 503, { error: 'خدمة التخزين السحابي غير مفعّلة حالياً' });
   }
@@ -672,11 +844,17 @@ const server = http.createServer(async (req, res) => {
       }
 
       if (p === '/api/admin/storage') {
-        return json(res, 200, GITHUB_TOKEN
-          ? { mode: 'repo', durable: true,
-              message: 'الرفع بيتحفظ في مستودع المشروع على طول ✅' }
-          : { mode: 'local', durable: false,
-              message: '⚠️ مفتاح مستودع المشروع مش مضبوط، الرفع هيتخزن مؤقتاً على السيرفر وممكن يضيع مع إعادة النشر' });
+        const destinations = [
+          { id: 'r2', label: 'سحابة R2', enabled: R2_ENABLED },
+          { id: 'drive', label: 'جوجل درايف', enabled: DRIVE_ENABLED },
+          { id: 'repo', label: 'مستودع المشروع', enabled: !!GITHUB_TOKEN },
+        ];
+        const first = destinations.find(d => d.enabled);
+        return json(res, 200, first
+          ? { mode: first.id, durable: true, destinations,
+              message: `التخزين: ${first.label} ✅ الرفع بيتحفظ على طول، وتقدر تغير وجهة الرفع من تحت` }
+          : { mode: 'local', durable: false, destinations,
+              message: '⚠️ التخزين السحابي مش مضبوط، الرفع هيتخزن مؤقتاً على السيرفر وممكن يضيع مع إعادة النشر' });
       }
 
       if (p === '/api/admin/upload' && req.method === 'POST') {
@@ -688,7 +866,7 @@ const server = http.createServer(async (req, res) => {
         const part = parseMultipart(body, req.headers['content-type'] || '');
         if (!part) return json(res, 400, { error: 'no file in upload' });
         if (part.data.length > MAX_UPLOAD) {
-          return json(res, 413, { error: 'حجم الملف أكبر من الحد المسموح للرفع (25MB)' });
+          return json(res, 413, { error: `حجم الملف أكبر من الحد المسموح للرفع (${MAX_UPLOAD / 1024 / 1024}MB)` });
         }
         const key = 'f' + crypto.randomBytes(8).toString('hex');
         const entry = {
@@ -697,7 +875,29 @@ const server = http.createServer(async (req, res) => {
           added_at: new Date().toISOString().slice(0, 16).replace('T', ' '),
         };
         let warning = null;
-        if (GITHUB_TOKEN) {
+        const dest = u.searchParams.get('dest') || '';
+        if (dest === 'r2' && !R2_ENABLED) {
+          return json(res, 503, { error: 'سحابة R2 مش مضبوطة في إعدادات الاستضافة' });
+        }
+        if (dest === 'drive' && !DRIVE_ENABLED) {
+          return json(res, 503, { error: 'جوجل درايف مش مضبوط في إعدادات الاستضافة' });
+        }
+        if (dest === 'repo' && !GITHUB_TOKEN) {
+          return json(res, 503, { error: 'مستودع المشروع مش مضبوط في إعدادات الاستضافة' });
+        }
+        if (dest === 'r2' || (!dest && R2_ENABLED)) {
+          try {
+            entry.r2_key = await r2Upload(key, part.filename, part.data);
+          } catch (_) {
+            return json(res, 502, { error: 'تعذر حفظ الملف في سحابة R2، اتأكد من مفاتيح التخزين' });
+          }
+        } else if (dest === 'drive' || (!dest && DRIVE_ENABLED)) {
+          try {
+            entry.drive_id = await driveUpload(part.filename, part.data);
+          } catch (_) {
+            return json(res, 502, { error: 'تعذر حفظ الملف في جوجل درايف، اتأكد من إعدادات الربط' });
+          }
+        } else if (GITHUB_TOKEN) {
           try {
             entry.github_path = await githubUpload(key, part.filename, part.data);
           } catch (_) {
@@ -707,7 +907,7 @@ const server = http.createServer(async (req, res) => {
           fs.mkdirSync(UPLOADS_DIR, { recursive: true });
           entry.local_path = `${key}-${safeRepoName(part.filename)}`;
           fs.writeFileSync(path.join(UPLOADS_DIR, entry.local_path), part.data);
-          warning = 'اترفع مؤقتاً على السيرفر، اضبط مفتاح مستودع المشروع عشان الحفظ يبقى دائم';
+          warning = 'اترفع مؤقتاً على السيرفر، اضبط التخزين السحابي عشان الحفظ يبقى دائم';
         }
         target.node.files = target.node.files || [];
         target.node.files.push(entry);
@@ -738,6 +938,8 @@ const server = http.createServer(async (req, res) => {
             try { fs.unlinkSync(path.join(UPLOADS_DIR, path.basename(f.local_path))); } catch (_) {}
           }
           if (f.github_path) { try { await githubDelete(f.github_path); } catch (_) {} }
+          if (f.r2_key && R2_ENABLED) { try { await r2Delete(f.r2_key); } catch (_) {} }
+          if (f.drive_id && DRIVE_ENABLED) { try { await driveDelete(f.drive_id); } catch (_) {} }
         }
         for (const s of catalog.subjects) {
           let removed = false;

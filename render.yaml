@@ -10,8 +10,27 @@ services:
         sync: false
       - key: SITE_PASSWORD
         sync: false
-      # مفتاح حفظ الملفات المرفوعة في مستودع المشروع (حفظ دائم).
-      # من غيره الرفع بيتخزن مؤقتاً على السيرفر.
+      # تخزين سحابة R2 (الأولوية الأولى للرفعات الجديدة).
+      # الأربعة لازم يتضبطوا مع بعض عشان التخزين يشتغل.
+      - key: R2_ACCOUNT_ID
+        sync: false
+      - key: R2_ACCESS_KEY_ID
+        sync: false
+      - key: R2_SECRET_ACCESS_KEY
+        sync: false
+      - key: R2_BUCKET
+        sync: false
+      # تخزين جوجل درايف (اختياري، الأدمن يختار وجهة الرفع).
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: GOOGLE_REFRESH_TOKEN
+        sync: false
+      - key: GOOGLE_DRIVE_FOLDER_ID
+        sync: false
+      # مفتاح حفظ الملفات المرفوعة في مستودع المشروع (بديل دائم).
+      # من غير أي تخزين سحابي الرفع بيتخزن مؤقتاً على السيرفر.
       - key: GITHUB_TOKEN
         sync: false
       - key: GITHUB_REPO

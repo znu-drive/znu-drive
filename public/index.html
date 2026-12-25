@@ -498,6 +498,10 @@ function renderFolder(){
       <span class="tag hours">الساعات المعتمدة: ${(s.info||{}).credit_hours??'—'}</span>
       <span class="tag files">${countFiles(s)} ملف</span></div></div></div>`:''}
     ${admin?`<div id="storageBar"></div><div class="toolbar">
+      <label style="display:flex;align-items:center;gap:8px;font-weight:700">وجهة الرفع:
+        <select id="destSelect" style="padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.3);color:#fff;font-size:15px">
+          <option value="">تلقائي</option>
+        </select></label>
       <button class="btn primary" onclick="document.getElementById('fileInput').click()">${icon('upload')}رفع ملف هنا</button>
       <button class="btn" onclick="newFolder()">${icon('folderPlus')}فولدر جديد</button></div>`:''}
     <div class="list">
@@ -525,6 +529,15 @@ async function showStorageBar(){
     const d=await (await fetch('/api/admin/storage')).json();
     el.className='storagebar'+(d.durable?' ok':'');
     el.textContent=d.message;
+    const sel=document.getElementById('destSelect');
+    if(sel&&d.destinations){
+      const prev=localStorage.getItem('uploadDest')||'';
+      sel.innerHTML=d.destinations.map(x=>
+        `<option value="${x.id}" ${x.enabled?'':'disabled'}>${x.label}${x.enabled?'':' (مش مضبوط)'}</option>`).join('')
+        +'<option value="">تلقائي (أول متاح)</option>';
+      sel.value=d.destinations.some(x=>x.id===prev&&x.enabled)?prev:(d.mode!=='local'?d.mode:'');
+      sel.onchange=()=>localStorage.setItem('uploadDest',sel.value);
+    }
   }catch(_){}
 }
 async function preview(key,name){
@@ -629,7 +642,8 @@ $('#fileInput').addEventListener('change',async e=>{
   const file=e.target.files[0]; if(!file||!current)return;
   toast('جاري رفع الملف... ⏳');
   const form=new FormData(); form.append('file',file);
-  const url=`/api/admin/upload?subject=${encodeURIComponent(current.subjectId)}&path=${encodeURIComponent(JSON.stringify(current.path))}`;
+  const dest=(document.getElementById('destSelect')||{}).value||'';
+  const url=`/api/admin/upload?subject=${encodeURIComponent(current.subjectId)}&path=${encodeURIComponent(JSON.stringify(current.path))}${dest?'&dest='+encodeURIComponent(dest):''}`;
   const r=await fetch(url,{method:'POST',body:form});
   const data=await r.json().catch(()=>({}));
   if(r.ok){toast(data.warning?('اترفع ✅ '+data.warning):'اترفع واتحفظ بنجاح ✅');await load();openSubject(current.subjectId,current.path);}
