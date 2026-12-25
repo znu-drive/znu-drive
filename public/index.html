@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>درايف الميكاترونكس | ZNU Drive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b1020; --glass:rgba(255,255,255,.07); --glass2:rgba(255,255,255,.12);
+  --border:rgba(255,255,255,.14); --text:#f2f5ff; --muted:#a7b3d9;
+  --accent:#6c8cff; --accent2:#9b6cff; --radius:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:-1;background:
+  radial-gradient(600px 400px at 85% -5%,rgba(108,140,255,.35),transparent 60%),
+  radial-gradient(700px 500px at 5% 110%,rgba(155,108,255,.30),transparent 60%),
+  radial-gradient(500px 350px at 50% 50%,rgba(0,210,255,.12),transparent 60%),var(--bg);
+  animation:bgmove 18s ease-in-out infinite alternate}
+@keyframes bgmove{from{filter:hue-rotate(0)}to{filter:hue-rotate(25deg)}}
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(18px);background:rgba(11,16,32,.55);
+  border-bottom:1px solid var(--border);padding:14px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.25rem}
+.logo .ic{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:22px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 8px 24px rgba(108,140,255,.45);
+  animation:float 4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}
+.search{flex:1;min-width:200px;position:relative}
+.search input{width:100%;padding:12px 44px 12px 16px;border-radius:999px;border:1px solid var(--border);
+  background:var(--glass);color:var(--text);font-family:inherit;font-size:1rem;outline:none;transition:.3s}
+.search input:focus{background:var(--glass2);border-color:var(--accent);box-shadow:0 0 0 4px rgba(108,140,255,.25)}
+.search span{position:absolute;right:16px;top:50%;transform:translateY(-50%);opacity:.7}
+.btn{border:1px solid var(--border);background:var(--glass);color:var(--text);padding:10px 18px;border-radius:999px;
+  font-family:inherit;font-weight:700;cursor:pointer;transition:.25s;backdrop-filter:blur(10px)}
+.btn:hover{background:var(--glass2);transform:translateY(-2px)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;box-shadow:0 8px 22px rgba(108,140,255,.4)}
+main{max-width:1150px;margin:0 auto;padding:26px 18px 80px}
+.hero{text-align:center;padding:34px 10px 10px;animation:rise .7s ease both}
+.hero h1{font-size:clamp(1.8rem,5vw,3rem);font-weight:900;background:linear-gradient(90deg,#fff,var(--accent),var(--accent2));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);margin-top:8px}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.filters{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:26px 0 8px}
+.chip{padding:9px 20px;border-radius:999px;border:1px solid var(--border);background:var(--glass);
+  cursor:pointer;font-weight:700;transition:.3s;backdrop-filter:blur(10px)}
+.chip:hover{transform:translateY(-2px) scale(1.03)}
+.chip.active{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;
+  box-shadow:0 10px 26px rgba(108,140,255,.45)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:22px}
+.card{background:var(--glass);border:1px solid var(--border);border-radius:var(--radius);padding:20px;cursor:pointer;
+  backdrop-filter:blur(16px);transition:transform .35s cubic-bezier(.2,.9,.3,1.4),background .3s,box-shadow .3s;
+  animation:rise .55s ease both}
+.card:hover{transform:translateY(-6px) scale(1.02);background:var(--glass2);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.card .ic{font-size:34px;margin-bottom:10px;display:block;transition:.35s}
+.card:hover .ic{transform:scale(1.18) rotate(-5deg)}
+.card h3{font-size:1.02rem;line-height:1.5}
+.card .meta{color:var(--muted);font-size:.85rem;margin-top:6px}
+.empty{opacity:.55}
+.crumbs{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 4px;font-weight:700}
+.crumbs a{color:var(--accent);cursor:pointer;text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.list{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.row{display:flex;align-items:center;gap:14px;background:var(--glass);border:1px solid var(--border);
+  border-radius:16px;padding:14px 18px;backdrop-filter:blur(14px);transition:.3s;animation:rise .45s ease both}
+.row:hover{background:var(--glass2);transform:translateX(-4px)}
+.row .ic{font-size:26px}
+.row .name{flex:1;font-weight:700;word-break:break-word}
+.row .meta{color:var(--muted);font-size:.82rem}
+.row .actions{display:flex;gap:8px;flex-wrap:wrap}
+.iconbtn{border:1px solid var(--border);background:rgba(255,255,255,.06);color:var(--text);border-radius:12px;
+  padding:8px 14px;cursor:pointer;font-family:inherit;font-weight:700;transition:.25s;text-decoration:none;display:inline-block}
+.iconbtn:hover{background:linear-gradient(135deg,var(--accent),var(--accent2));transform:translateY(-2px)}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(5,8,18,.78);backdrop-filter:blur(8px);
+  display:none;align-items:center;justify-content:center;padding:18px}
+.modal.open{display:flex}
+.modal .box{background:rgba(20,26,48,.92);border:1px solid var(--border);border-radius:24px;max-width:920px;width:100%;
+  max-height:92vh;display:flex;flex-direction:column;overflow:hidden;animation:pop .35s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes pop{from{opacity:0;transform:scale(.92) translateY(16px)}to{opacity:1;transform:none}}
+.modal .head{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--border)}
+.modal .head .name{flex:1;font-weight:800;word-break:break-word}
+.modal iframe{width:100%;height:72vh;border:none;background:#fff}
+.modal img,.modal video{max-width:100%;max-height:72vh;object-fit:contain;background:#000}
+.modal .pad{padding:22px;display:flex;flex-direction:column;gap:14px}
+.modal input{padding:12px 16px;border-radius:14px;border:1px solid var(--border);background:var(--glass);
+  color:var(--text);font-family:inherit;font-size:1rem;outline:none}
+.toast{position:fixed;bottom:24px;right:50%;transform:translateX(50%) translateY(80px);z-index:60;
+  background:rgba(20,26,48,.95);border:1px solid var(--border);padding:13px 24px;border-radius:999px;
+  font-weight:700;transition:.4s;opacity:0}
+.toast.show{transform:translateX(50%);opacity:1}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+footer{text-align:center;color:var(--muted);padding:26px;font-size:.9rem}
+
+/* ===== transitions & micro-interactions (Omar request) ===== */
+:root{--spring:cubic-bezier(.34,1.56,.64,1);--ease:cubic-bezier(.22,1,.36,1)}
+button,.chip,.card,.row,.iconbtn,.crumbs a,.logo{position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button:active,.chip:active,.iconbtn:active{transform:scale(.93)!important}
+.card:active{transform:translateY(-2px) scale(.97)!important}
+.row[style*="cursor"]:active,.row.clickable:active{transform:scale(.985)}
+.ripple{position:absolute;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%) scale(0);
+  background:radial-gradient(circle,rgba(255,255,255,.55) 0%,rgba(108,140,255,.35) 45%,transparent 70%);
+  animation:ripple .65s var(--ease) forwards;z-index:2}
+@keyframes ripple{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+.card,.row,.chip,.btn,.iconbtn{will-change:transform}
+.card::after,.chip::after{content:'';position:absolute;inset:0;border-radius:inherit;opacity:0;transition:opacity .35s;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.16) 50%,transparent 70%);
+  transform:translateX(120%);pointer-events:none}
+.card:hover::after,.chip:hover::after{opacity:1;transform:translateX(-120%);transition:transform .8s var(--ease),opacity .3s}
+.card:hover,.row:hover{box-shadow:0 18px 44px rgba(0,0,0,.4),0 0 0 1px rgba(108,140,255,.35),0 0 28px rgba(108,140,255,.22)}
+.card .ic,.row .ic{display:inline-grid;place-items:center;transition:transform .45s var(--spring)}
+.card:hover .ic{transform:scale(1.22) rotate(-6deg) translateY(-3px)}
+.row:hover .ic{transform:scale(1.18) rotate(-5deg)}
+.card:active .ic,.row:active .ic{transform:scale(.9) rotate(4deg)}
+.ic svg{width:1em;height:1em;display:block}
+.card .ic svg{width:38px;height:38px}
+.row .ic svg{width:28px;height:28px}
+.logo .ic svg{width:24px;height:24px}
+.chip svg,.btn svg,.iconbtn svg{width:17px;height:17px;vertical-align:-3px;margin-inline-end:5px}
+.iconbtn:hover svg,.btn:hover svg{animation:iconpop .5s var(--spring)}
+@keyframes iconpop{0%{transform:scale(1)}40%{transform:scale(1.35) rotate(-8deg)}100%{transform:scale(1.12)}}
+.chip{transition:transform .35s var(--spring),background .3s,box-shadow .3s}
+.chip.active{animation:chippop .45s var(--spring)}
+@keyframes chippop{0%{transform:scale(.9)}55%{transform:scale(1.1)}100%{transform:scale(1)}}
+.search span svg{width:20px;height:20px;display:block;transition:transform .4s var(--spring)}
+.search:focus-within span svg{transform:scale(1.25) rotate(-10deg)}
+.search input{transition:box-shadow .35s,background .35s,border-color .35s,transform .35s var(--spring)}
+.search input:focus{transform:scale(1.015)}
+/* screen transitions */
+#app{transition:opacity .28s var(--ease),transform .28s var(--ease),filter .28s}
+#app.leaving{opacity:0;transform:translateY(14px) scale(.992);filter:blur(3px)}
+#app.entering{animation:screenin .5s var(--ease) both}
+@keyframes screenin{from{opacity:0;transform:translateY(18px) scale(.995);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+::view-transition-old(root){animation:vtout .28s var(--ease) both}
+::view-transition-new(root){animation:vtin .42s var(--ease) both}
+@keyframes vtout{to{opacity:0;transform:translateY(-12px) scale(.995);filter:blur(3px)}}
+@keyframes vtin{from{opacity:0;transform:translateY(18px) scale(.995);filter:blur(3px)}}
+.modal{transition:opacity .3s}
+.modal .box{transition:transform .4s var(--spring),opacity .3s}
+.modal.closing{opacity:0}
+.modal.closing .box{transform:scale(.93) translateY(18px);opacity:0}
+.logo{cursor:pointer;transition:transform .35s var(--spring)}
+.logo:hover{transform:scale(1.04)}
+.logo:active{transform:scale(.96)}
+.logo:hover .ic{animation:logospin .7s var(--spring)}
+@keyframes logospin{0%{transform:rotate(0)}55%{transform:rotate(200deg) scale(1.12)}100%{transform:rotate(360deg)}}
+.crumbs a{transition:color .25s,transform .25s;display:inline-block}
+.crumbs a:hover{transform:translateY(-2px)}
+.crumbs a:active{transform:scale(.94)}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  #app.leaving{opacity:1;transform:none;filter:none}
+}
+
+@media(max-width:560px){.row{flex-wrap:wrap}.hero{padding-top:18px}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<header>
+  <div class="logo" onclick="goHome(this)"><span class="ic" data-icon="gear"></span> درايف الميكاترونكس</div>
+  <div class="search"><span data-icon="search"></span><input id="search" placeholder="ابحث عن مادة أو فولدر أو ملف..."></div>
+  <button class="btn" id="adminBtn"></button>
+</header>
+<main id="app"><div class="hero"><h1>جاري التحميل...</h1></div></main>
+<footer>هندسة الميكاترونكس — جامعة الزقازيق الأهلية ⚙️ الملفات متخزنة سحابياً على تيليجرام</footer>
+
+<div class="modal" id="modal"><div class="box">
+  <div class="head"><span class="name" id="modalTitle"></span>
+    <a class="iconbtn" id="modalDownload" href="#"></a>
+    <button class="iconbtn" data-icon="close" onclick="closeModal()"></button></div>
+  <div id="modalBody"></div>
+</div></div>
+
+<div class="modal" id="loginModal"><div class="box" style="max-width:420px">
+  <div class="head"><span class="name">دخول الأدمن</span>
+    <button class="iconbtn" data-icon="close" onclick="closeLogin()"></button></div>
+  <div class="pad">
+    <input type="password" id="adminPass" placeholder="كلمة سر الأدمن">
+    <button class="btn primary" onclick="login()">دخول</button>
+  </div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+<input type="file" id="fileInput" hidden>
+
+<script>
+
+/* ===== SVG icons + transitions ===== */
+const ICONS={
+ gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>',
+ search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>',
+ lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+ check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>',
+ download:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>',
+ upload:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M6 7l6-6 6 6M4 21h16"/></svg>',
+ eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>',
+ close:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+ folder:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
+ folderPlus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 10v6M9 13h6"/></svg>',
+ file:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v4h4"/></svg>',
+ pdf:'<svg viewBox="0 0 24 24" fill="none" stroke="#ff7a7a" stroke-width="1.8" stroke-linejoin="round"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v4h4M9 17c2-4 4-4 6 0"/></svg>',
+ image:'<svg viewBox="0 0 24 24" fill="none" stroke="#7ad9ff" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M3 18l5-5 4 4 3-3 6 6"/></svg>',
+ video:'<svg viewBox="0 0 24 24" fill="none" stroke="#c79bff" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>',
+ audio:'<svg viewBox="0 0 24 24" fill="none" stroke="#8dffb0" stroke-width="1.8" stroke-linecap="round"><path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg>',
+ zip:'<svg viewBox="0 0 24 24" fill="none" stroke="#ffd37a" stroke-width="1.8" stroke-linejoin="round"><path d="M6 2h12v20H6z"/><path d="M12 2v4M10 8h4M10 12h4"/></svg>',
+ slides:'<svg viewBox="0 0 24 24" fill="none" stroke="#ffb37a" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v3M8 21l4-2 4 2"/></svg>',
+ doc:'<svg viewBox="0 0 24 24" fill="none" stroke="#7aa8ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v4h4M9 12h6M9 16h6"/></svg>',
+ sheet:'<svg viewBox="0 0 24 24" fill="none" stroke="#7affc4" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M12 3v18"/></svg>',
+ book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 0 2 2h14"/></svg>',
+ home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>',
+ trash:'<svg viewBox="0 0 24 24" fill="none" stroke="#ff8a8a" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>',
+ sprout:'<svg viewBox="0 0 24 24" fill="none" stroke="#8dffb0" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8"/><path d="M12 13C12 9 9 6 4 6c0 5 3 7 8 7z"/><path d="M12 11c0-4 3-6 8-6 0 5-3 6-8 6z"/></svg>',
+ ruler:'<svg viewBox="0 0 24 24" fill="none" stroke="#7ad9ff" stroke-width="1.9" stroke-linecap="round"><path d="M3 17L17 3l4 4L7 21z"/><path d="M8 16l2 2M11 13l2 2M14 10l2 2"/></svg>',
+ bolt:'<svg viewBox="0 0 24 24" fill="none" stroke="#ffd37a" stroke-width="1.9" stroke-linejoin="round"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg>',
+ robot:'<svg viewBox="0 0 24 24" fill="none" stroke="#c79bff" stroke-width="1.9" stroke-linecap="round"><rect x="4" y="9" width="16" height="11" rx="3"/><path d="M12 9V4M8 4h8"/><circle cx="9" cy="14" r="1" fill="currentColor"/><circle cx="15" cy="14" r="1" fill="currentColor"/></svg>',
+ cap:'<svg viewBox="0 0 24 24" fill="none" stroke="#8dffb0" stroke-width="1.9" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v5"/></svg>',
+ empty:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8.5 11h5"/></svg>'
+};
+const icon=n=>ICONS[n]||ICONS.file;
+document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
+$('#modalDownload').innerHTML=icon('download')+'تحميل';
+function setAdminBtn(){$('#adminBtn').innerHTML=icon(admin?'check':'lock')+(admin?'الأدمن':'الأدمن')}
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function transition(update){
+  if(reduced){update();return}
+  if(document.startViewTransition){document.startViewTransition(()=>{update()});return}
+  const app=$('#app');app.classList.add('leaving');
+  setTimeout(()=>{update();app.classList.remove('leaving');app.classList.remove('entering');
+    void app.offsetWidth;app.classList.add('entering')},190);
+}
+function goHome(){transition(()=>renderHome())}
+/* ripple on every clickable */
+document.addEventListener('pointerdown',e=>{
+  const t=e.target.closest('button,.chip,.card,.row,.iconbtn,.logo,.crumbs a');
+  if(!t||reduced)return;
+  const r=t.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2;
+  const rip=document.createElement('span');rip.className='ripple';
+  rip.style.width=rip.style.height=d+'px';
+  rip.style.left=(e.clientX-r.left)+'px';rip.style.top=(e.clientY-r.top)+'px';
+  t.appendChild(rip);setTimeout(()=>rip.remove(),700);
+});
+function openModalAnimated(id){const m=document.getElementById(id);m.classList.remove('closing');m.classList.add('open')}
+function closeModalAnimated(id){const m=document.getElementById(id);
+  if(reduced){m.classList.remove('open');return}
+  m.classList.add('closing');setTimeout(()=>{m.classList.remove('open','closing')},260)}
+function closeLogin(){closeModalAnimated('loginModal')}
+
+let catalog=null, admin=false, level='الكل', current=null; // current={subjectId,path:[]}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3200)}
+function countFiles(n){return (n.files||[]).length+Object.values(n.folders||{}).reduce((a,c)=>a+countFiles(c),0)}
+function fileIcon(name,kind){
+  const e=(name.split('.').pop()||'').toLowerCase();
+  if(kind==='video'||['mp4','mkv','mov','webm'].includes(e))return icon('video');
+  if(['png','jpg','jpeg','gif','webp'].includes(e))return icon('image');
+  if(e==='pdf')return icon('pdf');
+  if(['zip','rar','7z'].includes(e))return icon('zip');
+  if(['ppt','pptx'].includes(e))return icon('slides');
+  if(['doc','docx'].includes(e))return icon('doc');
+  if(['xls','xlsx'].includes(e))return icon('sheet');
+  if(['mp3','wav'].includes(e))return icon('audio');
+  return icon('file');
+}
+const levelIcon={'Level 000':'sprout','Level 100':'ruler','Level 200':'bolt','Level 300':'robot','Level 400':'cap'};
+
+async function load(){
+  catalog=await (await fetch('/api/catalog')).json();
+  admin=(await (await fetch('/api/admin/me')).json()).admin;
+  setAdminBtn();
+  renderHome();
+}
+function renderHome(){
+  current=null;
+  const levels=['الكل','Level 000','Level 100','Level 200','Level 300','Level 400'];
+  const subjects=catalog.subjects.filter(s=>level==='الكل'||s.level===level);
+  const total=catalog.subjects.reduce((a,s)=>a+countFiles(s),0);
+  $('#app').innerHTML=`
+    <div class="hero"><h1>مواد هندسة الميكاترونكس</h1>
+    <p>${catalog.subjects.length} مادة • ${total} ملف • تصفح وحمّل من غير تسجيل دخول</p></div>
+    <div class="filters">${levels.map(l=>`<button class="chip ${l===level?'active':''}" onclick="setLevel('${l}')">${icon(levelIcon[l]||'book')} ${l.replace('Level ','مستوى ')}</button>`).join('')}</div>
+    <div class="grid">${subjects.map((s,i)=>{const c=countFiles(s);return`
+      <div class="card ${c?'':'empty'}" style="animation-delay:${i*35}ms" onclick="openSubject('${s.id}')">
+        <span class="ic">${icon(levelIcon[s.level]||'book')}</span><h3>${esc(s.name)}</h3>
+        <div class="meta">${s.level.replace('Level ','مستوى ')} • ترم ${s.semester} • ${c?c+' ملف':'لسه مفيش محتوى'}</div>
+      </div>`}).join('')}</div>`;
+  window.scrollTo({top:0});
+}
+function setLevel(l){if(l===level)return;level=l;transition(()=>renderHome())}
+function subjectById(id){return catalog.subjects.find(s=>s.id===id)}
+function nodeAt(subject,path){let n=subject;for(const p of path)n=n.folders[p];return n}
+function openSubject(id,path=[]){transition(()=>{current={subjectId:id,path};renderFolder()})}
+function renderFolder(){
+  const s=subjectById(current.subjectId), node=nodeAt(s,current.path);
+  const crumbs=[`<a onclick="goHome()">${icon('home')} الرئيسية</a>`,
+    `<a onclick="openSubject('${s.id}')">${esc(s.name)}</a>`,
+    ...current.path.map((p,i)=>`<a onclick="openSubject('${s.id}',${JSON.stringify(current.path.slice(0,i+1)).replace(/"/g,'&quot;')})">${esc(p)}</a>`)].join(' ← ');
+  const folders=Object.entries(node.folders||{});
+  const files=node.files||[];
+  $('#app').innerHTML=`
+    <div class="crumbs">${crumbs}</div>
+    ${admin?`<div class="toolbar">
+      <button class="btn primary" onclick="document.getElementById('fileInput').click()">${icon('upload')}رفع ملف هنا</button>
+      <button class="btn" onclick="newFolder()">${icon('folderPlus')}فولدر جديد</button></div>`:''}
+    <div class="list">
+    ${folders.map(([name,child],i)=>`
+      <div class="row" style="animation-delay:${i*40}ms;cursor:pointer" onclick='openSubject("${s.id}",${JSON.stringify([...current.path,name])})'>
+        <span class="ic">${icon('folder')}</span><span class="name">${esc(name)}</span>
+        <span class="meta">${countFiles(child)} ملف</span></div>`).join('')}
+    ${files.map((f,i)=>`
+      <div class="row" style="animation-delay:${(folders.length+i)*40}ms">
+        <span class="ic">${fileIcon(f.name,f.kind)}</span>
+        <span class="name">${esc(f.name)}<div class="meta">${f.added_at?esc(f.added_at):''}</div></span>
+        <span class="actions">
+          <button class="iconbtn" onclick="preview('${f.key}','${esc(f.name).replace(/'/g,'')}')">${icon('eye')}معاينة</button>
+          <a class="iconbtn" href="/api/file/${f.key}/download">${icon('download')}تحميل</a>
+          ${admin?`<button class="iconbtn" onclick="deleteFile('${f.key}')">${icon('trash')}</button>`:''}
+        </span></div>`).join('')}
+    ${!folders.length&&!files.length?'<div class="row"><span class="ic">'+icon('empty')+'</span><span class="name">لسه مفيش محتوى هنا</span></div>':''}
+    </div>`;
+  window.scrollTo({top:0});
+}
+function preview(key,name){
+  const e=(name.split('.').pop()||'').toLowerCase();
+  $('#modalTitle').textContent=name;
+  $('#modalDownload').href='/api/file/'+key+'/download';
+  const url='/api/file/'+key+'/preview';
+  $('#modalBody').innerHTML =
+    e==='pdf' ? `<iframe src="${url}"></iframe>` :
+    ['png','jpg','jpeg','gif','webp'].includes(e) ? `<img src="${url}">` :
+    ['mp4','webm'].includes(e) ? `<video src="${url}" controls></video>` :
+    `<div class="pad" style="text-align:center"><div style="font-size:60px;display:grid;place-items:center">${fileIcon(name)}</div>
+     <p>النوع ده ملوش معاينة داخل الموقع، حمّله على جهازك.</p>
+     <a class="btn primary" href="/api/file/${key}/download">${icon('download')}تحميل الملف</a></div>`;
+  openModalAnimated('modal');
+}
+function closeModal(){closeModalAnimated('modal');setTimeout(()=>{$('#modalBody').innerHTML=''},270)}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+
+let searchTimer;
+$('#search').addEventListener('input',e=>{
+  clearTimeout(searchTimer);
+  const q=e.target.value.trim();
+  if(!q){current?renderFolder():renderHome();return}
+  searchTimer=setTimeout(async()=>{
+    const {results}=await (await fetch('/api/search?q='+encodeURIComponent(q))).json();
+    transition(()=>{$('#app').innerHTML=`<div class="crumbs"><a onclick="goHome()">${icon('home')} الرئيسية</a> ← نتائج البحث عن «${esc(q)}» (${results.length})</div>
+    <div class="list">${results.map((r,i)=>{
+      if(r.type==='subject')return`<div class="row" style="cursor:pointer" onclick="openSubject('${r.subjectId}')"><span class="ic">${icon('book')}</span><span class="name">${esc(r.subjectName)}</span><span class="meta">مادة</span></div>`;
+      if(r.type==='folder')return`<div class="row" style="cursor:pointer" onclick='openSubject("${r.subjectId}",${JSON.stringify(r.folderPath)})'><span class="ic">${icon('folder')}</span><span class="name">${esc(r.name)}</span><span class="meta">${esc(r.subjectName)}</span></div>`;
+      return`<div class="row"><span class="ic">${fileIcon(r.name,r.kind)}</span>
+        <span class="name">${esc(r.name)}<div class="meta">${esc(r.subjectName)}${r.folderPath.length?' ← '+r.folderPath.map(esc).join(' ← '):''}</div></span>
+        <span class="actions"><button class="iconbtn" onclick="preview('${r.key}','${esc(r.name).replace(/'/g,'')}')">${icon('eye')}معاينة</button>
+        <a class="iconbtn" href="/api/file/${r.key}/download">${icon('download')}تحميل</a></span></div>`;
+    }).join('')||'<div class="row"><span class="ic">'+icon('empty')+'</span><span class="name">مفيش نتائج</span></div>'}</div>`;});
+  },300);
+});
+
+// ---- admin ----
+$('#adminBtn').onclick=()=>{ if(admin)toast('انت داخل كأدمن ✅'); else openModalAnimated('loginModal') };
+async function login(){
+  const r=await fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({password:$('#adminPass').value})});
+  if(r.ok){admin=true;setAdminBtn();
+    closeLogin();toast('أهلاً يا أدمن ✅');
+    current?renderFolder():renderHome();}
+  else toast('كلمة السر غلط ❌');
+}
+$('#fileInput').addEventListener('change',async e=>{
+  const file=e.target.files[0]; if(!file||!current)return;
+  toast('جاري الرفع لتيليجرام... ⏳');
+  const form=new FormData(); form.append('file',file);
+  const url=`/api/admin/upload?subject=${encodeURIComponent(current.subjectId)}&path=${encodeURIComponent(JSON.stringify(current.path))}`;
+  const r=await fetch(url,{method:'POST',body:form});
+  const data=await r.json().catch(()=>({}));
+  if(r.ok){toast('اترفع بنجاح ✅');await load();openSubject(current.subjectId,current.path);}
+  else toast('الرفع فشل: '+(data.error||r.status));
+  e.target.value='';
+});
+async function newFolder(){
+  const name=prompt('اسم الفولدر الجديد:'); if(!name)return;
+  const r=await fetch('/api/admin/folder',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({subject:current.subjectId,path:current.path,name})});
+  if(r.ok){toast('اتعمل الفولدر ✅');const keep={...current};await load();openSubject(keep.subjectId,keep.path);}
+  else toast('فشل إنشاء الفولدر ❌');
+}
+async function deleteFile(key){
+  if(!confirm('متأكد إنك عايز تمسح الملف ده من الموقع؟'))return;
+  const r=await fetch('/api/admin/file/'+key,{method:'DELETE'});
+  if(r.ok){toast('اتمسح ✅');const keep={...current};await load();openSubject(keep.subjectId,keep.path);}
+  else toast('المسح فشل ❌');
+}
+load();
+</script>
+</body>
+</html>
