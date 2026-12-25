@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>درايف الميكاترونكس | ZNU Drive</title>
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" id="themeColor" content="#0e1b1d">
@@ -119,19 +119,24 @@ color:var(--text);padding:8px 16px;border-radius:999px;font-weight:800;font-size
 .storagebar{margin:0 0 12px;padding:10px 14px;border-radius:12px;font-weight:700;font-size:.9rem;
 background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.35);color:var(--warn)}
 .storagebar.ok{background:rgba(74,222,128,.12);border-color:rgba(74,222,128,.35);color:var(--ok)}
-/* bottom nav: one clear bar */
-.bottomnav{display:flex;position:fixed;bottom:0;inset-inline:0;z-index:40;background:var(--header);
-backdrop-filter:blur(16px);border-top:1px solid var(--border);
-padding:6px 10px calc(6px + env(safe-area-inset-bottom));view-transition-name:site-bottomnav}
-.bottomnav button{flex:1;border:none;background:transparent;color:var(--muted);font-weight:800;font-size:.72rem;
+/* bottom nav: one clear bar, always fixed above content.
+   No view-transition-name here: naming a fixed bar makes Chrome Android
+   capture it into the transition snapshot and it can vanish afterwards. */
+.bottomnav{display:flex!important;position:fixed!important;bottom:0;left:0;right:0;width:100%;
+z-index:1000;background:var(--bg);border-top:1px solid var(--border);
+box-shadow:0 -8px 28px var(--shadow);transform:translateZ(0);visibility:visible;opacity:1;
+padding:6px 10px calc(6px + env(safe-area-inset-bottom,0px))}
+.bottomnav button{flex:1 1 0;min-width:0;border:none;background:transparent;color:var(--muted);font-weight:800;font-size:.72rem;
 min-height:52px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transition:background .25s,color .25s}
-.bottomnav button svg{width:22px;height:22px}
+.bottomnav button svg{width:22px;height:22px;flex-shrink:0}
 .bottomnav button.active{color:var(--accent);background:rgba(43,179,163,.14)}
-body{padding-bottom:78px}
+/* room so the fixed bar never hides the last cards/footer */
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+main{padding-bottom:calc(56px + env(safe-area-inset-bottom,0px))}
 @media(min-width:761px){.bottomnav{max-width:560px;margin:0 auto;border:1px solid var(--border);border-bottom:none;border-radius:20px 20px 0 0}}
 footer{text-align:center;color:var(--muted);padding:8px 16px 26px;font-size:.85rem}
 /* modals */
-.modal{position:fixed;inset:0;z-index:50;background:rgba(5,18,20,.66);backdrop-filter:blur(6px);
+.modal{position:fixed;inset:0;z-index:1100;background:rgba(5,18,20,.66);backdrop-filter:blur(6px);
 display:none;align-items:center;justify-content:center;padding:16px;transition:opacity .3s}
 .modal.open{display:flex}
 .modal.closing{opacity:0}
@@ -154,7 +159,7 @@ background:var(--input);color:var(--text);font-family:inherit;font-size:16px;out
 .badge.active{background:rgba(74,222,128,.15);color:var(--ok)}
 .badge.expired{background:rgba(251,191,36,.15);color:var(--warn)}
 .badge.revoked{background:rgba(232,178,106,.15);color:var(--err)}
-.toast{position:fixed;bottom:92px;right:50%;transform:translateX(50%) translateY(16px);z-index:60;
+.toast{position:fixed;bottom:calc(92px + env(safe-area-inset-bottom,0px));right:50%;transform:translateX(50%) translateY(16px);z-index:1200;
 background:var(--surface2);border:1px solid var(--border);box-shadow:0 14px 36px var(--shadow);
 padding:11px 22px;border-radius:999px;font-weight:700;transition:.35s;opacity:0;pointer-events:none;max-width:92vw;text-align:center}
 .toast.show{transform:translateX(50%);opacity:1}
@@ -187,12 +192,12 @@ padding:11px 22px;border-radius:999px;font-weight:700;transition:.35s;opacity:0;
     </div>
   </div>
 </header>
-<nav class="bottomnav">
-  <button id="bnHome" class="active" onclick="goHome()"></button>
-  <button id="bnLevels" onclick="goLevels()"></button>
-  <button id="bnSearch" onclick="focusSearch()"></button>
-  <button id="bnAdmin" onclick="document.getElementById('adminBtn').click()"></button>
-  <button id="bnLogout" onclick="siteLogout()"></button>
+<nav class="bottomnav" aria-label="التنقل الرئيسي">
+  <button id="bnHome" class="active" onclick="goHome()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg><span>الرئيسية</span></button>
+  <button id="bnLevels" onclick="goLevels()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 0 2 2h14"/></svg><span>المستويات</span></button>
+  <button id="bnSearch" onclick="focusSearch()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>البحث</span></button>
+  <button id="bnAdmin" onclick="document.getElementById('adminBtn').click()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>الأدمن</span></button>
+  <button id="bnLogout" onclick="siteLogout()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>خروج</span></button>
 </nav>
 <button id="adminBtn" hidden></button>
 <main id="app"><section class="intro"><div><h1>جاري التحميل...</h1></div></section></main>
@@ -292,6 +297,7 @@ function paintThemeBtn(){const light=document.documentElement.dataset.theme==='l
 function toggleTheme(){const next=document.documentElement.dataset.theme==='light'?'dark':'light';
   document.documentElement.dataset.theme=next;try{localStorage.setItem('theme',next)}catch(e){}paintThemeBtn()}
 paintThemeBtn();
+setNav();
 $('#modalDownload').innerHTML=icon('download')+'تحميل';
 function setAdminBtn(){$('#adminBtn').innerHTML=icon(admin?'check':'lock')+'الأدمن';
   const cb=$('#codesBtn');cb.style.display=admin?'':'none';cb.innerHTML=icon('lock')+'الأكواد'}
