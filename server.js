@@ -14,6 +14,30 @@ const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
 // Override with SITE_PASSWORD env var on the host.
 const SITE_PASSWORD = process.env.SITE_PASSWORD || 'Znu-frvDG9zin7kf';
 const STORAGE_CHAT_ID = process.env.STORAGE_CHAT_ID || '';
+// Per-person access codes with expiry, created by the admin (e.g. 10/30/365 days).
+// Stored in codes.json next to the server. On Render free tier the disk is
+// ephemeral: codes reset on every redeploy/restart. SITE_PASSWORD above stays
+// as the master viewer code with no expiry.
+const CODES_PATH = require('path').join(__dirname, 'codes.json');
+let accessCodes = [];
+try { accessCodes = JSON.parse(require('fs').readFileSync(CODES_PATH, 'utf8')); } catch (_) { accessCodes = []; }
+function saveCodes() {
+  try { require('fs').writeFileSync(CODES_PATH, JSON.stringify(accessCodes, null, 1)); } catch (_) {}
+}
+function codeStatus(c) {
+  if (c.revoked) return 'revoked';
+  if (c.expires_at && Date.parse(c.expires_at) <= Date.now()) return 'expired'; // null = lifetime
+  return 'active';
+}
+function publicCode(c) {
+  return { ...c, status: codeStatus(c) };
+}
+function generateCode() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';
+  let out = '';
+  for (let i = 0; i < 10; i++) out += chars[crypto.randomInt(chars.length)];
+  return 'Znu-' + out;
+}
 const ROOT = __dirname;
 const CATALOG_PATH = path.join(ROOT, 'catalog.json');
 const PUBLIC_DIR = path.join(ROOT, 'public');
@@ -155,19 +179,36 @@ function isAdmin(req) {
 }
 
 // ---------- site (viewer) auth ----------
-function siteCookieValue(name) {
+function siteCookieValue(name, codeId, expiresAt) {
+  const payload = Buffer.from(JSON.stringify(
+    { n: name, c: codeId || 'master', e: expiresAt || null }), 'utf8').toString('base64url');
   const sig = crypto.createHmac('sha256', SITE_PASSWORD)
-    .update('znu-drive-site:' + name).digest('hex');
-  return Buffer.from(name, 'utf8').toString('base64url') + '.' + sig;
+    .update('znu-drive-site:' + payload).digest('hex');
+  return payload + '.' + sig;
 }
 function viewerName(req) {
   const cookie = req.headers.cookie || '';
   const m = cookie.match(/site=([A-Za-z0-9_-]+)\.([a-f0-9]{64})/);
   if (!m) return null;
-  let name;
-  try { name = Buffer.from(m[1], 'base64url').toString('utf8'); } catch (_) { return null; }
-  const expected = siteCookieValue(name).split('.')[1];
-  return crypto.timingSafeEqual(Buffer.from(m[2]), Buffer.from(expected)) ? name : null;
+  const expected = crypto.createHmac('sha256', SITE_PASSWORD)
+    .update('znu-drive-site:' + m[1]).digest('hex');
+  if (!crypto.timingSafeEqual(Buffer.from(m[2]), Buffer.from(expected))) {
+    // Backward compat: old cookie = base64url(name) signed over the name.
+    let name;
+    try { name = Buffer.from(m[1], 'base64url').toString('utf8'); } catch (_) { return null; }
+    const oldSig = crypto.createHmac('sha256', SITE_PASSWORD)
+      .update('znu-drive-site:' + name).digest('hex');
+    return crypto.timingSafeEqual(Buffer.from(m[2]), Buffer.from(oldSig)) ? name : null;
+  }
+  let data;
+  try { data = JSON.parse(Buffer.from(m[1], 'base64url').toString('utf8')); } catch (_) { return null; }
+  if (!data || !data.n) return null;
+  if (data.c && data.c !== 'master') {
+    const code = accessCodes.find(c => c.id === data.c);
+    if (!code || codeStatus(code) !== 'active') return null; // expired/revoked/deleted
+  }
+  if (data.e && Date.parse(data.e) <= Date.now()) return null;
+  return data.n;
 }
 function isViewer(req) {
   return isAdmin(req) || !!viewerName(req);
@@ -213,7 +254,7 @@ async function login(){
   const r=await fetch('/api/site/login',{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({name:nm.value.trim(),password:pw.value})});
   if(r.ok){location.href='/';}
-  else{err.textContent='الكود غلط، جرب تاني';card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake');}
+  else{const d=await r.json().catch(()=>({}));err.textContent=d.error||'الكود غلط، جرب تاني';card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake');}
 }
 document.getElementById('go').onclick=login;
 pw.addEventListener('keydown',e=>{if(e.key==='Enter')login();});
@@ -323,15 +364,31 @@ const server = http.createServer(async (req, res) => {
       const body = JSON.parse((await readBody(req, 10240)).toString('utf8') || '{}');
       const name = String(body.name || '').trim();
       if (!name) return json(res, 400, { error: 'name required' });
-      if (body.password === SITE_PASSWORD) {
+      const entered = String(body.password || '').trim();
+      const grant = (codeId, expiresAt, cookieMaxAge) => {
         recordVisitor(req, name);
+        const maxAge = expiresAt
+          ? Math.max(0, Math.floor((Date.parse(expiresAt) - Date.now()) / 1000))
+          : (cookieMaxAge || 2592000);
         res.writeHead(200, {
           'Content-Type': 'application/json',
-          'Set-Cookie': `site=${siteCookieValue(name)}; HttpOnly; Path=/; Max-Age=2592000; SameSite=Lax`,
+          'Set-Cookie': `site=${siteCookieValue(name, codeId, expiresAt)}; HttpOnly; Path=/; Max-Age=${maxAge}; SameSite=Lax`,
         });
         return res.end(JSON.stringify({ ok: true }));
+      };
+      if (entered === SITE_PASSWORD) return grant('master', null);
+      const code = accessCodes.find(c => c.code === entered);
+      if (code) {
+        const status = codeStatus(code);
+        if (status === 'revoked') return json(res, 401, { error: 'الكود ده ملغي، كلم الأدمن يديك كود جديد' });
+        if (status === 'expired') return json(res, 401, { error: 'الكود ده انتهت صلاحيته، كلم الأدمن يجددلك' });
+        code.use_count = (code.use_count || 0) + 1;
+        code.last_used_at = new Date().toISOString();
+        code.last_used_by = name;
+        saveCodes();
+        return grant(code.id, code.expires_at, code.expires_at ? null : 31536000); // lifetime code: 1-year cookie
       }
-      return json(res, 401, { error: 'wrong code' });
+      return json(res, 401, { error: 'الكود غلط، جرب تاني' });
     }
     if (!isViewer(req) && p !== '/api/admin/login') {
       if (p.startsWith('/api/')) return json(res, 401, { error: 'site password required' });
@@ -421,6 +478,65 @@ const server = http.createServer(async (req, res) => {
           log: [...visitors].reverse().slice(0, 200)
             .map(v => ({ ...v, device: deviceInfo(v.ua) })),
         });
+      }
+
+      if (p === '/api/admin/codes' && req.method === 'GET') {
+        return json(res, 200, { codes: accessCodes.map(publicCode) });
+      }
+      if (p === '/api/admin/codes' && req.method === 'POST') {
+        const body = JSON.parse((await readBody(req, 10240)).toString('utf8') || '{}');
+        const lifetime = body.days === 'lifetime' || body.lifetime === true;
+        const days = lifetime ? null : Number(body.days);
+        if (!lifetime && (!Number.isInteger(days) || days < 1 || days > 3650)) {
+          return json(res, 400, { error: 'المدة لازم تكون عدد أيام من 1 لـ 3650 أو مدى الحياة' });
+        }
+        // Omar can write his own custom code, or leave it empty for a random one.
+        let code = String(body.code || '').trim();
+        if (code) {
+          if (code.length < 4 || code.length > 64 || !/^[\p{L}\p{N}._-]+$/u.test(code)) {
+            return json(res, 400, { error: 'الكود المخصص لازم يكون من 4 لـ 64 حرف/رقم، من غير مسافات (مسموح - و _ و .)' });
+          }
+          if (code === SITE_PASSWORD || (ADMIN_PASSWORD && code === ADMIN_PASSWORD)) {
+            return json(res, 409, { error: 'الكود ده مستخدم أصلاً ككود رئيسي/أدمن، اختار كود تاني' });
+          }
+          if (accessCodes.some(c => c.code === code)) {
+            return json(res, 409, { error: 'الكود ده موجود أصلاً، اختار كود تاني أو ولّد واحد عشوائي' });
+          }
+        } else {
+          do { code = generateCode(); } while (accessCodes.some(c => c.code === code));
+        }
+        const now = new Date();
+        const entry = {
+          id: 'c' + crypto.randomBytes(8).toString('hex'),
+          code,
+          label: String(body.label || '').trim().slice(0, 80),
+          days,
+          created_at: now.toISOString(),
+          expires_at: lifetime ? null : new Date(now.getTime() + days * 86400000).toISOString(), // null = مدى الحياة
+          revoked: false,
+          use_count: 0,
+          last_used_at: null,
+          last_used_by: null,
+        };
+        accessCodes.push(entry);
+        saveCodes();
+        return json(res, 200, { ok: true, code: publicCode(entry) });
+      }
+      m = p.match(/^\/api\/admin\/codes\/([a-z0-9]+)\/revoke$/);
+      if (m && req.method === 'POST') {
+        const code = accessCodes.find(c => c.id === m[1]);
+        if (!code) return json(res, 404, { error: 'code not found' });
+        code.revoked = true;
+        saveCodes();
+        return json(res, 200, { ok: true, code: publicCode(code) });
+      }
+      m = p.match(/^\/api\/admin\/codes\/([a-z0-9]+)$/);
+      if (m && req.method === 'DELETE') {
+        const i = accessCodes.findIndex(c => c.id === m[1]);
+        if (i === -1) return json(res, 404, { error: 'code not found' });
+        accessCodes.splice(i, 1);
+        saveCodes();
+        return json(res, 200, { ok: true });
       }
 
       if (p === '/api/admin/upload' && req.method === 'POST') {

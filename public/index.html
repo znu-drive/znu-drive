@@ -83,8 +83,14 @@ main{max-width:1150px;margin:0 auto;padding:26px 18px 80px}
 .modal iframe{width:100%;height:72vh;border:none;background:#fff}
 .modal img,.modal video{max-width:100%;max-height:72vh;object-fit:contain;background:#000}
 .modal .pad{padding:22px;display:flex;flex-direction:column;gap:14px}
-.modal input{padding:12px 16px;border-radius:14px;border:1px solid var(--border);background:var(--glass);
+.modal input,.modal select{padding:12px 16px;border-radius:14px;border:1px solid var(--border);background:var(--glass);
   color:var(--text);font-family:inherit;font-size:1rem;outline:none}
+.modal select option{background:#141a30;color:var(--text)}
+.codeval{font-family:monospace;direction:ltr;unicode-bidi:embed;font-weight:700;letter-spacing:.5px}
+.badge{padding:2px 10px;border-radius:999px;font-size:.8rem;font-weight:800}
+.badge.active{background:rgba(74,222,128,.18);color:#4ade80}
+.badge.expired{background:rgba(255,211,122,.18);color:#ffd37a}
+.badge.revoked{background:rgba(255,138,138,.18);color:#ff8a8a}
 .toast{position:fixed;bottom:24px;right:50%;transform:translateX(50%) translateY(80px);z-index:60;
   background:rgba(20,26,48,.95);border:1px solid var(--border);padding:13px 24px;border-radius:999px;
   font-weight:700;transition:.4s;opacity:0}
@@ -160,6 +166,7 @@ button:active,.chip:active,.iconbtn:active{transform:scale(.93)!important}
 <header>
   <div class="logo" onclick="goHome(this)"><span class="ic" data-icon="gear"></span> درايف الميكاترونكس</div>
   <div class="search"><span data-icon="search"></span><input id="search" placeholder="ابحث عن مادة أو فولدر أو ملف..."></div>
+  <button class="btn" id="codesBtn" style="display:none"></button>
   <button class="btn" id="adminBtn"></button>
 </header>
 <main id="app"><div class="hero"><h1>جاري التحميل...</h1></div></main>
@@ -185,6 +192,34 @@ button:active,.chip:active,.iconbtn:active{transform:scale(.93)!important}
   <div class="head"><span class="name">👥 مين دخل الموقع</span>
     <button class="iconbtn" data-icon="close" onclick="closeVisitors()"></button></div>
   <div class="pad" id="visitorsBody" style="max-height:65vh;overflow:auto">جاري التحميل...</div>
+</div></div>
+
+<div class="modal" id="codesModal"><div class="box">
+  <div class="head"><span class="name">🔑 أكواد الدخول</span>
+    <button class="iconbtn" data-icon="close" onclick="closeCodes()"></button></div>
+  <div class="pad" style="max-height:78vh;overflow:auto">
+    <p style="color:var(--muted)">اعمل كود لكل واحد بمدة صلاحية مختلفة (10 أيام، 30 يوم، سنة، أو مدى الحياة).
+    الكود الرئيسي العام شغال دايماً من غير انتهاء.</p>
+    <input id="codeLabel" placeholder="اسم الشخص (اختياري)">
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <input id="codeCustom" placeholder="اكتب كود مخصص بنفسك (أو سيبه فاضي)" style="flex:1;min-width:200px" autocomplete="off">
+      <button class="btn" onclick="fillRandomCode()">🎲 توليد عشوائي</button>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <select id="codeDays" style="flex:1;min-width:150px" onchange="toggleCustomDays()">
+        <option value="10">10 أيام</option>
+        <option value="30" selected>30 يوم</option>
+        <option value="90">90 يوم</option>
+        <option value="365">سنة (365 يوم)</option>
+        <option value="lifetime">♾️ مدى الحياة (من غير انتهاء)</option>
+        <option value="custom">مدة مخصصة...</option>
+      </select>
+      <input id="codeCustomDays" type="number" min="1" max="3650" placeholder="عدد الأيام" style="flex:1;min-width:120px;display:none">
+    </div>
+    <button class="btn primary" onclick="createCode()">إنشاء كود جديد</button>
+    <div id="codesList">جاري التحميل...</div>
+    <p style="opacity:.65"><small>الأكواد محفوظة على سيرفر الاستضافة، وعلى Render المجاني بتتصفر مع إعادة النشر.</small></p>
+  </div>
 </div></div>
 
 <div class="toast" id="toast"></div>
@@ -226,7 +261,8 @@ const ICONS={
 const icon=n=>ICONS[n]||ICONS.file;
 document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
 $('#modalDownload').innerHTML=icon('download')+'تحميل';
-function setAdminBtn(){$('#adminBtn').innerHTML=icon(admin?'check':'lock')+(admin?'الأدمن':'الأدمن')}
+function setAdminBtn(){$('#adminBtn').innerHTML=icon(admin?'check':'lock')+'الأدمن';
+  const cb=$('#codesBtn');cb.style.display=admin?'':'none';cb.innerHTML=icon('lock')+'الأكواد'}
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function transition(update){
   if(reduced){update();return}
@@ -433,6 +469,72 @@ async function deleteFile(key){
   const r=await fetch('/api/admin/file/'+key,{method:'DELETE'});
   if(r.ok){toast('اتمسح ✅');const keep={...current};await load();openSubject(keep.subjectId,keep.path);}
   else toast('المسح فشل ❌');
+}
+// ---- access codes (per-person, with expiry) ----
+$('#codesBtn').onclick=()=>showCodes();
+function toggleCustomDays(){
+  $('#codeCustomDays').style.display=$('#codeDays').value==='custom'?'':'none';
+}
+async function showCodes(){openModalAnimated('codesModal');await refreshCodes()}
+function closeCodes(){closeModalAnimated('codesModal')}
+const statusLabel={active:'شغال',expired:'منتهي',revoked:'ملغي'};
+function remaining(c){
+  if(c.status!=='active')return '';
+  if(!c.expires_at)return ' — ♾️ مدى الحياة';
+  const d=Math.ceil((Date.parse(c.expires_at)-Date.now())/86400000);
+  return ` — فاضل ${d} يوم`;
+}
+async function refreshCodes(){
+  const list=$('#codesList');
+  const r=await fetch('/api/admin/codes');
+  if(!r.ok){list.textContent='مش قادر أجيب الأكواد ❌';return}
+  const {codes}=await r.json();
+  if(!codes.length){list.innerHTML='<p>لسه معملتش أكواد. اعمل أول كود من فوق 👆</p>';return}
+  list.innerHTML=[...codes].reverse().map(c=>`<div class="row" style="align-items:flex-start">
+    <span class="ic">${icon('lock')}</span>
+    <span style="flex:1">
+      <span class="codeval">${esc(c.code)}</span>
+      <span class="badge ${c.status}">${statusLabel[c.status]}</span>${remaining(c)}<br>
+      <small>${c.label?'لـ: '+esc(c.label)+' — ':''}المدة: ${c.expires_at?c.days+' يوم':'♾️ مدى الحياة'}<br>
+      اتعمل: ${fmtTime(c.created_at)} — ${c.expires_at?'ينتهي: '+fmtTime(c.expires_at):'مش بينتهي (لحد ما تلغيه)'}<br>
+      دخل بيه ${c.use_count||0} مرة${c.last_used_at?' — آخر استخدام: '+fmtTime(c.last_used_at)+(c.last_used_by?' بواسطة '+esc(c.last_used_by):''):''}</small>
+    </span>
+    <span class="actions">
+      <button class="iconbtn" onclick="copyCode('${esc(c.code)}')">نسخ</button>
+      ${c.status==='active'?`<button class="iconbtn" onclick="revokeCode('${c.id}')">إلغاء</button>`:''}
+      <button class="iconbtn" onclick="deleteCode('${c.id}')">${icon('trash')}</button>
+    </span></div>`).join('');
+}
+function fillRandomCode(){
+  const chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';
+  let out='';const buf=new Uint32Array(10);crypto.getRandomValues(buf);
+  for(let i=0;i<10;i++)out+=chars[buf[i]%chars.length];
+  $('#codeCustom').value='Znu-'+out;
+  toast('اتولد كود عشوائي 🎲 دوس إنشاء عشان يتحفظ');
+}
+async function createCode(){
+  const sel=$('#codeDays').value;
+  const days=sel==='lifetime'?'lifetime':(sel==='custom'?Number($('#codeCustomDays').value):Number(sel));
+  if(days!=='lifetime'&&(!Number.isInteger(days)||days<1||days>3650)){toast('اكتب عدد أيام صحيح من 1 لـ 3650');return}
+  const r=await fetch('/api/admin/codes',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({label:$('#codeLabel').value.trim(),days,code:$('#codeCustom').value.trim()})});
+  const d=await r.json().catch(()=>({}));
+  if(r.ok){toast('اتعمل الكود ✅ '+d.code.code);$('#codeLabel').value='';$('#codeCustom').value='';await refreshCodes();}
+  else toast('فشل إنشاء الكود: '+(d.error||r.status));
+}
+function copyCode(code){
+  if(navigator.clipboard)navigator.clipboard.writeText(code).then(()=>toast('اتنسخ الكود ✅'));
+  else toast(code);
+}
+async function revokeCode(id){
+  if(!confirm('متأكد إنك عايز تلغي الكود ده؟ اللي معاه مش هيقدر يدخل بيه تاني.'))return;
+  const r=await fetch('/api/admin/codes/'+id+'/revoke',{method:'POST'});
+  if(r.ok){toast('اتلغى الكود ✅');await refreshCodes();}else toast('الإلغاء فشل ❌');
+}
+async function deleteCode(id){
+  if(!confirm('متأكد إنك عايز تمسح الكود ده نهائياً؟'))return;
+  const r=await fetch('/api/admin/codes/'+id,{method:'DELETE'});
+  if(r.ok){toast('اتمسح الكود ✅');await refreshCodes();}else toast('المسح فشل ❌');
 }
 load();
 </script>
