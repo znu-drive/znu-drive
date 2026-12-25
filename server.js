@@ -81,11 +81,52 @@ const CATALOG_PATH = path.join(ROOT, 'catalog.json');
 const PUBLIC_DIR = path.join(ROOT, 'public');
 
 let catalog = JSON.parse(fs.readFileSync(CATALOG_PATH, 'utf8'));
-let coursesInfo = {};
-try { coursesInfo = JSON.parse(fs.readFileSync(path.join(ROOT, 'courses-info.json'), 'utf8')).courses || {}; } catch {}
+const COURSES_INFO_PATH = path.join(ROOT, 'courses-info.json');
+let coursesInfoFile = { courses: {} };
+try {
+  const parsed = JSON.parse(fs.readFileSync(COURSES_INFO_PATH, 'utf8'));
+  if (parsed && typeof parsed === 'object') coursesInfoFile = parsed;
+} catch {}
+if (!coursesInfoFile.courses || typeof coursesInfoFile.courses !== 'object') coursesInfoFile.courses = {};
+let coursesInfo = coursesInfoFile.courses;
 
 function saveCatalog() {
   fs.writeFileSync(CATALOG_PATH, JSON.stringify(catalog, null, 1));
+}
+function saveCoursesInfo() {
+  coursesInfoFile.courses = coursesInfo;
+  fs.writeFileSync(COURSES_INFO_PATH, JSON.stringify(coursesInfoFile, null, 1));
+}
+
+// ---------- site settings store ----------
+// settings.json: announcement banner, maintenance mode, pinned subjects/files,
+// per-file star ratings and student file requests. Ephemeral disk on free
+// hosting means it resets on redeploy, same as codes/visitors.
+const SETTINGS_PATH = path.join(ROOT, 'settings.json');
+let settings = { announcement: '', maintenance: false, pinned: [], ratings: {}, requests: [] };
+try {
+  const parsed = JSON.parse(fs.readFileSync(SETTINGS_PATH, 'utf8'));
+  if (parsed && typeof parsed === 'object') {
+    settings = {
+      announcement: String(parsed.announcement || ''),
+      maintenance: !!parsed.maintenance,
+      pinned: Array.isArray(parsed.pinned) ? parsed.pinned.map(String) : [],
+      ratings: parsed.ratings && typeof parsed.ratings === 'object' ? parsed.ratings : {},
+      requests: Array.isArray(parsed.requests) ? parsed.requests : [],
+    };
+  }
+} catch (_) {}
+function saveSettings() {
+  try { fs.writeFileSync(SETTINGS_PATH, JSON.stringify(settings, null, 1)); } catch (_) {}
+}
+function ratingSummary(key, viewer) {
+  const r = settings.ratings[key];
+  if (!r || !r.count) return { avg: null, count: 0, mine: null };
+  return {
+    avg: Math.round((r.sum / r.count) * 10) / 10,
+    count: r.count,
+    mine: viewer && r.by && r.by[viewer] ? r.by[viewer] : null,
+  };
 }
 
 // ---------- catalog helpers ----------
@@ -132,6 +173,63 @@ function getFolder(subjectId, folderPath) {
     if (!node) return null;
   }
   return { subject: s, node };
+}
+
+function allFiles() {
+  const out = [];
+  for (const s of catalog.subjects) {
+    for (const hit of walkFiles(s, s, [])) out.push(hit);
+  }
+  return out;
+}
+function fileSummary(hit, viewer) {
+  const f = hit.file;
+  const st = stats.files[f.key] || { opens: 0, downloads: 0 };
+  return {
+    key: f.key, name: f.name, kind: f.kind, size: f.size || null,
+    added_at: f.added_at || null,
+    subjectId: hit.subject.id, subjectName: hit.subject.name,
+    folderPath: hit.folderPath,
+    opens: st.opens || 0, downloads: st.downloads || 0,
+    rating: ratingSummary(f.key, viewer),
+    category: classifyFile(hit.folderPath, f.name),
+  };
+}
+
+// Automatic file classification by folder/file name, so the UI can offer
+// category filters per subject (lectures / sections / worksheets / past
+// exams / summaries / other). Keywords are matched after normalize().
+const FILE_CATEGORIES = [
+  { id: 'lectures', label: 'محاضرات' },
+  { id: 'sections', label: 'سكاشن' },
+  { id: 'worksheets', label: 'ورك شيت' },
+  { id: 'exams', label: 'امتحانات سابقة' },
+  { id: 'summaries', label: 'ملخصات' },
+  { id: 'other', label: 'أخرى' },
+];
+function classifyFile(folderPath, name) {
+  const hay = normalize([...(folderPath || []), name || ''].join(' / '));
+  const has = (...words) => words.some(w => hay.includes(w));
+  const word = (...words) => words.some(w => new RegExp(`(^|[^a-z0-9])${w}([^a-z0-9]|$)`).test(hay));
+  if (has('worksheet', 'ورك شيت', 'وركشيت', 'شيت', 'واجب', 'تكليف', 'assignment', 'homework') ||
+      word('sheet', 'sheets', 'hw', 'task', 'tasks')) return 'worksheets';
+  if (has('امتحان', 'اختبار', 'ميدتيرم', 'ميد ترم', 'فاينل', 'نموذج اجابه', 'midterm', 'final exam', 'past exam') ||
+      word('exam', 'exams', 'quiz', 'quizzes', 'mid', 'final')) return 'exams';
+  if (has('ملخص', 'مراجعه', 'summary', 'summaries', 'revision', 'cheat') ||
+      word('notes', 'note')) return 'summaries';
+  if (has('سكشن', 'سكاشن', 'section', 'tutorial') || word('sec', 'secs')) return 'sections';
+  if (has('محاضره', 'محاضرات', 'شرح', 'lecture', 'lectures') || word('lec', 'lecs')) return 'lectures';
+  return 'other';
+}
+function classificationFor(subjectId, viewer) {
+  const buckets = Object.fromEntries(FILE_CATEGORIES.map(c => [c.id, []]));
+  for (const hit of allFiles()) {
+    if (subjectId && hit.subject.id !== subjectId) continue;
+    buckets[classifyFile(hit.folderPath, hit.file.name)].push(fileSummary(hit, viewer));
+  }
+  return FILE_CATEGORIES.map(c => ({
+    id: c.id, label: c.label, count: buckets[c.id].length, files: buckets[c.id],
+  }));
 }
 
 // Arabic-insensitive normalization: hamza/taa-marbuta/alef variants, diacritics
@@ -466,6 +564,107 @@ async function serveFile(req, res, key, inline) {
   })();
 }
 
+// Fetch a file's bytes from whichever storage holds it (for folder ZIPs).
+// Returns { buf } on success or { error } with a user-facing Arabic reason.
+async function fetchFileBuffer(f) {
+  try {
+    if (f.r2_key) {
+      if (!R2_ENABLED) return { error: 'خدمة التخزين السحابي غير مفعّلة حالياً' };
+      const buf = await r2Fetch(f.r2_key);
+      return buf ? { buf } : { error: 'تعذر الوصول للملف من التخزين السحابي' };
+    }
+    if (f.drive_id) {
+      if (!DRIVE_ENABLED) return { error: 'خدمة التخزين السحابي غير مفعّلة حالياً' };
+      const buf = await driveFetch(f.drive_id);
+      return buf ? { buf } : { error: 'تعذر الوصول للملف من التخزين السحابي' };
+    }
+    if (f.github_path) {
+      const buf = await githubFetch(f.github_path);
+      return buf ? { buf } : { error: 'تعذر الوصول للملف من التخزين السحابي' };
+    }
+    if (f.local_path) {
+      const localPath = path.join(UPLOADS_DIR, path.basename(f.local_path));
+      if (!fs.existsSync(localPath)) return { error: 'هذا الملف كان محفوظاً مؤقتاً على الخادم ولم يعد موجوداً' };
+      return { buf: fs.readFileSync(localPath) };
+    }
+    if (!TOKEN || !f.telegram_file_id) return { error: 'خدمة التخزين السحابي غير مفعّلة حالياً' };
+    const info = await telegram('getFile', { file_id: f.telegram_file_id });
+    if (!info.ok || !info.result.file_path) return { error: 'تعذر الوصول للملف من التخزين السحابي' };
+    const upstream = await fetch(`https://api.telegram.org/file/bot${TOKEN}/${info.result.file_path}`);
+    if (!upstream.ok) return { error: 'تعذر تحميل الملف من التخزين السحابي' };
+    return { buf: Buffer.from(await upstream.arrayBuffer()) };
+  } catch (_) {
+    return { error: 'تعذر تحميل الملف من التخزين السحابي' };
+  }
+}
+
+// ---------- ZIP writer (store-only, no libraries) ----------
+const CRC_TABLE = (() => {
+  const table = new Int32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1;
+    table[n] = c;
+  }
+  return table;
+})();
+function crc32(buf) {
+  let crc = 0xFFFFFFFF;
+  for (let i = 0; i < buf.length; i++) crc = CRC_TABLE[(crc ^ buf[i]) & 0xFF] ^ (crc >>> 8);
+  return (crc ^ 0xFFFFFFFF) >>> 0;
+}
+function makeZip(entries) {
+  const now = new Date();
+  const dosTime = ((now.getHours() & 31) << 11) | ((now.getMinutes() & 63) << 5) |
+    ((Math.floor(now.getSeconds() / 2)) & 31);
+  const dosDate = (((Math.max(1980, now.getFullYear()) - 1980) & 127) << 9) |
+    (((now.getMonth() + 1) & 15) << 5) | (now.getDate() & 31);
+  const chunks = [];
+  const central = [];
+  let offset = 0;
+  for (const entry of entries) {
+    const nameBuf = Buffer.from(entry.name, 'utf8');
+    const data = entry.data;
+    const crc = crc32(data);
+    const local = Buffer.alloc(30);
+    local.writeUInt32LE(0x04034b50, 0); // local file header signature
+    local.writeUInt16LE(20, 4); // version needed
+    local.writeUInt16LE(0x0800, 6); // UTF-8 filename flag
+    local.writeUInt16LE(0, 8); // method: store
+    local.writeUInt16LE(dosTime, 10);
+    local.writeUInt16LE(dosDate, 12);
+    local.writeUInt32LE(crc, 14);
+    local.writeUInt32LE(data.length, 18);
+    local.writeUInt32LE(data.length, 22);
+    local.writeUInt16LE(nameBuf.length, 26);
+    local.writeUInt16LE(0, 28); // extra length
+    chunks.push(local, nameBuf, data);
+    const cd = Buffer.alloc(46);
+    cd.writeUInt32LE(0x02014b50, 0); // central directory signature
+    cd.writeUInt16LE(20, 4); // version made by
+    cd.writeUInt16LE(20, 6); // version needed
+    cd.writeUInt16LE(0x0800, 8);
+    cd.writeUInt16LE(0, 10);
+    cd.writeUInt16LE(dosTime, 12);
+    cd.writeUInt16LE(dosDate, 14);
+    cd.writeUInt32LE(crc, 16);
+    cd.writeUInt32LE(data.length, 20);
+    cd.writeUInt32LE(data.length, 24);
+    cd.writeUInt16LE(nameBuf.length, 28);
+    cd.writeUInt32LE(offset, 42); // local header offset
+    central.push(cd, nameBuf);
+    offset += local.length + nameBuf.length + data.length;
+  }
+  const centralSize = central.reduce((sum, b) => sum + b.length, 0);
+  const end = Buffer.alloc(22);
+  end.writeUInt32LE(0x06054b50, 0); // end of central directory
+  end.writeUInt16LE(entries.length, 8);
+  end.writeUInt16LE(entries.length, 10);
+  end.writeUInt32LE(centralSize, 12);
+  end.writeUInt32LE(offset, 16);
+  return Buffer.concat([...chunks, ...central, end]);
+}
+
 // ---------- admin auth ----------
 function adminCookieValue() {
   return crypto.createHmac('sha256', ADMIN_PASSWORD).update('znu-drive-admin').digest('hex');
@@ -487,7 +686,7 @@ function siteCookieValue(name, codeId, expiresAt) {
     .update('znu-drive-site:' + payload).digest('hex');
   return payload + '.' + sig;
 }
-function viewerName(req) {
+function viewerSession(req) {
   const cookie = req.headers.cookie || '';
   const m = cookie.match(/site=([A-Za-z0-9_-]+)\.([a-f0-9]{64})/);
   if (!m) return null;
@@ -499,7 +698,8 @@ function viewerName(req) {
     try { name = Buffer.from(m[1], 'base64url').toString('utf8'); } catch (_) { return null; }
     const oldSig = crypto.createHmac('sha256', SITE_PASSWORD)
       .update('znu-drive-site:' + name).digest('hex');
-    return crypto.timingSafeEqual(Buffer.from(m[2]), Buffer.from(oldSig)) ? name : null;
+    return crypto.timingSafeEqual(Buffer.from(m[2]), Buffer.from(oldSig))
+      ? { name, codeId: 'master' } : null;
   }
   let data;
   try { data = JSON.parse(Buffer.from(m[1], 'base64url').toString('utf8')); } catch (_) { return null; }
@@ -509,7 +709,51 @@ function viewerName(req) {
     if (!code || codeStatus(code) !== 'active') return null; // expired/revoked/deleted
   }
   if (data.e && Date.parse(data.e) <= Date.now()) return null;
-  return data.n;
+  return { name: data.n, codeId: data.c || 'master' };
+}
+function viewerName(req) {
+  const session = viewerSession(req);
+  return session ? session.name : null;
+}
+
+// Per-code concurrent session limit (optional maxSessions on a code).
+// Active sessions are tracked in memory by name+IP, refreshed by heartbeat;
+// a session counts as active for 2 minutes after its last heartbeat/login.
+const codeSessions = new Map(); // codeId -> Map("name|ip" -> lastSeenMs)
+function clientIp(req) {
+  return String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '')
+    .split(',')[0].trim();
+}
+function pruneCodeSessions(codeId) {
+  const sessions = codeSessions.get(codeId);
+  if (!sessions) return new Map();
+  const cutoff = Date.now() - 120000;
+  for (const [key, lastSeen] of sessions) {
+    if (lastSeen < cutoff) sessions.delete(key);
+  }
+  if (!sessions.size) codeSessions.delete(codeId);
+  return sessions;
+}
+function touchCodeSession(codeId, name, ip) {
+  if (!codeId || codeId === 'master') return;
+  const sessions = pruneCodeSessions(codeId);
+  sessions.set(`${name}|${ip}`, Date.now());
+  codeSessions.set(codeId, sessions);
+}
+function dropCodeSession(codeId, name, ip) {
+  const sessions = codeSessions.get(codeId);
+  if (sessions) sessions.delete(`${name}|${ip}`);
+}
+// Returns true when this login may proceed (and registers the session).
+function admitCodeSession(code, name, ip) {
+  const limit = Number(code.maxSessions);
+  if (!Number.isInteger(limit) || limit < 1) return true; // no limit set
+  const sessions = pruneCodeSessions(code.id);
+  const key = `${name}|${ip}`;
+  if (!sessions.has(key) && sessions.size >= limit) return false;
+  sessions.set(key, Date.now());
+  codeSessions.set(code.id, sessions);
+  return true;
 }
 function isViewer(req) {
   return isAdmin(req) || !!viewerName(req);
@@ -572,12 +816,7 @@ body::before{inset:-4%}
 <script>
 const pw=document.getElementById('pw'),nm=document.getElementById('nm'),err=document.getElementById('err'),card=document.getElementById('card');
 async function login(){
-  if(!nm.value.trim()){err.textContent='من فضلك اكتب اسمك أولاً';nm.focus();
-const themeBtn=document.getElementById('themeBtn');
-function paintTheme(){themeBtn.textContent=document.documentElement.dataset.theme==='light'?'🌙':'☀️'}
-themeBtn.onclick=function(){const next=document.documentElement.dataset.theme==='light'?'dark':'light';
-document.documentElement.dataset.theme=next;try{localStorage.setItem('theme',next)}catch(e){}paintTheme();};
-paintTheme();return;}
+  if(!nm.value.trim()){err.textContent='من فضلك اكتب اسمك أولاً';nm.focus();return;}
   const r=await fetch('/api/site/login',{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({name:nm.value.trim(),password:pw.value})});
   if(r.ok){location.href='/';}
@@ -593,6 +832,34 @@ themeBtn.onclick=function(){const next=document.documentElement.dataset.theme===
 document.documentElement.dataset.theme=next;try{localStorage.setItem('theme',next)}catch(e){}paintTheme();};
 paintTheme();
 </script></body></html>`;
+
+function escapeHtml(str) {
+  return String(str || '').replace(/[&<>"']/g,
+    c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function maintenancePage() {
+  const note = settings.announcement
+    ? `<p style="color:#5f7a78">${escapeHtml(settings.announcement)}</p>` : '';
+  return `<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>درايف الميكاترونكس — صيانة</title>
+<link rel="icon" type="image/webp" href="/assets/logo.webp">
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+font-family:system-ui,'Segoe UI',Tahoma,sans-serif;background:#f2f8f7;color:#21383a;text-align:center}
+.card{background:#fff;border:1px solid rgba(20,120,110,.22);border-radius:24px;padding:40px 32px;
+width:min(92vw,380px);box-shadow:0 20px 50px rgba(40,110,105,.18)}
+img{width:88px;height:88px;border-radius:24px;object-fit:cover}
+h1{font-size:24px;margin:14px 0 6px}p{color:#5f7a78;font-size:15px;line-height:1.8;margin:0 0 8px}
+a{display:inline-block;margin-top:16px;color:#0d9488;font-weight:700;text-decoration:none}</style>
+</head><body><div class="card">
+<img src="/assets/logo.webp" alt="شعار درايف الميكاترونكس">
+<h1>الموقع في صيانة حالياً</h1>
+<p>بنجهز تحديثات على درايف الميكاترونكس، ارجع بعد شوية وهتلاقي كل المواد والملفات جاهزة.</p>
+${note}
+<a href="/login">تسجيل الدخول</a>
+</div></body></html>`;
+}
 
 // ---------- visitor log ----------
 // Stored in visitors.json next to the server. On Render free tier the disk is
@@ -751,6 +1018,9 @@ const server = http.createServer(async (req, res) => {
         const status = codeStatus(code);
         if (status === 'revoked') return json(res, 401, { error: 'هذا الكود ملغي، تواصل مع الأدمن للحصول على كود جديد' });
         if (status === 'expired') return json(res, 401, { error: 'انتهت صلاحية هذا الكود، تواصل مع الأدمن لتجديده' });
+        if (!admitCodeSession(code, name, clientIp(req))) {
+          return json(res, 403, { error: 'هذا الكود مستخدم حالياً على الحد الأقصى المسموح من الجلسات، انتظر قليلاً أو تواصل مع الأدمن' });
+        }
         code.use_count = (code.use_count || 0) + 1;
         code.last_used_at = new Date().toISOString();
         code.last_used_by = name;
@@ -760,9 +1030,21 @@ const server = http.createServer(async (req, res) => {
       return json(res, 401, { error: 'الكود غير صحيح، حاول مرة أخرى' });
     }
     if (p === '/api/site/logout' && req.method === 'POST') {
+      const session = viewerSession(req);
+      if (session) dropCodeSession(session.codeId, session.name, clientIp(req));
       res.writeHead(200, { 'Content-Type': 'application/json',
         'Set-Cookie': ['site=; HttpOnly; Path=/; Max-Age=0; SameSite=Lax','admin=; HttpOnly; Path=/; Max-Age=0; SameSite=Lax'] });
       return res.end(JSON.stringify({ ok: true }));
+    }
+    // Maintenance mode: non-admins get a maintenance page / 503. Login and
+    // logout stay reachable so the admin can still sign in and anyone can
+    // sign out; a signed-in admin passes through normally.
+    if (settings.maintenance && !isAdmin(req) && p !== '/api/admin/login') {
+      if (p.startsWith('/api/')) {
+        return json(res, 503, { error: 'الموقع في صيانة حالياً، حاول مرة أخرى بعد قليل' });
+      }
+      res.writeHead(503, { 'Content-Type': 'text/html; charset=utf-8' });
+      return res.end(maintenancePage());
     }
     if (!isViewer(req) && p !== '/api/admin/login') {
       if (p.startsWith('/api/')) return json(res, 401, { error: 'site password required' });
@@ -771,13 +1053,163 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (p === '/api/site/heartbeat' && req.method === 'POST') {
-      const name = viewerName(req);
-      if (name) touchPresence(req, name);
+      const session = viewerSession(req);
+      if (session) {
+        touchPresence(req, session.name);
+        touchCodeSession(session.codeId, session.name, clientIp(req));
+      }
       return json(res, 200, { ok: true });
     }
 
     // ---- public API ----
     if (p === '/api/catalog') return jsonCached(req, res, publicCatalog());
+
+    if (p === '/api/site/info' && req.method === 'GET') {
+      const viewer = viewerName(req);
+      const hits = allFiles();
+      const recent = [...hits]
+        .sort((a, b) => String(b.file.added_at || '').localeCompare(String(a.file.added_at || '')))
+        .slice(0, 8).map(hit => fileSummary(hit, viewer));
+      const popular = hits
+        .map(hit => fileSummary(hit, viewer))
+        .filter(f => f.opens + f.downloads > 0)
+        .sort((a, b) => (b.opens + b.downloads) - (a.opens + a.downloads))
+        .slice(0, 8);
+      const pinned = settings.pinned.map(id => {
+        const subject = catalog.subjects.find(s => s.id === id);
+        if (subject) {
+          return { type: 'subject', id: subject.id, name: subject.name,
+            level: subject.level, semester: subject.semester,
+            info: coursesInfo[subject.name] || null };
+        }
+        const hit = findFile(id);
+        return hit ? { type: 'file', ...fileSummary(hit, viewer) } : null;
+      }).filter(Boolean);
+      const ratings = {};
+      for (const hit of hits) {
+        const summary = ratingSummary(hit.file.key, viewer);
+        if (summary.count) ratings[hit.file.key] = summary;
+      }
+      const categories = classificationFor(null, viewer)
+        .map(({ id, label, count }) => ({ id, label, count }));
+      return json(res, 200, {
+        viewerName: viewer,
+        announcement: settings.announcement,
+        maintenance: settings.maintenance,
+        pinned, recent, popular, ratings, categories,
+      });
+    }
+
+    // File classification filters: per subject (?subject=<id>) with files,
+    // or overall category counts when no subject is given.
+    if (p === '/api/classify' && req.method === 'GET') {
+      const viewer = viewerName(req);
+      const subjectId = u.searchParams.get('subject') || '';
+      if (subjectId && !catalog.subjects.some(s => s.id === subjectId)) {
+        return json(res, 404, { error: 'المادة غير موجودة' });
+      }
+      const categories = classificationFor(subjectId || null, viewer);
+      return json(res, 200, {
+        subjectId: subjectId || null,
+        categories: subjectId ? categories
+          : categories.map(({ id, label, count }) => ({ id, label, count })),
+      });
+    }
+
+    if (p === '/api/rate' && req.method === 'POST') {
+      const body = JSON.parse((await readBody(req, 4096)).toString('utf8') || '{}');
+      const key = String(body.key || '');
+      const stars = Number(body.stars);
+      if (!findFile(key)) return json(res, 404, { error: 'الملف غير موجود' });
+      if (!Number.isInteger(stars) || stars < 1 || stars > 5) {
+        return json(res, 400, { error: 'التقييم يجب أن يكون من 1 إلى 5 نجوم' });
+      }
+      const by = viewerName(req) || 'الأدمن';
+      const entry = settings.ratings[key] || (settings.ratings[key] = { sum: 0, count: 0, by: {} });
+      entry.by = entry.by || {};
+      if (entry.by[by]) entry.sum += stars - entry.by[by]; // re-rating replaces
+      else { entry.sum += stars; entry.count++; }
+      entry.by[by] = stars;
+      saveSettings();
+      return json(res, 200, { ok: true, rating: ratingSummary(key, by) });
+    }
+
+    if (p === '/api/request-file' && req.method === 'POST') {
+      const body = JSON.parse((await readBody(req, 10240)).toString('utf8') || '{}');
+      const title = String(body.title || '').trim().slice(0, 200);
+      if (!title) return json(res, 400, { error: 'اكتب اسم الملف أو المادة المطلوبة' });
+      const entry = {
+        id: 'r' + crypto.randomBytes(8).toString('hex'),
+        title,
+        details: String(body.details || '').trim().slice(0, 1000),
+        by: viewerName(req) || 'الأدمن',
+        time: new Date().toISOString(),
+        done: false,
+      };
+      settings.requests.push(entry);
+      if (settings.requests.length > 500) settings.requests = settings.requests.slice(-500);
+      saveSettings();
+      return json(res, 200, { ok: true, request: entry });
+    }
+
+    if (p === '/api/folder-zip' && req.method === 'GET') {
+      const subjectId = u.searchParams.get('subject') || '';
+      let folderPath = [];
+      try { folderPath = JSON.parse(u.searchParams.get('path') || '[]'); } catch (_) {}
+      if (!Array.isArray(folderPath)) folderPath = [];
+      folderPath = folderPath.map(String);
+      const target = getFolder(subjectId, folderPath);
+      if (!target) return json(res, 404, { error: 'المجلد غير موجود' });
+      const collected = [];
+      for (const hit of walkFiles(target.node, target.subject, folderPath)) collected.push(hit);
+      const MAX_ZIP_FILES = 60;
+      const MAX_ZIP_BYTES = 200 * 1024 * 1024;
+      const failed = [];
+      const entries = [];
+      const usedNames = new Set();
+      let totalBytes = 0;
+      for (const hit of collected.slice(0, MAX_ZIP_FILES)) {
+        const rel = [...hit.folderPath.slice(folderPath.length), hit.file.name]
+          .map(part => String(part).replace(/[\\/:*?"<>|]/g, '_'))
+          .join('/');
+        const fetched = await fetchFileBuffer(hit.file);
+        if (!fetched.buf) { failed.push(`${rel} — ${fetched.error}`); continue; }
+        if (totalBytes + fetched.buf.length > MAX_ZIP_BYTES) {
+          failed.push(`${rel} — تجاوز الحجم الكلي المسموح لملف ZIP واحد`);
+          continue;
+        }
+        totalBytes += fetched.buf.length;
+        let entryName = rel;
+        for (let n = 2; usedNames.has(entryName); n++) {
+          const dot = rel.lastIndexOf('.');
+          entryName = dot > 0 ? `${rel.slice(0, dot)} (${n})${rel.slice(dot)}` : `${rel} (${n})`;
+        }
+        usedNames.add(entryName);
+        entries.push({ name: entryName, data: fetched.buf });
+        trackDownload(hit.file.key);
+      }
+      for (const hit of collected.slice(MAX_ZIP_FILES)) {
+        const rel = [...hit.folderPath.slice(folderPath.length), hit.file.name].join('/');
+        failed.push(`${rel} — لم يُضمَّن لأن الحد الأقصى ${MAX_ZIP_FILES} ملفاً في المرة الواحدة`);
+      }
+      if (!collected.length) failed.push('هذا المجلد فارغ، لا توجد ملفات لتنزيلها.');
+      if (failed.length) {
+        entries.push({
+          name: 'ملفات-تعذر-تنزيلها.txt',
+          data: Buffer.from('الملفات التالية لم تُضمَّن في هذا الملف المضغوط:\n\n' +
+            failed.join('\n') + '\n', 'utf8'),
+        });
+      }
+      const zip = makeZip(entries);
+      const zipName = (folderPath[folderPath.length - 1] || target.subject.name || 'folder')
+        .replace(/[\\/:*?"<>|]/g, '_') + '.zip';
+      res.writeHead(200, {
+        'Content-Type': 'application/zip',
+        'Content-Disposition': `attachment; filename*=UTF-8''${encodeURIComponent(zipName)}`,
+        'Content-Length': zip.length,
+      });
+      return res.end(zip);
+    }
 
     if (p === '/api/track' && req.method === 'POST') {
       const body = JSON.parse((await readBody(req, 4096)).toString('utf8') || '{}');
@@ -850,7 +1282,24 @@ const server = http.createServer(async (req, res) => {
             return hit ? { key, name: hit.file.name, subjectName: hit.subject.name,
               opens: v.opens, downloads: v.downloads, last: v.last } : null; })
           .filter(Boolean).sort((a, b) => (b.opens + b.downloads) - (a.opens + a.downloads)).slice(0, 15);
-        return json(res, 200, { topSubjects, topFiles });
+        const sum = (obj, field) => Object.values(obj)
+          .reduce((total, v) => total + (v[field] || 0), 0);
+        const now = Date.now();
+        const totals = {
+          subjects: catalog.subjects.length,
+          files: allFiles().length,
+          opens: sum(stats.subjects, 'opens') + sum(stats.files, 'opens'),
+          downloads: sum(stats.files, 'downloads'),
+          visitors: visitors.length,
+          visitorsUnique: new Set(visitors.map(v => v.name)).size,
+          activeNow: [...presence.values()]
+            .filter(p => now - Date.parse(p.lastSeen) < 75000).length,
+          codes: accessCodes.length,
+          codesActive: accessCodes.filter(c => codeStatus(c) === 'active').length,
+          requests: settings.requests.length,
+          requestsOpen: settings.requests.filter(r => !r.done).length,
+        };
+        return json(res, 200, { totals, topSubjects, topFiles });
       }
 
       if (p === '/api/admin/visitors') {
@@ -906,12 +1355,20 @@ const server = http.createServer(async (req, res) => {
         } else {
           do { code = generateCode(); } while (accessCodes.some(c => c.code === code));
         }
+        let maxSessions = null; // null = بدون حد للجلسات
+        if (body.maxSessions !== undefined && body.maxSessions !== null && body.maxSessions !== '') {
+          maxSessions = Number(body.maxSessions);
+          if (!Number.isInteger(maxSessions) || maxSessions < 1 || maxSessions > 100) {
+            return json(res, 400, { error: 'حد الجلسات يجب أن يكون عدداً من 1 إلى 100 أو يُترك فارغاً لعدم وجود حد' });
+          }
+        }
         const now = new Date();
         const entry = {
           id: 'c' + crypto.randomBytes(8).toString('hex'),
           code,
           label: String(body.label || '').trim().slice(0, 80),
           days,
+          maxSessions,
           created_at: now.toISOString(),
           expires_at: lifetime ? null : new Date(now.getTime() + days * 86400000).toISOString(), // null = مدى الحياة
           revoked: false,
@@ -938,6 +1395,255 @@ const server = http.createServer(async (req, res) => {
         accessCodes.splice(i, 1);
         saveCodes();
         return json(res, 200, { ok: true });
+      }
+
+      if (p === '/api/admin/codes/bulk' && req.method === 'POST') {
+        const body = JSON.parse((await readBody(req, 10240)).toString('utf8') || '{}');
+        const count = Number(body.count);
+        if (!Number.isInteger(count) || count < 1 || count > 100) {
+          return json(res, 400, { error: 'عدد الأكواد يجب أن يكون من 1 إلى 100' });
+        }
+        const lifetime = body.days === 'lifetime' || body.lifetime === true;
+        const days = lifetime ? null : Number(body.days);
+        if (!lifetime && (!Number.isInteger(days) || days < 1 || days > 3650)) {
+          return json(res, 400, { error: 'المدة يجب أن تكون عدد أيام من 1 إلى 3650 أو مدى الحياة' });
+        }
+        let maxSessions = null;
+        if (body.maxSessions !== undefined && body.maxSessions !== null && body.maxSessions !== '') {
+          maxSessions = Number(body.maxSessions);
+          if (!Number.isInteger(maxSessions) || maxSessions < 1 || maxSessions > 100) {
+            return json(res, 400, { error: 'حد الجلسات يجب أن يكون عدداً من 1 إلى 100 أو يُترك فارغاً لعدم وجود حد' });
+          }
+        }
+        const now = new Date();
+        const created = [];
+        for (let i = 0; i < count; i++) {
+          let code;
+          do { code = generateCode(); } while (accessCodes.some(c => c.code === code));
+          const entry = {
+            id: 'c' + crypto.randomBytes(8).toString('hex'),
+            code,
+            label: String(body.label || '').trim().slice(0, 80),
+            days,
+            maxSessions,
+            created_at: now.toISOString(),
+            expires_at: lifetime ? null : new Date(now.getTime() + days * 86400000).toISOString(),
+            revoked: false,
+            use_count: 0,
+            last_used_at: null,
+            last_used_by: null,
+          };
+          accessCodes.push(entry);
+          created.push(publicCode(entry));
+        }
+        saveCodes();
+        return json(res, 200, { ok: true, codes: created });
+      }
+
+      // ---- site settings / pin / exports / requests ----
+      if (p === '/api/admin/settings' && req.method === 'GET') {
+        return json(res, 200, {
+          announcement: settings.announcement,
+          maintenance: settings.maintenance,
+          pinned: settings.pinned,
+          requests: settings.requests.length,
+          requestsOpen: settings.requests.filter(r => !r.done).length,
+        });
+      }
+      if (p === '/api/admin/settings' && req.method === 'POST') {
+        const body = JSON.parse((await readBody(req, 10240)).toString('utf8') || '{}');
+        if (body.announcement !== undefined) {
+          settings.announcement = String(body.announcement || '').trim().slice(0, 500);
+        }
+        if (body.maintenance !== undefined) settings.maintenance = !!body.maintenance;
+        saveSettings();
+        return json(res, 200, { ok: true,
+          announcement: settings.announcement, maintenance: settings.maintenance });
+      }
+      if (p === '/api/admin/pin' && req.method === 'POST') {
+        const body = JSON.parse((await readBody(req, 4096)).toString('utf8') || '{}');
+        const id = String(body.id || '');
+        if (!catalog.subjects.some(s => s.id === id) && !findFile(id)) {
+          return json(res, 404, { error: 'المادة أو الملف غير موجود' });
+        }
+        const i = settings.pinned.indexOf(id);
+        if (i === -1) settings.pinned.push(id); else settings.pinned.splice(i, 1);
+        saveSettings();
+        return json(res, 200, { ok: true, pinned: settings.pinned, isPinned: i === -1 });
+      }
+      if (p === '/api/admin/export/visitors.csv' && req.method === 'GET') {
+        const cell = v => '"' + String(v === null || v === undefined ? '' : v).replace(/"/g, '""') + '"';
+        const rows = [['name', 'time', 'ip', 'device', 'os', 'browser', 'user_agent']];
+        for (const v of visitors) {
+          const d = deviceInfo(v.ua);
+          rows.push([v.name, v.time, v.ip, d.type, d.os, d.browser, v.ua]);
+        }
+        const csv = '﻿' + rows.map(row => row.map(cell).join(',')).join('\r\n') + '\r\n';
+        res.writeHead(200, {
+          'Content-Type': 'text/csv; charset=utf-8',
+          'Content-Disposition': 'attachment; filename="visitors.csv"',
+        });
+        return res.end(csv);
+      }
+      if (p === '/api/admin/backup/catalog.json' && req.method === 'GET') {
+        res.writeHead(200, {
+          'Content-Type': 'application/json; charset=utf-8',
+          'Content-Disposition': 'attachment; filename="catalog.json"',
+        });
+        return res.end(JSON.stringify(catalog, null, 1));
+      }
+      if (p === '/api/admin/requests' && req.method === 'GET') {
+        return json(res, 200, { requests: [...settings.requests].reverse() });
+      }
+      m = p.match(/^\/api\/admin\/requests\/([a-z0-9]+)\/(done|delete)$/);
+      if (m && req.method === 'POST') {
+        const i = settings.requests.findIndex(r => r.id === m[1]);
+        if (i === -1) return json(res, 404, { error: 'الطلب غير موجود' });
+        if (m[2] === 'done') {
+          settings.requests[i].done = !settings.requests[i].done;
+          saveSettings();
+          return json(res, 200, { ok: true, request: settings.requests[i] });
+        }
+        settings.requests.splice(i, 1);
+        saveSettings();
+        return json(res, 200, { ok: true });
+      }
+
+      // ---- subjects ----
+      if (p === '/api/admin/subject' && req.method === 'POST') {
+        const body = JSON.parse((await readBody(req, 10240)).toString('utf8') || '{}');
+        const name = String(body.name || '').trim().slice(0, 200);
+        if (!name) return json(res, 400, { error: 'اكتب اسم المادة' });
+        if (catalog.subjects.some(s => s.name === name)) {
+          return json(res, 409, { error: 'توجد مادة بهذا الاسم بالفعل' });
+        }
+        const maxNumeric = catalog.subjects.reduce((max, s) => {
+          const n = /^s(\d+)$/.exec(s.id);
+          return n ? Math.max(max, Number(n[1])) : max;
+        }, 0);
+        let id = 's' + (maxNumeric + 1);
+        while (catalog.subjects.some(s => s.id === id)) id = 's' + crypto.randomBytes(4).toString('hex');
+        const subject = {
+          id, name,
+          level: String(body.level || '').trim().slice(0, 40),
+          semester: Number(body.semester) || 1,
+          files: [], folders: {},
+        };
+        catalog.subjects.push(subject);
+        coursesInfo[name] = {
+          code: String(body.code || '').trim().slice(0, 40),
+          category: String(body.category || 'general').trim().slice(0, 40) || 'general',
+          about: String(body.about || '').trim().slice(0, 1000),
+          credit_hours: body.hours === undefined || body.hours === null || body.hours === ''
+            ? null : Number(body.hours),
+        };
+        saveCatalog();
+        saveCoursesInfo();
+        return json(res, 200, { ok: true, subject: { id, name, level: subject.level,
+          semester: subject.semester, info: coursesInfo[name] } });
+      }
+      m = p.match(/^\/api\/admin\/subject\/([A-Za-z0-9_-]+)$/);
+      if (m && (req.method === 'PUT' || req.method === 'DELETE')) {
+        const i = catalog.subjects.findIndex(s => s.id === m[1]);
+        if (i === -1) return json(res, 404, { error: 'المادة غير موجودة' });
+        const subject = catalog.subjects[i];
+        if (req.method === 'DELETE') {
+          const filesCount = [...walkFiles(subject, subject, [])].length;
+          catalog.subjects.splice(i, 1);
+          delete coursesInfo[subject.name];
+          settings.pinned = settings.pinned.filter(id => id !== subject.id);
+          saveCatalog();
+          saveCoursesInfo();
+          saveSettings();
+          return json(res, 200, { ok: true, removedFiles: filesCount });
+        }
+        const body = JSON.parse((await readBody(req, 10240)).toString('utf8') || '{}');
+        const oldName = subject.name;
+        if (body.name !== undefined) {
+          const name = String(body.name || '').trim().slice(0, 200);
+          if (!name) return json(res, 400, { error: 'اكتب اسم المادة' });
+          if (name !== oldName && catalog.subjects.some(s => s.name === name)) {
+            return json(res, 409, { error: 'توجد مادة بهذا الاسم بالفعل' });
+          }
+          subject.name = name;
+        }
+        if (body.level !== undefined) subject.level = String(body.level || '').trim().slice(0, 40);
+        if (body.semester !== undefined) subject.semester = Number(body.semester) || subject.semester;
+        const info = coursesInfo[oldName] || { code: '', category: 'general', about: '', credit_hours: null };
+        if (body.code !== undefined) info.code = String(body.code || '').trim().slice(0, 40);
+        if (body.about !== undefined) info.about = String(body.about || '').trim().slice(0, 1000);
+        if (body.category !== undefined) info.category = String(body.category || 'general').trim().slice(0, 40) || 'general';
+        if (body.hours !== undefined) {
+          info.credit_hours = body.hours === null || body.hours === '' ? null : Number(body.hours);
+        }
+        if (subject.name !== oldName) delete coursesInfo[oldName];
+        coursesInfo[subject.name] = info;
+        saveCatalog();
+        saveCoursesInfo();
+        return json(res, 200, { ok: true, subject: { id: subject.id, name: subject.name,
+          level: subject.level, semester: subject.semester, info } });
+      }
+
+      // ---- folder rename / delete ----
+      if ((p === '/api/admin/folder/rename' || p === '/api/admin/folder/delete') &&
+          req.method === 'POST') {
+        const body = JSON.parse((await readBody(req, 10240)).toString('utf8') || '{}');
+        let folderPath = Array.isArray(body.path) ? body.path.map(String) : [];
+        if (body.oldName) folderPath = [...folderPath, String(body.oldName)];
+        if (!folderPath.length) return json(res, 400, { error: 'حدد المجلد المطلوب' });
+        const parent = getFolder(body.subject, folderPath.slice(0, -1));
+        const oldName = folderPath[folderPath.length - 1];
+        if (!parent || !(parent.node.folders || {})[oldName]) {
+          return json(res, 404, { error: 'المجلد غير موجود' });
+        }
+        if (p === '/api/admin/folder/delete') {
+          const node = parent.node.folders[oldName];
+          const filesCount = [...walkFiles(node, parent.subject, folderPath)].length;
+          delete parent.node.folders[oldName];
+          saveCatalog();
+          return json(res, 200, { ok: true, removedFiles: filesCount });
+        }
+        const newName = String(body.newName || body.name || '').trim().slice(0, 200);
+        if (!newName || newName.includes('/')) return json(res, 400, { error: 'اسم المجلد غير صحيح' });
+        if (newName !== oldName && parent.node.folders[newName]) {
+          return json(res, 409, { error: 'يوجد مجلد بهذا الاسم بالفعل' });
+        }
+        if (newName !== oldName) {
+          const rebuilt = {};
+          for (const [key, value] of Object.entries(parent.node.folders)) {
+            rebuilt[key === oldName ? newName : key] = value;
+          }
+          parent.node.folders = rebuilt;
+          saveCatalog();
+        }
+        return json(res, 200, { ok: true, path: [...folderPath.slice(0, -1), newName] });
+      }
+
+      // ---- file rename / move ----
+      m = p.match(/^\/api\/admin\/file\/([a-z0-9]+)\/(rename|move)$/);
+      if (m && req.method === 'POST') {
+        const hit = findFile(m[1]);
+        if (!hit) return json(res, 404, { error: 'الملف غير موجود' });
+        const body = JSON.parse((await readBody(req, 10240)).toString('utf8') || '{}');
+        if (m[2] === 'rename') {
+          const name = String(body.name || body.newName || '').trim().slice(0, 300);
+          if (!name || name.includes('/')) return json(res, 400, { error: 'اسم الملف غير صحيح' });
+          hit.file.name = name;
+          hit.file.kind = kindOf(name);
+          saveCatalog();
+          return json(res, 200, { ok: true, file: { key: hit.file.key, name } });
+        }
+        const destPath = Array.isArray(body.path) ? body.path.map(String) : [];
+        const dest = getFolder(body.subject, destPath);
+        if (!dest) return json(res, 404, { error: 'مجلد الوجهة غير موجود' });
+        const source = getFolder(hit.subject.id, hit.folderPath);
+        const index = (source.node.files || []).findIndex(f => f.key === m[1]);
+        if (index === -1) return json(res, 404, { error: 'الملف غير موجود' });
+        const [file] = source.node.files.splice(index, 1);
+        dest.node.files = dest.node.files || [];
+        dest.node.files.push(file);
+        saveCatalog();
+        return json(res, 200, { ok: true, subject: body.subject, path: destPath });
       }
 
       if (p === '/api/admin/storage') {
@@ -1052,6 +1758,8 @@ const server = http.createServer(async (req, res) => {
       }
       return json(res, 404, { error: 'unknown admin route' });
     }
+
+    if (p.startsWith('/api/')) return json(res, 404, { error: 'المسار غير موجود' });
 
     // ---- static / SPA ----
     const filePath = p === '/' ? path.join(PUBLIC_DIR, 'index.html')
