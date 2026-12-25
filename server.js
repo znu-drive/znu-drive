@@ -700,17 +700,25 @@ const server = http.createServer(async (req, res) => {
       const name = String(body.name || '').trim();
       if (!name) return json(res, 400, { error: 'name required' });
       const entered = String(body.password || '').trim();
-      const grant = (codeId, expiresAt, cookieMaxAge) => {
+      const grant = (codeId, expiresAt, cookieMaxAge, asAdmin) => {
         recordVisitor(req, name);
         const maxAge = expiresAt
           ? Math.max(0, Math.floor((Date.parse(expiresAt) - Date.now()) / 1000))
           : (cookieMaxAge || 2592000);
+        const cookies = [
+          `site=${siteCookieValue(name, codeId, expiresAt)}; HttpOnly; Path=/; Max-Age=${maxAge}; SameSite=Lax`,
+        ];
+        if (asAdmin) {
+          cookies.push(`admin=${adminCookieValue()}; HttpOnly; Path=/; Max-Age=2592000; SameSite=Lax`);
+        }
         res.writeHead(200, {
           'Content-Type': 'application/json',
-          'Set-Cookie': `site=${siteCookieValue(name, codeId, expiresAt)}; HttpOnly; Path=/; Max-Age=${maxAge}; SameSite=Lax`,
+          'Set-Cookie': cookies,
         });
-        return res.end(JSON.stringify({ ok: true }));
+        return res.end(JSON.stringify({ ok: true, admin: !!asAdmin }));
       };
+      // Admin code on the main login page: full admin session, no separate tab.
+      if (ADMIN_PASSWORD && entered === ADMIN_PASSWORD) return grant('master', null, null, true);
       if (entered === SITE_PASSWORD) return grant('master', null);
       const code = accessCodes.find(c => c.code === entered);
       if (code) {

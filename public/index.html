@@ -40,6 +40,12 @@ box-shadow:0 4px 14px var(--shadow)}
 .themebtn{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--surface);
 color:var(--text);display:grid;place-items:center;flex-shrink:0}
 .themebtn svg{width:20px;height:20px}
+.hactions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.adminbtn{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:999px;
+border:1px solid var(--border);background:var(--accent);color:var(--on-accent);font-weight:800;font-size:.88rem}
+.adminbtn svg{width:17px;height:17px}
+.adminbtn[hidden]{display:none!important}
+.admintools{display:flex;gap:8px;flex-wrap:wrap}
 .search{position:relative;margin:4px 0 16px}
 .search span{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
 .search span svg{width:19px;height:19px}
@@ -187,7 +193,10 @@ padding:11px 22px;border-radius:999px;font-weight:700;transition:.35s;opacity:0;
   <div class="inner">
     <div class="hrow">
       <div class="logo" onclick="goHome()"><img src="/assets/logo.webp" alt="شعار درايف الميكاترونكس">درايف الميكاترونكس</div>
-      <button class="themebtn" id="themeBtn" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي والنهاري" title="الوضع الليلي / النهاري"></button>
+      <div class="hactions">
+        <button class="adminbtn" id="adminPanelBtn" hidden onclick="showVisitors()" title="لوحة الأدمن"></button>
+        <button class="themebtn" id="themeBtn" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي والنهاري" title="الوضع الليلي / النهاري"></button>
+      </div>
     </div>
   </div>
 </header>
@@ -195,10 +204,8 @@ padding:11px 22px;border-radius:999px;font-weight:700;transition:.35s;opacity:0;
   <button id="bnHome" class="active" onclick="goHome()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg><span>الرئيسية</span></button>
   <button id="bnLevels" onclick="goLevels()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 0 2 2h14"/></svg><span>المستويات</span></button>
   <button id="bnSearch" onclick="focusSearch()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>البحث</span></button>
-  <button id="bnAdmin" onclick="document.getElementById('adminBtn').click()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>الأدمن</span></button>
   <button id="bnLogout" onclick="siteLogout()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>خروج</span></button>
 </nav>
-<button id="adminBtn" hidden></button>
 <main id="app"><section class="intro"><div><h1>جارٍ التحميل…</h1></div></section></main>
 <footer>هندسة الميكاترونكس — جامعة الزقازيق الأهلية • ملفاتك محفوظة سحابياً بأمان</footer>
 <div class="modal" id="modal"><div class="box">
@@ -206,15 +213,6 @@ padding:11px 22px;border-radius:999px;font-weight:700;transition:.35s;opacity:0;
     <a class="iconbtn" id="modalDownload" href="#"></a>
     <button class="iconbtn" data-icon="close" onclick="closeModal()"></button></div>
   <div id="modalBody"></div>
-</div></div>
-
-<div class="modal" id="loginModal"><div class="box" style="max-width:420px">
-  <div class="head"><span class="name">دخول الأدمن</span>
-    <button class="iconbtn" data-icon="close" onclick="closeLogin()"></button></div>
-  <div class="pad">
-    <input type="password" id="adminPass" placeholder="كلمة سر الأدمن">
-    <button class="btn primary" onclick="login()">دخول</button>
-  </div>
 </div></div>
 
 <div class="modal" id="visitorsModal"><div class="box">
@@ -298,8 +296,9 @@ function toggleTheme(){const next=document.documentElement.dataset.theme==='ligh
 paintThemeBtn();
 setNav();
 $('#modalDownload').innerHTML=icon('download')+'تنزيل';
-function setAdminBtn(){$('#adminBtn').innerHTML=icon(admin?'check':'lock')+'الأدمن';
-  const cb=$('#codesBtn');cb.style.display=admin?'':'none';cb.innerHTML=icon('lock')+'الأكواد'}
+function setAdminBtn(){const b=$('#adminPanelBtn');if(b){b.hidden=!admin;b.innerHTML=icon('lock')+'لوحة الأدمن'}
+  const cb=$('#codesBtn');if(cb){cb.style.display=admin?'':'none';cb.innerHTML=icon('lock')+'الأكواد'}
+  const vb=$('#visitorsBtn');if(vb)vb.style.display=admin?'':'none'}
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let transitionToken=0;
 function transition(update){
@@ -334,7 +333,6 @@ function openModalAnimated(id){const m=document.getElementById(id);m.classList.r
 function closeModalAnimated(id){const m=document.getElementById(id);
   if(reduced){m.classList.remove('open');return}
   m.classList.add('closing');setTimeout(()=>{m.classList.remove('open','closing')},260)}
-function closeLogin(){closeModalAnimated('loginModal')}
 
 let catalog=null, admin=false, level='الكل', current=null; // current={subjectId,path:[]}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -398,7 +396,7 @@ const levelIcon={'Level 000':'sprout','Level 100':'ruler','Level 200':'bolt','Le
 
 
 function setNav(){
-  const items=[['bnHome','home','الرئيسية'],['bnLevels','book','المستويات'],['bnSearch','search','البحث'],['bnAdmin','lock','الأدمن'],['bnLogout','close','خروج']];
+  const items=[['bnHome','home','الرئيسية'],['bnLevels','book','المستويات'],['bnSearch','search','البحث'],['bnLogout','close','خروج']];
   for(const [id,ic,label] of items){const el=document.getElementById(id);if(el)el.innerHTML=icon(ic)+'<span>'+label+'</span>'}
 }
 function goLevels(){setActiveNav('bnLevels');transition(()=>renderLevels())}
@@ -422,7 +420,7 @@ function renderHome(){
         <h1>مواد هندسة الميكاترونكس</h1>
         <p>${catalog.subjects.length} مادة • ${total} ملف • جامعة الزقازيق الأهلية</p>
       </div>
-      ${admin?`<div class="admintools"><button class="btn" id="codesBtn">${icon('lock')}الأكواد</button></div>`:''}
+      ${admin?`<div class="admintools"><button class="btn" id="visitorsBtn" onclick="showVisitors()">${icon('eye')}الزوّار</button><button class="btn" id="codesBtn">${icon('lock')}الأكواد</button></div>`:''}
     </section>
     <h2 class="sectiontitle">${level==='الكل'?'كل المواد':level.replace('Level ','مواد مستوى ')} <span>${subjects.length}</span></h2>
     <div class="grid">${subjects.map((s,i)=>{const c=countFiles(s),inf=s.info||{};return`
@@ -580,7 +578,6 @@ heartbeat(); setInterval(heartbeat,30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)heartbeat()});
 
 // ---- admin ----
-$('#adminBtn').onclick=()=>{setActiveNav('bnAdmin'); if(admin)showVisitors(); else openModalAnimated('loginModal') };
 function fmtTime(t){try{return new Date(t).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'})}catch(_){return t}}
 function ago(t){
   const s=Math.max(0,(Date.now()-Date.parse(t))/1000);
@@ -613,14 +610,6 @@ async function refreshVisitors(){
     `<p style="opacity:.65"><small>قد يُصفَّر السجل عند إعادة نشر الموقع على الخطة المجانية.</small></p>`;
 }
 function closeVisitors(){$('#visitorsModal').classList.remove('open');clearInterval(visitorsTimer)}
-async function login(){
-  const r=await fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({password:$('#adminPass').value})});
-  if(r.ok){admin=true;setAdminBtn();
-    closeLogin();toast('مرحباً بك في لوحة الأدمن ✅');
-    current?renderFolder():renderHome();}
-  else toast('كلمة السر غير صحيحة ❌');
-}
 $('#fileInput').addEventListener('change',async e=>{
   const file=e.target.files[0]; if(!file||!current)return;
   toast('جارٍ رفع الملف… ⏳');
