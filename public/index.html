@@ -91,6 +91,12 @@ main{max-width:1150px;margin:0 auto;padding:26px 18px 80px}
 .badge.active{background:rgba(74,222,128,.18);color:#4ade80}
 .badge.expired{background:rgba(255,211,122,.18);color:#ffd37a}
 .badge.revoked{background:rgba(255,138,138,.18);color:#ff8a8a}
+.modal audio{width:100%;padding:26px;background:#0d1327}
+.modal pre{white-space:pre-wrap;word-break:break-word;max-height:72vh;overflow:auto;padding:20px 22px;
+  font-family:ui-monospace,Consolas,monospace;font-size:.92rem;line-height:1.7;background:rgba(0,0,0,.25)}
+.storagebar{margin-top:14px;padding:11px 16px;border-radius:14px;font-weight:700;
+  background:rgba(255,211,122,.13);border:1px solid rgba(255,211,122,.35);color:#ffd37a;animation:rise .45s ease both}
+.storagebar.ok{background:rgba(74,222,128,.12);border-color:rgba(74,222,128,.35);color:#8ff0b3}
 .toast{position:fixed;bottom:24px;right:50%;transform:translateX(50%) translateY(80px);z-index:60;
   background:rgba(20,26,48,.95);border:1px solid var(--border);padding:13px 24px;border-radius:999px;
   font-weight:700;transition:.4s;opacity:0}
@@ -159,18 +165,92 @@ button:active,.chip:active,.iconbtn:active{transform:scale(.93)!important}
 }
 
 @media(max-width:560px){.row{flex-wrap:wrap}.hero{padding-top:18px}}
+
+/* ===== lively course cards ===== */
+.grid{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.card{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.card .art{height:118px;position:relative;overflow:hidden}
+.card .art svg{width:100%;height:100%;display:block;transition:transform .6s var(--spring)}
+.card:hover .art svg{transform:scale(1.12) rotate(-1.5deg)}
+.card .art .code{position:absolute;top:10px;inset-inline-start:12px;background:rgba(5,8,18,.55);backdrop-filter:blur(6px);
+  padding:3px 12px;border-radius:999px;font-weight:800;font-size:.8rem;direction:ltr}
+.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:7px;flex:1}
+.card .about{color:var(--muted);font-size:.9rem;line-height:1.75;flex:1}
+.card .tags{display:flex;gap:7px;flex-wrap:wrap}
+.tag{padding:3px 11px;border-radius:999px;font-size:.78rem;font-weight:800;background:rgba(108,140,255,.16);color:#b9c8ff;border:1px solid rgba(108,140,255,.3)}
+.tag.hours{background:rgba(74,222,128,.14);color:#8ff0b3;border-color:rgba(74,222,128,.3)}
+.tag.files{background:rgba(255,211,122,.13);color:#ffd37a;border-color:rgba(255,211,122,.3)}
+.hero .stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.stat{background:var(--glass);border:1px solid var(--border);border-radius:16px;padding:10px 22px;backdrop-filter:blur(12px);animation:rise .6s ease both}
+.stat b{font-size:1.35rem;display:block;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--muted);font-size:.82rem;font-weight:700}
+.subjecthead{display:flex;gap:16px;align-items:center;background:var(--glass);border:1px solid var(--border);
+  border-radius:var(--radius);padding:16px 18px;margin-top:14px;backdrop-filter:blur(16px);animation:rise .5s ease both;flex-wrap:wrap}
+.subjecthead .art{width:150px;height:88px;border-radius:14px;overflow:hidden;flex-shrink:0}
+.subjecthead .art svg{width:100%;height:100%}
+.subjecthead h2{font-size:1.25rem}
+.subjecthead .about{color:var(--muted);line-height:1.8;max-width:640px}
+
+/* ===== organized portal nav (Digital Egypt style) ===== */
+.topbar{position:sticky;top:0;z-index:30;backdrop-filter:blur(20px);background:rgba(9,13,28,.72);
+  border-bottom:1px solid var(--border);box-shadow:0 10px 34px rgba(0,0,0,.35)}
+.topbar .inner{max-width:1150px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.topbar .search{flex:1;min-width:180px}
+.mainnav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.mainnav button{border:1px solid transparent;background:transparent;color:var(--text);font-family:inherit;font-weight:800;
+  padding:9px 15px;border-radius:12px;cursor:pointer;transition:.3s var(--spring);position:relative}
+.mainnav button:hover{background:var(--glass2);transform:translateY(-2px)}
+.mainnav button.active{background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 8px 22px rgba(108,140,255,.4)}
+.mainnav button svg{width:17px;height:17px;vertical-align:-3px;margin-inline-end:5px}
+.levelbar{border-top:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.03)}
+.levelbar .inner{max-width:1150px;margin:0 auto;padding:7px 18px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.levelbar .inner::-webkit-scrollbar{display:none}
+.levelbar button{white-space:nowrap;border:1px solid var(--border);background:var(--glass);color:var(--muted);
+  font-family:inherit;font-weight:800;padding:6px 16px;border-radius:999px;cursor:pointer;transition:.3s var(--spring)}
+.levelbar button:hover{color:var(--text);transform:translateY(-1px)}
+.levelbar button svg{width:16px;height:16px;vertical-align:-3px;margin-inline-end:5px}
+.levelbar button.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
+.bottomnav{display:none}
+@media(max-width:760px){
+  .mainnav{display:none}
+  .bottomnav{display:flex;position:fixed;bottom:0;inset-inline:0;z-index:40;backdrop-filter:blur(20px);
+    background:rgba(9,13,28,.85);border-top:1px solid var(--border);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+  .bottomnav button{flex:1;border:none;background:transparent;color:var(--muted);font-family:inherit;font-weight:800;
+    font-size:.72rem;padding:6px 2px;border-radius:14px;cursor:pointer;transition:.3s var(--spring);
+    display:flex;flex-direction:column;align-items:center;gap:2px}
+  .bottomnav button svg{width:22px;height:22px}
+  .bottomnav button.active{color:#fff;background:linear-gradient(135deg,rgba(108,140,255,.5),rgba(155,108,255,.5))}
+  body{padding-bottom:74px}
+}
 </style>
 </head>
 <body>
 <div class="bg"></div>
-<header>
-  <div class="logo" onclick="goHome(this)"><span class="ic" data-icon="gear"></span> درايف الميكاترونكس</div>
-  <div class="search"><span data-icon="search"></span><input id="search" placeholder="ابحث عن مادة أو فولدر أو ملف..."></div>
-  <button class="btn" id="codesBtn" style="display:none"></button>
-  <button class="btn" id="adminBtn"></button>
-</header>
+<div class="topbar">
+  <div class="inner">
+    <div class="logo" onclick="goHome(this)"><span class="ic" data-icon="gear"></span> درايف الميكاترونكس</div>
+    <nav class="mainnav">
+      <button id="navHome" class="active" onclick="goHome()"></button>
+      <button id="navLevels" onclick="goLevels()"></button>
+      <button id="navSearch" onclick="focusSearch()"></button>
+      <button id="navAdmin" onclick="document.getElementById('adminBtn').click()"></button>
+      <button id="navLogout" onclick="siteLogout()"></button>
+    </nav>
+    <div class="search"><span data-icon="search"></span><input id="search" placeholder="ابحث عن مادة أو فولدر أو ملف..."></div>
+    <button class="btn" id="codesBtn" style="display:none"></button>
+    <button class="btn" id="adminBtn"></button>
+  </div>
+  <div class="levelbar"><div class="inner" id="levelBar"></div></div>
+</div>
+<nav class="bottomnav">
+  <button id="bnHome" class="active" onclick="goHome()"></button>
+  <button id="bnLevels" onclick="goLevels()"></button>
+  <button id="bnSearch" onclick="focusSearch()"></button>
+  <button id="bnAdmin" onclick="document.getElementById('adminBtn').click()"></button>
+  <button id="bnLogout" onclick="siteLogout()"></button>
+</nav>
 <main id="app"><div class="hero"><h1>جاري التحميل...</h1></div></main>
-<footer>هندسة الميكاترونكس — جامعة الزقازيق الأهلية ⚙️ الملفات متخزنة سحابياً على تيليجرام</footer>
+<footer>هندسة الميكاترونكس — جامعة الزقازيق الأهلية ⚙️ الملفات متخزنة سحابياً بأمان</footer>
 
 <div class="modal" id="modal"><div class="box">
   <div class="head"><span class="name" id="modalTitle"></span>
@@ -293,6 +373,14 @@ let catalog=null, admin=false, level='الكل', current=null; // current={subje
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3200)}
 function countFiles(n){return (n.files||[]).length+Object.values(n.folders||{}).reduce((a,c)=>a+countFiles(c),0)}
+function fmtSize(n){
+  if(n==null)return '';
+  if(n<1024)return n+' بايت';
+  if(n<1024*1024)return (n/1024).toFixed(1)+' KB';
+  if(n<1024*1024*1024)return (n/1048576).toFixed(2)+' MB';
+  return (n/1073741824).toFixed(2)+' GB';
+}
+function fileMeta(f){return [fmtSize(f.size),f.added_at||''].filter(Boolean).join(' \u2022 ')}
 function fileIcon(name,kind){
   const e=(name.split('.').pop()||'').toLowerCase();
   if(kind==='video'||['mp4','mkv','mov','webm'].includes(e))return icon('video');
@@ -305,12 +393,63 @@ function fileIcon(name,kind){
   if(['mp3','wav'].includes(e))return icon('audio');
   return icon('file');
 }
+
+const ART={
+math:['#6c8cff','#9b6cff','<text x="30" y="78" font-size="64" fill="rgba(255,255,255,.9)" font-weight="900">∑</text><path d="M120 85 Q160 20 200 70 T285 45" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="250" cy="30" r="9" fill="#ffd37a"/>'],
+physics:['#00c2ff','#6c8cff','<circle cx="150" cy="60" r="13" fill="#fff"/><ellipse cx="150" cy="60" rx="95" ry="34" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="4" transform="rotate(-18 150 60)"/><ellipse cx="150" cy="60" rx="95" ry="34" fill="none" stroke="#ffd37a" stroke-width="4" transform="rotate(35 150 60)"/><circle cx="235" cy="38" r="8" fill="#ff8a8a"/>'],
+mechanics:['#ff9a5c','#ff5c7a','<circle cx="110" cy="62" r="34" fill="none" stroke="#fff" stroke-width="10" stroke-dasharray="14 9"/><circle cx="195" cy="45" r="24" fill="none" stroke="#ffd37a" stroke-width="9" stroke-dasharray="11 8"/><circle cx="110" cy="62" r="9" fill="#fff"/><circle cx="195" cy="45" r="7" fill="#ffd37a"/>'],
+chemistry:['#4ade80','#00c2ff','<path d="M140 18 h22 M151 18 v34 l34 52 a10 10 0 0 1-9 15 h-50 a10 10 0 0 1-9-15 l34-52" fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><circle cx="140" cy="92" r="7" fill="#ffd37a"/><circle cx="162" cy="80" r="5" fill="#fff"/>'],
+drawing:['#ffd37a','#ff9a5c','<rect x="70" y="28" width="130" height="78" rx="8" fill="none" stroke="#fff" stroke-width="5"/><path d="M70 66 h130 M135 28 v78" stroke="rgba(255,255,255,.7)" stroke-width="3"/><path d="M215 95 L262 30" stroke="#ff8a8a" stroke-width="7" stroke-linecap="round"/>'],
+language:['#9b6cff','#ff5cc8','<text x="55" y="82" font-size="58" fill="#fff" font-weight="900">Aa</text><text x="185" y="72" font-size="44" fill="#ffd37a" font-weight="900">ع</text>'],
+programming:['#22d3ee','#6c8cff','<text x="48" y="82" font-size="56" fill="#fff" font-weight="900" font-family="monospace">&lt;/&gt;</text><circle cx="245" cy="42" r="10" fill="#4ade80"/><path d="M205 85 h70" stroke="#ffd37a" stroke-width="6" stroke-linecap="round"/>'],
+humanities:['#c084fc','#6c8cff','<path d="M90 30 q30-14 60 0 v72 q-30-14-60 0z M210 30 q-30-14-60 0 v72 q30-14 60 0z" fill="rgba(255,255,255,.2)" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>'],
+thermo:['#ff5c5c','#ff9a5c','<path d="M150 15 q38 42 20 72 a24 24 0 1 1-40 0 q-14-26 20-72z" fill="rgba(255,255,255,.85)"/><path d="M150 55 q20 22 10 38 a13 13 0 1 1-20 0 q-8-14 10-38z" fill="#ffd37a"/>'],
+electrical:['#ffd37a','#ff9a5c','<path d="M165 8 L105 68 h42 L128 112 L205 48 h-44z" fill="#fff"/>'],
+materials:['#94a3b8','#6c8cff','<path d="M150 15 L225 55 v55 L150 112 L75 70 V55z" fill="rgba(255,255,255,.16)" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M75 55 L150 95 L225 55 M150 95 v17" stroke="rgba(255,255,255,.75)" stroke-width="4" fill="none"/>'],
+manufacturing:['#fb923c','#f43f5e','<circle cx="105" cy="60" r="30" fill="none" stroke="#fff" stroke-width="10" stroke-dasharray="13 9"/><path d="M170 95 L240 28 M215 22 l28 28" stroke="#ffd37a" stroke-width="8" stroke-linecap="round"/>'],
+electronics:['#4ade80','#22d3ee','<rect x="105" y="28" width="90" height="64" rx="12" fill="rgba(255,255,255,.16)" stroke="#fff" stroke-width="5"/><path d="M125 28 V12 M150 28 V12 M175 28 V12 M125 108 V92 M150 108 V92 M175 108 V92 M105 48 H82 M105 72 H82 M218 48 h-23 M218 72 h-23" stroke="#ffd37a" stroke-width="5" stroke-linecap="round"/><circle cx="150" cy="60" r="11" fill="#fff"/>'],
+fluids:['#38bdf8','#2563eb','<path d="M20 45 q35-28 70 0 t70 0 t70 0 t70 0" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M20 82 q35-28 70 0 t70 0 t70 0 t70 0" stroke="#ffd37a" stroke-width="7" fill="none" stroke-linecap="round" opacity=".85"/>'],
+design:['#f472b6','#9b6cff','<circle cx="130" cy="60" r="38" fill="none" stroke="#fff" stroke-width="5"/><path d="M130 22 v76 M92 60 h76" stroke="rgba(255,255,255,.65)" stroke-width="3"/><path d="M205 95 L255 35 M240 28 l22 22" stroke="#ffd37a" stroke-width="7" stroke-linecap="round"/>'],
+management:['#34d399','#0ea5e9','<rect x="65" y="70" width="34" height="38" rx="6" fill="#fff"/><rect x="118" y="48" width="34" height="60" rx="6" fill="#ffd37a"/><rect x="171" y="26" width="34" height="82" rx="6" fill="rgba(255,255,255,.75)"/><path d="M60 55 L235 18" stroke="#ff8a8a" stroke-width="6" stroke-linecap="round"/>'],
+mechatronics:['#6c8cff','#22d3ee','<circle cx="105" cy="62" r="30" fill="none" stroke="#fff" stroke-width="10" stroke-dasharray="13 9"/><rect x="180" y="32" width="62" height="56" rx="12" fill="rgba(255,255,255,.18)" stroke="#ffd37a" stroke-width="5"/><circle cx="211" cy="60" r="10" fill="#ffd37a"/><path d="M135 62 h45" stroke="#fff" stroke-width="5" stroke-dasharray="7 6"/>'],
+sensors:['#2dd4bf','#6c8cff','<circle cx="150" cy="62" r="12" fill="#fff"/><path d="M112 32 a46 46 0 0 0 0 60 M188 32 a46 46 0 0 1 0 60 M88 16 a78 78 0 0 0 0 92 M212 16 a78 78 0 0 1 0 92" stroke="#ffd37a" stroke-width="6" fill="none" stroke-linecap="round"/>'],
+power:['#f59e0b','#ef4444','<path d="M165 8 L105 68 h42 L128 112 L205 48 h-44z" fill="#fff"/><circle cx="245" cy="85" r="20" fill="none" stroke="#ffd37a" stroke-width="6"/>'],
+energy:['#facc15','#4ade80','<circle cx="105" cy="55" r="26" fill="#fff"/><path d="M105 12 v14 M105 84 v14 M62 55 h14 M134 55 h14 M75 25 l10 10 M125 75 l10 10 M135 25 l-10 10 M85 75 l-10 10" stroke="#ffd37a" stroke-width="6" stroke-linecap="round"/><path d="M185 108 L215 38 L245 108 M198 78 h34" stroke="#fff" stroke-width="6" fill="none" stroke-linejoin="round"/>'],
+embedded:['#22d3ee','#4ade80','<rect x="100" y="24" width="100" height="72" rx="12" fill="rgba(255,255,255,.16)" stroke="#fff" stroke-width="5"/><path d="M122 24 V8 M150 24 V8 M178 24 V8 M122 112 V96 M150 112 V96 M178 112 V96" stroke="#ffd37a" stroke-width="5" stroke-linecap="round"/><text x="122" y="72" font-size="30" fill="#fff" font-weight="900" font-family="monospace">MCU</text>'],
+control:['#818cf8','#e879f9','<path d="M35 95 C90 95 95 25 150 25 S215 80 268 35" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M35 35 h233" stroke="#ffd37a" stroke-width="4" stroke-dasharray="9 8"/><circle cx="150" cy="25" r="9" fill="#4ade80"/>'],
+robotics:['#60a5fa','#a78bfa','<rect x="105" y="38" width="90" height="62" rx="18" fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="5"/><circle cx="132" cy="66" r="9" fill="#4ade80"/><circle cx="168" cy="66" r="9" fill="#4ade80"/><path d="M150 38 V16 M150 16 h0" stroke="#ffd37a" stroke-width="6" stroke-linecap="round"/><circle cx="150" cy="13" r="7" fill="#ffd37a"/><path d="M132 88 h36" stroke="#fff" stroke-width="5" stroke-linecap="round"/>'],
+simulation:['#38bdf8','#818cf8','<rect x="55" y="72" width="30" height="36" rx="6" fill="#fff"/><rect x="100" y="50" width="30" height="58" rx="6" fill="#ffd37a"/><rect x="145" y="30" width="30" height="78" rx="6" fill="rgba(255,255,255,.8)"/><circle cx="235" cy="45" r="24" fill="none" stroke="#4ade80" stroke-width="6"/><path d="M235 30 v15 l11 8" stroke="#4ade80" stroke-width="6" fill="none" stroke-linecap="round"/>'],
+project:['#fbbf24','#f472b6','<path d="M150 12 l13 32 34 3-26 22 8 34-29-18-29 18 8-34-26-22 34-3z" fill="#fff"/>'],
+};
+function courseArt(s){
+  const a=ART[(s.info||{}).category]||ART.mechatronics;
+  const gid='g'+Math.abs([...s.id].reduce((x,c)=>x*31+c.charCodeAt(0),7));
+  return `<svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a[0]}"/><stop offset="1" stop-color="${a[1]}"/></linearGradient></defs><rect width="300" height="120" fill="url(#${gid})"/><circle cx="278" cy="-12" r="58" fill="rgba(255,255,255,.14)"/><circle cx="12" cy="128" r="46" fill="rgba(0,0,0,.14)"/>${a[2]}</svg>`;
+}
+
 const levelIcon={'Level 000':'sprout','Level 100':'ruler','Level 200':'bolt','Level 300':'robot','Level 400':'cap'};
+
+
+function setNav(){
+  const items=[['navHome','home','الرئيسية'],['navLevels','book','المستويات'],['navSearch','search','البحث'],['navAdmin','lock','الأدمن'],['navLogout','close','تسجيل الخروج'],
+               ['bnHome','home','الرئيسية'],['bnLevels','book','المستويات'],['bnSearch','search','البحث'],['bnAdmin','lock','الأدمن'],['bnLogout','close','خروج']];
+  for(const [id,ic,label] of items){const el=document.getElementById(id);if(el)el.innerHTML=icon(ic)+label}
+  renderLevelBar();
+}
+function renderLevelBar(){
+  const levels=['الكل','Level 000','Level 100','Level 200','Level 300','Level 400'];
+  const bar=document.getElementById('levelBar'); if(!bar)return;
+  bar.innerHTML=levels.map(l=>`<button class="${l===level?'active':''}" onclick="setLevel('${l}');goHome()">${icon(levelIcon[l]||'book')} ${l==='الكل'?'كل المواد':l.replace('Level ','مستوى ')}</button>`).join('');
+}
+function goLevels(){goHome();setTimeout(()=>document.querySelector('.filters')?.scrollIntoView({behavior:'smooth',block:'center'}),350)}
+function focusSearch(){window.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>$('#search').focus(),250)}
+async function siteLogout(){await fetch('/api/site/logout',{method:'POST'}).catch(()=>{});location.href='/login'}
 
 async function load(){
   catalog=await (await fetch('/api/catalog')).json();
   admin=(await (await fetch('/api/admin/me')).json()).admin;
   setAdminBtn();
+  setNav();
   renderHome();
 }
 function renderHome(){
@@ -320,16 +459,27 @@ function renderHome(){
   const total=catalog.subjects.reduce((a,s)=>a+countFiles(s),0);
   $('#app').innerHTML=`
     <div class="hero"><h1>مواد هندسة الميكاترونكس</h1>
-    <p>${catalog.subjects.length} مادة • ${total} ملف • تصفح وحمّل من غير تسجيل دخول</p></div>
+    <p>درايف مواد جامعة الزقازيق الأهلية — محاضرات وسكاشن وشيتات مرتبة بالمستوى والترم</p>
+    <div class="stats">
+      <div class="stat"><b>${catalog.subjects.length}</b><span>مادة</span></div>
+      <div class="stat" style="animation-delay:80ms"><b>${total}</b><span>ملف</span></div>
+      <div class="stat" style="animation-delay:160ms"><b>5</b><span>مستويات</span></div>
+    </div></div>
     <div class="filters">${levels.map(l=>`<button class="chip ${l===level?'active':''}" onclick="setLevel('${l}')">${icon(levelIcon[l]||'book')} ${l.replace('Level ','مستوى ')}</button>`).join('')}</div>
-    <div class="grid">${subjects.map((s,i)=>{const c=countFiles(s);return`
+    <div class="grid">${subjects.map((s,i)=>{const c=countFiles(s),inf=s.info||{};return`
       <div class="card ${c?'':'empty'}" style="animation-delay:${i*35}ms" onclick="openSubject('${s.id}')">
-        <span class="ic">${icon(levelIcon[s.level]||'book')}</span><h3>${esc(s.name)}</h3>
-        <div class="meta">${s.level.replace('Level ','مستوى ')} • ترم ${s.semester} • ${c?c+' ملف':'لسه مفيش محتوى'}</div>
+        <div class="art">${courseArt(s)}${inf.code?`<span class="code">${esc(inf.code)}</span>`:''}</div>
+        <div class="body"><h3>${esc(s.name.replace(/\s*\([^)]*\)\s*$/,''))}</h3>
+        <div class="about">${esc(inf.about||'')}</div>
+        <div class="tags">
+          <span class="tag">${s.level.replace('Level ','مستوى ')} • ترم ${s.semester}</span>
+          <span class="tag hours">الساعات: ${inf.credit_hours??'—'}</span>
+          <span class="tag files">${c?c+' ملف':'لسه مفيش محتوى'}</span>
+        </div></div>
       </div>`}).join('')}</div>`;
   window.scrollTo({top:0});
 }
-function setLevel(l){if(l===level)return;level=l;transition(()=>renderHome())}
+function setLevel(l){level=l;renderLevelBar();transition(()=>renderHome())}
 function subjectById(id){return catalog.subjects.find(s=>s.id===id)}
 function nodeAt(subject,path){let n=subject;for(const p of path)n=n.folders[p];return n}
 function openSubject(id,path=[]){transition(()=>{current={subjectId:id,path};renderFolder()})}
@@ -342,7 +492,12 @@ function renderFolder(){
   const files=node.files||[];
   $('#app').innerHTML=`
     <div class="crumbs">${crumbs}</div>
-    ${admin?`<div class="toolbar">
+    ${!current.path.length?`<div class="subjecthead"><div class="art">${courseArt(s)}</div>
+      <div><h2>${esc(s.name)}</h2><div class="about">${esc((s.info||{}).about||'')}</div>
+      <div class="tags" style="margin-top:8px"><span class="tag">${s.level.replace('Level ','مستوى ')} • ترم ${s.semester}</span>
+      <span class="tag hours">الساعات المعتمدة: ${(s.info||{}).credit_hours??'—'}</span>
+      <span class="tag files">${countFiles(s)} ملف</span></div></div></div>`:''}
+    ${admin?`<div id="storageBar"></div><div class="toolbar">
       <button class="btn primary" onclick="document.getElementById('fileInput').click()">${icon('upload')}رفع ملف هنا</button>
       <button class="btn" onclick="newFolder()">${icon('folderPlus')}فولدر جديد</button></div>`:''}
     <div class="list">
@@ -353,7 +508,7 @@ function renderFolder(){
     ${files.map((f,i)=>`
       <div class="row" style="animation-delay:${(folders.length+i)*40}ms">
         <span class="ic">${fileIcon(f.name,f.kind)}</span>
-        <span class="name">${esc(f.name)}<div class="meta">${f.added_at?esc(f.added_at):''}</div></span>
+        <span class="name">${esc(f.name)}<div class="meta">${esc(fileMeta(f))}</div></span>
         <span class="actions">
           <button class="iconbtn" onclick="preview('${f.key}','${esc(f.name).replace(/'/g,'')}')">${icon('eye')}معاينة</button>
           <a class="iconbtn" href="/api/file/${f.key}/download">${icon('download')}تحميل</a>
@@ -362,17 +517,41 @@ function renderFolder(){
     ${!folders.length&&!files.length?'<div class="row"><span class="ic">'+icon('empty')+'</span><span class="name">لسه مفيش محتوى هنا</span></div>':''}
     </div>`;
   window.scrollTo({top:0});
+  if(admin)showStorageBar();
 }
-function preview(key,name){
+async function showStorageBar(){
+  const el=document.getElementById('storageBar'); if(!el)return;
+  try{
+    const d=await (await fetch('/api/admin/storage')).json();
+    el.className='storagebar'+(d.durable?' ok':'');
+    el.textContent=d.message;
+  }catch(_){}
+}
+async function preview(key,name){
   const e=(name.split('.').pop()||'').toLowerCase();
   $('#modalTitle').textContent=name;
   $('#modalDownload').href='/api/file/'+key+'/download';
   const url='/api/file/'+key+'/preview';
-  $('#modalBody').innerHTML =
-    e==='pdf' ? `<iframe src="${url}"></iframe>` :
-    ['png','jpg','jpeg','gif','webp'].includes(e) ? `<img src="${url}">` :
-    ['mp4','webm'].includes(e) ? `<video src="${url}" controls></video>` :
-    `<div class="pad" style="text-align:center"><div style="font-size:60px;display:grid;place-items:center">${fileIcon(name)}</div>
+  const body=$('#modalBody');
+  if(e==='pdf') body.innerHTML=`<iframe src="${url}"></iframe>`;
+  else if(['png','jpg','jpeg','gif','webp','svg'].includes(e)) body.innerHTML=`<img src="${url}">`;
+  else if(['mp4','webm','mov'].includes(e)) body.innerHTML=`<video src="${url}" controls autoplay></video>`;
+  else if(['mp3','wav','ogg','m4a'].includes(e)) body.innerHTML=`<audio src="${url}" controls autoplay></audio>`;
+  else if(['txt','md','csv','json'].includes(e)){
+    body.innerHTML='<div class="pad" style="text-align:center">جاري تحميل المعاينة...</div>';
+    openModalAnimated('modal');
+    try{
+      const r=await fetch(url);
+      if(!r.ok)throw new Error(r.status);
+      body.innerHTML='<pre></pre>';
+      body.querySelector('pre').textContent=await r.text();
+    }catch(_){
+      body.innerHTML=`<div class="pad" style="text-align:center"><p>تعذرت المعاينة، حمّل الملف على جهازك.</p>
+        <a class="btn primary" href="/api/file/${key}/download">${icon('download')}تحميل الملف</a></div>`;
+    }
+    return;
+  }
+  else body.innerHTML=`<div class="pad" style="text-align:center"><div style="font-size:60px;display:grid;place-items:center">${fileIcon(name)}</div>
      <p>النوع ده ملوش معاينة داخل الموقع، حمّله على جهازك.</p>
      <a class="btn primary" href="/api/file/${key}/download">${icon('download')}تحميل الملف</a></div>`;
   openModalAnimated('modal');
@@ -392,7 +571,7 @@ $('#search').addEventListener('input',e=>{
       if(r.type==='subject')return`<div class="row" style="cursor:pointer" onclick="openSubject('${r.subjectId}')"><span class="ic">${icon('book')}</span><span class="name">${esc(r.subjectName)}</span><span class="meta">مادة</span></div>`;
       if(r.type==='folder')return`<div class="row" style="cursor:pointer" onclick='openSubject("${r.subjectId}",${JSON.stringify(r.folderPath)})'><span class="ic">${icon('folder')}</span><span class="name">${esc(r.name)}</span><span class="meta">${esc(r.subjectName)}</span></div>`;
       return`<div class="row"><span class="ic">${fileIcon(r.name,r.kind)}</span>
-        <span class="name">${esc(r.name)}<div class="meta">${esc(r.subjectName)}${r.folderPath.length?' ← '+r.folderPath.map(esc).join(' ← '):''}</div></span>
+        <span class="name">${esc(r.name)}<div class="meta">${esc(r.subjectName)}${r.folderPath.length?' ← '+r.folderPath.map(esc).join(' ← '):''}${fileMeta(r)?' • '+esc(fileMeta(r)):''}</div></span>
         <span class="actions"><button class="iconbtn" onclick="preview('${r.key}','${esc(r.name).replace(/'/g,'')}')">${icon('eye')}معاينة</button>
         <a class="iconbtn" href="/api/file/${r.key}/download">${icon('download')}تحميل</a></span></div>`;
     }).join('')||'<div class="row"><span class="ic">'+icon('empty')+'</span><span class="name">مفيش نتائج</span></div>'}</div>`;});
@@ -448,12 +627,12 @@ async function login(){
 }
 $('#fileInput').addEventListener('change',async e=>{
   const file=e.target.files[0]; if(!file||!current)return;
-  toast('جاري الرفع لتيليجرام... ⏳');
+  toast('جاري رفع الملف... ⏳');
   const form=new FormData(); form.append('file',file);
   const url=`/api/admin/upload?subject=${encodeURIComponent(current.subjectId)}&path=${encodeURIComponent(JSON.stringify(current.path))}`;
   const r=await fetch(url,{method:'POST',body:form});
   const data=await r.json().catch(()=>({}));
-  if(r.ok){toast('اترفع بنجاح ✅');await load();openSubject(current.subjectId,current.path);}
+  if(r.ok){toast(data.warning?('اترفع ✅ '+data.warning):'اترفع واتحفظ بنجاح ✅');await load();openSubject(current.subjectId,current.path);}
   else toast('الرفع فشل: '+(data.error||r.status));
   e.target.value='';
 });

@@ -1,5 +1,6 @@
-node_modules/
-.env
 *.log
-visitors.json
+.env
 codes.json
+node_modules/
+uploads/
+visitors.json

@@ -1,7 +1,10 @@
 #!/usr/bin/env node
-// ZNU Drive — Google Drive-like site, Telegram as cloud storage.
+// ZNU Drive — cloud drive site.
 // No dependencies: plain Node.js http server.
-// Env: PORT, TELEGRAM_BOT_TOKEN, ADMIN_PASSWORD, STORAGE_CHAT_ID, SITE_PASSWORD
+// Env: PORT, ADMIN_PASSWORD, SITE_PASSWORD, GITHUB_TOKEN, GITHUB_REPO
+// Uploads are stored independently in the project repository under files/
+// via the GitHub API when GITHUB_TOKEN is set; otherwise they are stored
+// locally on the server disk (temporary on free hosting).
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -14,6 +17,15 @@ const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
 // Override with SITE_PASSWORD env var on the host.
 const SITE_PASSWORD = process.env.SITE_PASSWORD || 'Znu-frvDG9zin7kf';
 const STORAGE_CHAT_ID = process.env.STORAGE_CHAT_ID || '';
+// Independent upload storage (no chat app involved):
+// - GITHUB_TOKEN set  -> file is committed to GITHUB_REPO under files/ (durable)
+// - not set           -> file is kept in ./uploads on this server (temporary)
+const GITHUB_TOKEN = process.env.GITHUB_TOKEN || '';
+const GITHUB_REPO = process.env.GITHUB_REPO || 'znu-drive/znu-drive';
+const GITHUB_BRANCH = process.env.GITHUB_BRANCH || 'main';
+const GITHUB_API = (process.env.GITHUB_API_BASE || 'https://api.github.com').replace(/\/$/, '');
+const UPLOADS_DIR = path.join(__dirname, 'uploads');
+const MAX_UPLOAD = 25 * 1024 * 1024; // practical limit for one API commit
 // Per-person access codes with expiry, created by the admin (e.g. 10/30/365 days).
 // Stored in codes.json next to the server. On Render free tier the disk is
 // ephemeral: codes reset on every redeploy/restart. SITE_PASSWORD above stays
@@ -43,6 +55,8 @@ const CATALOG_PATH = path.join(ROOT, 'catalog.json');
 const PUBLIC_DIR = path.join(ROOT, 'public');
 
 let catalog = JSON.parse(fs.readFileSync(CATALOG_PATH, 'utf8'));
+let coursesInfo = {};
+try { coursesInfo = JSON.parse(fs.readFileSync(path.join(ROOT, 'courses-info.json'), 'utf8')).courses || {}; } catch {}
 
 function saveCatalog() {
   fs.writeFileSync(CATALOG_PATH, JSON.stringify(catalog, null, 1));
@@ -67,6 +81,7 @@ function publicNode(node) {
   return {
     files: (node.files || []).map(f => ({
       key: f.key, name: f.name, kind: f.kind, added_at: f.added_at,
+      size: f.size || null,
     })),
     folders: Object.fromEntries(
       Object.entries(node.folders || {}).map(([k, v]) => [k, publicNode(v)])
@@ -77,7 +92,7 @@ function publicCatalog() {
   return {
     generated_at: catalog.generated_at,
     subjects: catalog.subjects.map(s => ({
-      id: s.id, name: s.name, level: s.level, semester: s.semester,
+      id: s.id, name: s.name, level: s.level, semester: s.semester, info: coursesInfo[s.name] || null,
       ...publicNode(s),
     })),
   };
@@ -105,7 +120,7 @@ function normalize(str) {
     .toLowerCase().trim();
 }
 
-// ---------- telegram ----------
+// ---------- cloud storage ----------
 async function telegram(method, payload) {
   const res = await fetch(`https://api.telegram.org/bot${TOKEN}/${method}`, {
     method: 'POST',
@@ -124,30 +139,142 @@ const MIME = {
   pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
   xls: 'application/vnd.ms-excel',
   xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-  txt: 'text/plain; charset=utf-8',
+  txt: 'text/plain; charset=utf-8', md: 'text/plain; charset=utf-8',
+  csv: 'text/csv; charset=utf-8', json: 'application/json',
+  svg: 'image/svg+xml', webm: 'video/webm', mov: 'video/quicktime',
+  wav: 'audio/wav', ogg: 'audio/ogg', m4a: 'audio/mp4',
 };
+function kindOf(name) {
+  const ext = (name.split('.').pop() || '').toLowerCase();
+  if (['mp4','webm','mov','mkv'].includes(ext)) return 'video';
+  if (['png','jpg','jpeg','gif','webp','svg'].includes(ext)) return 'image';
+  if (['mp3','wav','ogg','m4a'].includes(ext)) return 'audio';
+  if (ext === 'pdf') return 'pdf';
+  if (['txt','md','csv','json'].includes(ext)) return 'text';
+  return 'document';
+}
 function mimeOf(name) {
   const ext = (name.split('.').pop() || '').toLowerCase();
   return MIME[ext] || 'application/octet-stream';
 }
 
-async function serveTelegramFile(req, res, key, inline) {
-  const hit = findFile(key);
-  if (!hit) return json(res, 404, { error: 'file not found' });
-  if (!TOKEN) return json(res, 503, { error: 'TELEGRAM_BOT_TOKEN not configured' });
-  const info = await telegram('getFile', { file_id: hit.file.telegram_file_id });
-  if (!info.ok || !info.result.file_path) {
-    return json(res, 502, { error: 'telegram getFile failed', detail: info.description || '' });
-  }
-  const url = `https://api.telegram.org/file/bot${TOKEN}/${info.result.file_path}`;
-  const upstream = await fetch(url);
-  if (!upstream.ok) return json(res, 502, { error: 'telegram download failed' });
-  const name = hit.file.name;
-  res.writeHead(200, {
+// ---------- independent file storage ----------
+function githubHeaders(raw) {
+  return {
+    'Accept': raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28',
+    'User-Agent': 'znu-drive',
+    ...(GITHUB_TOKEN ? { 'Authorization': `Bearer ${GITHUB_TOKEN}` } : {}),
+  };
+}
+function safeRepoName(name) {
+  return name.replace(/[\\/:*?"<>|#%]/g, '_').slice(0, 120) || 'file';
+}
+async function githubUpload(key, filename, data) {
+  const repoPath = `files/${key}-${safeRepoName(filename)}`;
+  const res = await fetch(
+    `${GITHUB_API}/repos/${GITHUB_REPO}/contents/${repoPath.split('/').map(encodeURIComponent).join('/')}`,
+    {
+      method: 'PUT',
+      headers: { ...githubHeaders(false), 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        message: `رفع ملف من الموقع: ${filename}`,
+        content: data.toString('base64'),
+        branch: GITHUB_BRANCH,
+      }),
+    });
+  if (!res.ok) throw new Error('github upload ' + res.status);
+  return repoPath;
+}
+async function githubFetch(repoPath) {
+  // Works with a token (private or public repo) and without one (public repo).
+  const res = await fetch(
+    `${GITHUB_API}/repos/${GITHUB_REPO}/contents/${repoPath.split('/').map(encodeURIComponent).join('/')}?ref=${encodeURIComponent(GITHUB_BRANCH)}`,
+    { headers: githubHeaders(true) });
+  if (!res.ok) return null;
+  return Buffer.from(await res.arrayBuffer());
+}
+async function githubDelete(repoPath) {
+  if (!GITHUB_TOKEN) return false;
+  const metaRes = await fetch(
+    `${GITHUB_API}/repos/${GITHUB_REPO}/contents/${repoPath.split('/').map(encodeURIComponent).join('/')}?ref=${encodeURIComponent(GITHUB_BRANCH)}`,
+    { headers: githubHeaders(false) });
+  if (!metaRes.ok) return false;
+  const meta = await metaRes.json();
+  const res = await fetch(
+    `${GITHUB_API}/repos/${GITHUB_REPO}/contents/${repoPath.split('/').map(encodeURIComponent).join('/')}`,
+    {
+      method: 'DELETE',
+      headers: { ...githubHeaders(false), 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: 'حذف ملف من الموقع', sha: meta.sha, branch: GITHUB_BRANCH }),
+    });
+  return res.ok;
+}
+
+function sendBuffer(req, res, buf, name, inline) {
+  const headers = {
     'Content-Type': mimeOf(name),
     'Content-Disposition': `${inline ? 'inline' : 'attachment'}; filename*=UTF-8''${encodeURIComponent(name)}`,
+    'Accept-Ranges': 'bytes',
+    'Cache-Control': 'private, max-age=3600',
+  };
+  const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+  if (range && (range[1] || range[2])) {
+    let start = range[1] ? parseInt(range[1], 10) : 0;
+    let end = range[2] ? parseInt(range[2], 10) : buf.length - 1;
+    if (!range[1]) { start = Math.max(0, buf.length - parseInt(range[2], 10)); end = buf.length - 1; }
+    if (start > end || start >= buf.length) {
+      res.writeHead(416, { 'Content-Range': `bytes */${buf.length}` });
+      return res.end();
+    }
+    end = Math.min(end, buf.length - 1);
+    res.writeHead(206, { ...headers, 'Content-Range': `bytes ${start}-${end}/${buf.length}`,
+      'Content-Length': end - start + 1 });
+    return res.end(buf.subarray(start, end + 1));
+  }
+  res.writeHead(200, { ...headers, 'Content-Length': buf.length });
+  return res.end(buf);
+}
+
+async function serveFile(req, res, key, inline) {
+  const hit = findFile(key);
+  if (!hit) return json(res, 404, { error: 'file not found' });
+  const f = hit.file;
+  // 1) Uploaded to the project repository (durable, independent storage)
+  if (f.github_path) {
+    const buf = await githubFetch(f.github_path);
+    if (!buf) return json(res, 502, { error: 'تعذر الوصول للملف من التخزين السحابي' });
+    return sendBuffer(req, res, buf, f.name, inline);
+  }
+  // 2) Uploaded to this server's local disk (temporary fallback)
+  if (f.local_path) {
+    const localPath = path.join(UPLOADS_DIR, path.basename(f.local_path));
+    if (!fs.existsSync(localPath)) {
+      return json(res, 410, { error: 'الملف ده كان متخزن مؤقتاً على السيرفر ومبقاش موجود، ارفعه تاني' });
+    }
+    return sendBuffer(req, res, fs.readFileSync(localPath), f.name, inline);
+  }
+  // 3) Legacy catalog files kept in the previous cloud storage
+  if (!TOKEN || !f.telegram_file_id) {
+    return json(res, 503, { error: 'خدمة التخزين السحابي غير مفعّلة حالياً' });
+  }
+  const info = await telegram('getFile', { file_id: f.telegram_file_id });
+  if (!info.ok || !info.result.file_path) {
+    return json(res, 502, { error: 'تعذر الوصول للملف من التخزين السحابي' });
+  }
+  const url = `https://api.telegram.org/file/bot${TOKEN}/${info.result.file_path}`;
+  const upstream = await fetch(url, req.headers.range ? { headers: { Range: req.headers.range } } : {});
+  if (!upstream.ok && upstream.status !== 206) {
+    return json(res, 502, { error: 'تعذر تحميل الملف من التخزين السحابي' });
+  }
+  res.writeHead(upstream.status === 206 ? 206 : 200, {
+    'Content-Type': mimeOf(f.name),
+    'Content-Disposition': `${inline ? 'inline' : 'attachment'}; filename*=UTF-8''${encodeURIComponent(f.name)}`,
+    'Accept-Ranges': 'bytes',
     ...(upstream.headers.get('content-length')
       ? { 'Content-Length': upstream.headers.get('content-length') } : {}),
+    ...(upstream.headers.get('content-range')
+      ? { 'Content-Range': upstream.headers.get('content-range') } : {}),
     'Cache-Control': 'private, max-age=3600',
   });
   const reader = upstream.body.getReader();
@@ -390,6 +517,11 @@ const server = http.createServer(async (req, res) => {
       }
       return json(res, 401, { error: 'الكود غلط، جرب تاني' });
     }
+    if (p === '/api/site/logout' && req.method === 'POST') {
+      res.writeHead(200, { 'Content-Type': 'application/json',
+        'Set-Cookie': ['site=; HttpOnly; Path=/; Max-Age=0; SameSite=Lax','admin=; HttpOnly; Path=/; Max-Age=0; SameSite=Lax'] });
+      return res.end(JSON.stringify({ ok: true }));
+    }
     if (!isViewer(req) && p !== '/api/admin/login') {
       if (p.startsWith('/api/')) return json(res, 401, { error: 'site password required' });
       res.writeHead(302, { Location: '/login' });
@@ -424,7 +556,7 @@ const server = http.createServer(async (req, res) => {
         walkFolders(s, []);
         for (const { file, folderPath } of walkFiles(s, s, [])) {
           if (normalize(file.name).includes(q)) {
-            results.push({ type: 'file', subjectId: s.id, subjectName: s.name, folderPath, key: file.key, name: file.name, kind: file.kind });
+            results.push({ type: 'file', subjectId: s.id, subjectName: s.name, folderPath, key: file.key, name: file.name, kind: file.kind, size: file.size || null, added_at: file.added_at || null });
           }
         }
         if (results.length > 200) break;
@@ -433,7 +565,7 @@ const server = http.createServer(async (req, res) => {
     }
 
     let m = p.match(/^\/api\/file\/([a-z0-9]+)\/(download|preview)$/);
-    if (m) return serveTelegramFile(req, res, m[1], m[2] === 'preview');
+    if (m) return serveFile(req, res, m[1], m[2] === 'preview');
 
     // ---- admin API ----
     if (p === '/api/admin/login' && req.method === 'POST') {
@@ -539,8 +671,15 @@ const server = http.createServer(async (req, res) => {
         return json(res, 200, { ok: true });
       }
 
+      if (p === '/api/admin/storage') {
+        return json(res, 200, GITHUB_TOKEN
+          ? { mode: 'repo', durable: true,
+              message: 'الرفع بيتحفظ في مستودع المشروع على طول ✅' }
+          : { mode: 'local', durable: false,
+              message: '⚠️ مفتاح مستودع المشروع مش مضبوط، الرفع هيتخزن مؤقتاً على السيرفر وممكن يضيع مع إعادة النشر' });
+      }
+
       if (p === '/api/admin/upload' && req.method === 'POST') {
-        if (!TOKEN || !STORAGE_CHAT_ID) return json(res, 503, { error: 'TELEGRAM_BOT_TOKEN / STORAGE_CHAT_ID not configured' });
         const subjectId = u.searchParams.get('subject');
         const folderPath = JSON.parse(u.searchParams.get('path') || '[]');
         const target = getFolder(subjectId, folderPath);
@@ -548,24 +687,33 @@ const server = http.createServer(async (req, res) => {
         const body = await readBody(req);
         const part = parseMultipart(body, req.headers['content-type'] || '');
         if (!part) return json(res, 400, { error: 'no file in upload' });
-        if (part.data.length > 50 * 1024 * 1024) return json(res, 413, { error: 'file exceeds Telegram bot upload limit (50MB)' });
-        const form = new FormData();
-        form.append('chat_id', STORAGE_CHAT_ID);
-        form.append('document', new Blob([part.data], { type: mimeOf(part.filename) }), part.filename);
-        const tgRes = await fetch(`https://api.telegram.org/bot${TOKEN}/sendDocument`, { method: 'POST', body: form });
-        const tg = await tgRes.json();
-        if (!tg.ok) return json(res, 502, { error: 'telegram upload failed', detail: tg.description || '' });
-        const doc = tg.result.document;
+        if (part.data.length > MAX_UPLOAD) {
+          return json(res, 413, { error: 'حجم الملف أكبر من الحد المسموح للرفع (25MB)' });
+        }
+        const key = 'f' + crypto.randomBytes(8).toString('hex');
         const entry = {
-          key: 'f' + crypto.randomBytes(8).toString('hex'),
-          name: part.filename, kind: 'document',
+          key, name: part.filename, kind: kindOf(part.filename),
+          size: part.data.length,
           added_at: new Date().toISOString().slice(0, 16).replace('T', ' '),
-          telegram_file_id: doc.file_id,
         };
+        let warning = null;
+        if (GITHUB_TOKEN) {
+          try {
+            entry.github_path = await githubUpload(key, part.filename, part.data);
+          } catch (_) {
+            return json(res, 502, { error: 'تعذر حفظ الملف في مستودع المشروع، اتأكد من مفتاح الرفع' });
+          }
+        } else {
+          fs.mkdirSync(UPLOADS_DIR, { recursive: true });
+          entry.local_path = `${key}-${safeRepoName(part.filename)}`;
+          fs.writeFileSync(path.join(UPLOADS_DIR, entry.local_path), part.data);
+          warning = 'اترفع مؤقتاً على السيرفر، اضبط مفتاح مستودع المشروع عشان الحفظ يبقى دائم';
+        }
         target.node.files = target.node.files || [];
         target.node.files.push(entry);
         saveCatalog();
-        return json(res, 200, { ok: true, file: { key: entry.key, name: entry.name } });
+        return json(res, 200, { ok: true, warning,
+          file: { key: entry.key, name: entry.name, size: entry.size } });
       }
 
       if (p === '/api/admin/folder' && req.method === 'POST') {
@@ -583,6 +731,14 @@ const server = http.createServer(async (req, res) => {
 
       m = p.match(/^\/api\/admin\/file\/([a-z0-9]+)$/);
       if (m && req.method === 'DELETE') {
+        const hit = findFile(m[1]);
+        if (hit) {
+          const f = hit.file;
+          if (f.local_path) {
+            try { fs.unlinkSync(path.join(UPLOADS_DIR, path.basename(f.local_path))); } catch (_) {}
+          }
+          if (f.github_path) { try { await githubDelete(f.github_path); } catch (_) {} }
+        }
         for (const s of catalog.subjects) {
           let removed = false;
           const del = node => {

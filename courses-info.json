@@ -1,0 +1,371 @@
+{
+ "note": "credit_hours: null = غير مؤكدة من لائحة منشورة، عدّلها من هنا",
+ "courses": {
+  "رياضيات هندسية 1 (EMP001)": {
+   "code": "EMP001",
+   "category": "math",
+   "about": "أساسيات التفاضل والتكامل والجبر الخطي اللي هتبني عليها كل مواد الهندسة بعد كده.",
+   "credit_hours": null
+  },
+  "فيزياء هندسية 1 (EMP002)": {
+   "code": "EMP002",
+   "category": "physics",
+   "about": "الميكانيكا والكهرباء والمغناطيسية بمفاهيم فيزيائية وتطبيقات هندسية.",
+   "credit_hours": null
+  },
+  "ميكانيكا هندسية 1 (EMP003)": {
+   "code": "EMP003",
+   "category": "mechanics",
+   "about": "الاستاتيكا: القوى والاتزان وتحليل المنشآت والأجسام الساكنة.",
+   "credit_hours": null
+  },
+  "كيمياء هندسية (ENE001)": {
+   "code": "ENE001",
+   "category": "chemistry",
+   "about": "أساسيات الكيمياء العامة والعضوية وعلاقتها بالمواد والصناعة.",
+   "credit_hours": null
+  },
+  "رسم هندسي وإسقاط 1 (DPE011)": {
+   "code": "DPE011",
+   "category": "drawing",
+   "about": "أساسيات الرسم الهندسي والإسقاط ورسم المساقط بدقة.",
+   "credit_hours": null
+  },
+  "لغة أجنبية فنية (TFL001)": {
+   "code": "TFL001",
+   "category": "language",
+   "about": "مصطلحات ومهارات اللغة الإنجليزية الفنية للمهندسين.",
+   "credit_hours": null
+  },
+  "رياضيات هندسية 2 (EMP005)": {
+   "code": "EMP005",
+   "category": "math",
+   "about": "تكملة الرياضيات: معادلات تفاضلية ومتسلسلات وتكاملات متعددة.",
+   "credit_hours": null
+  },
+  "فيزياء هندسية 2 (EMP006)": {
+   "code": "EMP006",
+   "category": "physics",
+   "about": "الموجات والبصريات والفيزياء الحديثة وتطبيقاتها.",
+   "credit_hours": null
+  },
+  "رسم هندسي وإسقاط 2 (DPE012)": {
+   "code": "DPE012",
+   "category": "drawing",
+   "about": "إسقاط متقدم وقطاعات ورسم تجميعات هندسية.",
+   "credit_hours": null
+  },
+  "ميكانيكا هندسية 2 (EMP007)": {
+   "code": "EMP007",
+   "category": "mechanics",
+   "about": "الديناميكا: حركة الأجسام والقوى والطاقة والزخم.",
+   "credit_hours": null
+  },
+  "تكنولوجيا إنتاج (DPE001)": {
+   "code": "DPE001",
+   "category": "manufacturing",
+   "about": "عمليات الإنتاج والتشغيل واللحام والسباكة في الورش والمصانع.",
+   "credit_hours": null
+  },
+  "مقدمة حاسب وبرمجة (CSE001)": {
+   "code": "CSE001",
+   "category": "programming",
+   "about": "مدخل الحاسب وأساسيات البرمجة وحل المشكلات بالخوارزميات.",
+   "credit_hours": null
+  },
+  "تاريخ الهندسة والتكنولوجيا (HUM001)": {
+   "code": "HUM001",
+   "category": "humanities",
+   "about": "تطور الهندسة والتكنولوجيا عبر التاريخ وأثرها على المجتمع.",
+   "credit_hours": null
+  },
+  "رياضيات هندسية 3 (EMP101)": {
+   "code": "EMP101",
+   "category": "math",
+   "about": "رياضيات متقدمة: تحليل متجهات وتحويلات وتطبيقات هندسية.",
+   "credit_hours": null
+  },
+  "ديناميكا حرارية (MPE102)": {
+   "code": "MPE102",
+   "category": "thermo",
+   "about": "قوانين الديناميكا الحرارية والطاقة والدورات الحرارية والمحركات.",
+   "credit_hours": null
+  },
+  "ميكانيكا الآلات (DPE101)": {
+   "code": "DPE101",
+   "category": "mechanics",
+   "about": "حركة وقوى أجزاء الماكينات والآليات والكامات والتروس.",
+   "credit_hours": null
+  },
+  "نظرية الدوائر (EPE102)": {
+   "code": "EPE102",
+   "category": "electrical",
+   "about": "تحليل الدوائر الكهربية: قوانين كيرشوف والشبكات والتيار المتردد.",
+   "credit_hours": null
+  },
+  "المواد الهندسية (MTE101)": {
+   "code": "MTE101",
+   "category": "materials",
+   "about": "خواص المواد الهندسية وتركيبها واختيارها للتطبيقات المختلفة.",
+   "credit_hours": null
+  },
+  "تطبيقات حاسب (CSE101)": {
+   "code": "CSE101",
+   "category": "programming",
+   "about": "تطبيقات الحاسب في الهندسة: برمجة وحسابات ورسم بالحاسب.",
+   "credit_hours": null
+  },
+  "مدخل إلى القانون (HUM101)": {
+   "code": "HUM101",
+   "category": "humanities",
+   "about": "مبادئ القانون والتشريعات اللي تهم المهندس في شغله.",
+   "credit_hours": null
+  },
+  "رسم الماكينات (DPE102)": {
+   "code": "DPE102",
+   "category": "drawing",
+   "about": "رسم أجزاء الماكينات والتجميعات والقطاعات ورموز اللحام.",
+   "credit_hours": null
+  },
+  "مقدمة في الميكاترونيكس (MPE104)": {
+   "code": "MPE104",
+   "category": "mechatronics",
+   "about": "مدخل الميكاترونكس: دمج الميكانيكا والإلكترونيات والتحكم والبرمجة.",
+   "credit_hours": null
+  },
+  "تحليل الإجهادات (DPE103)": {
+   "code": "DPE103",
+   "category": "mechanics",
+   "about": "تحليل الإجهادات والانفعالات في العناصر تحت الأحمال المختلفة.",
+   "credit_hours": null
+  },
+  "أنظمة كهربية (EPE101)": {
+   "code": "EPE101",
+   "category": "electrical",
+   "about": "الأنظمة الكهربية: توليد ونقل وتوزيع القدرة والمحولات.",
+   "credit_hours": null
+  },
+  "الطرق العددية (EMP104)": {
+   "code": "EMP104",
+   "category": "math",
+   "about": "الطرق العددية لحل المعادلات والتكامل والتفاضل بالحاسب.",
+   "credit_hours": null
+  },
+  "سمينار 1 (HUMxxx)": {
+   "code": "HUMxxx",
+   "category": "humanities",
+   "about": "سمينار بحثي: عرض ومناقشة موضوعات هندسية وتنمية مهارات العرض.",
+   "credit_hours": null
+  },
+  "إدارة المشاريع الهندسية": {
+   "code": null,
+   "category": "management",
+   "about": "إدارة المشاريع الهندسية: تخطيط وجدولة وميزانية ومتابعة تنفيذ.",
+   "credit_hours": null
+  },
+  "الإحصاء الهندسي (INE202)": {
+   "code": "INE202",
+   "category": "math",
+   "about": "الإحصاء والاحتمالات وتطبيقاتها في ضبط الجودة والقرارات.",
+   "credit_hours": null
+  },
+  "نظرية الماكينات والآليات (DPE203)": {
+   "code": "DPE203",
+   "category": "mechanics",
+   "about": "نظرية الماكينات والآليات: تحليل الحركة والقوى والاتزان الديناميكي.",
+   "credit_hours": null
+  },
+  "هندسة الإلكترونيات (ECE201)": {
+   "code": "ECE201",
+   "category": "electronics",
+   "about": "هندسة الإلكترونيات: أشباه الموصلات والدايود والترانزستور والمكبرات.",
+   "credit_hours": null
+  },
+  "ميكانيكا موائع (MPE201)": {
+   "code": "MPE201",
+   "category": "fluids",
+   "about": "ميكانيكا الموائع: الضغط والتدفق ومعادلة برنولي واللزوجة.",
+   "credit_hours": null
+  },
+  "عمليات التصنيع (DPE204)": {
+   "code": "DPE204",
+   "category": "manufacturing",
+   "about": "عمليات التصنيع الحديثة: تشغيل وتشكيل ولحام وقياسات دقيقة.",
+   "credit_hours": null
+  },
+  "الدوائر الإلكترونية (ECE202)": {
+   "code": "ECE202",
+   "category": "electronics",
+   "about": "الدوائر الإلكترونية التماثلية والرقمية وتطبيقاتها العملية.",
+   "credit_hours": null
+  },
+  "اقتصاد هندسي (INE207)": {
+   "code": "INE207",
+   "category": "management",
+   "about": "الاقتصاد الهندسي: دراسات الجدوى وتقييم المشروعات واتخاذ القرار.",
+   "credit_hours": null
+  },
+  "تصميم أجزاء الماكينات (DPE202)": {
+   "code": "DPE202",
+   "category": "design",
+   "about": "تصميم أجزاء الماكينات: أعمدة وتروس ومحامل ووصلات تحت الأحمال.",
+   "credit_hours": null
+  },
+  "اهتزازات ميكانيكية (DPE201)": {
+   "code": "DPE201",
+   "category": "mechanics",
+   "about": "الاهتزازات الميكانيكية وتحليلها والتحكم فيها في الماكينات.",
+   "credit_hours": null
+  },
+  "انتقال الحرارة والكتلة (MPE202)": {
+   "code": "MPE202",
+   "category": "thermo",
+   "about": "انتقال الحرارة والكتلة بالتوصيل والحمل والإشعاع والمبادلات.",
+   "credit_hours": null
+  },
+  "التصميم المنطقي الرقمي (CSE202)": {
+   "code": "CSE202",
+   "category": "electronics",
+   "about": "التصميم المنطقي الرقمي: بوابات ودوائر تركيبية وتتابعية وعدادات.",
+   "credit_hours": null
+  },
+  "تصميم منظومات الميكاترونيات (DPE302)": {
+   "code": "DPE302",
+   "category": "mechatronics",
+   "about": "تصميم منظومات الميكاترونيات وتكامل الحساسات والمشغلات والتحكم.",
+   "credit_hours": null
+  },
+  "القياسات وأجهزة القياس (MPE308)": {
+   "code": "MPE308",
+   "category": "sensors",
+   "about": "القياسات وأجهزة القياس والحساسات ومعايرتها في الأنظمة الهندسية.",
+   "credit_hours": null
+  },
+  "طرق البحث العلمي (HUMxxx)": {
+   "code": "HUMxxx",
+   "category": "humanities",
+   "about": "طرق البحث العلمي: منهجية البحث وكتابة التقارير والأبحاث الهندسية.",
+   "credit_hours": null
+  },
+  "إلكترونيات القدرة (EPE302)": {
+   "code": "EPE302",
+   "category": "power",
+   "about": "إلكترونيات القدرة: محولات وعاكسات والتحكم في المحركات.",
+   "credit_hours": null
+  },
+  "تصميم المنظومات الميكانيكية (DPE301)": {
+   "code": "DPE301",
+   "category": "design",
+   "about": "تصميم المنظومات الميكانيكية المتكاملة واختيار مكوناتها.",
+   "credit_hours": null
+  },
+  "الطاقة المتجددة (MPE310)": {
+   "code": "MPE310",
+   "category": "energy",
+   "about": "الطاقة المتجددة: شمسية ورياح وتخزين وتطبيقاتها الهندسية.",
+   "credit_hours": null
+  },
+  "المعالجات الدقيقة (CSE301)": {
+   "code": "CSE301",
+   "category": "embedded",
+   "about": "المعالجات الدقيقة: معمارية وبرمجة وربطها بالأجهزة الطرفية.",
+   "credit_hours": null
+  },
+  "نظرية التحكم (DPE308)": {
+   "code": "DPE308",
+   "category": "control",
+   "about": "نظرية التحكم: نمذجة الأنظمة والاستقرار وتصميم المتحكمات PID.",
+   "credit_hours": null
+  },
+  "نظرية النظم المتكاملة (ECE305)": {
+   "code": "ECE305",
+   "category": "electronics",
+   "about": "نظرية النظم المتكاملة وتصميم الدوائر المتكاملة وتطبيقاتها.",
+   "credit_hours": null
+  },
+  "الروبوتات 1 (DPE306)": {
+   "code": "DPE306",
+   "category": "robotics",
+   "about": "الروبوتات 1: حركية الأذرع الروبوتية والتحكم في مواضعها.",
+   "credit_hours": null
+  },
+  "النمذجة والمحاكاة (DPE307)": {
+   "code": "DPE307",
+   "category": "simulation",
+   "about": "النمذجة والمحاكاة للأنظمة الهندسية وتحليل أدائها بالحاسب.",
+   "credit_hours": null
+  },
+  "المحركات والمشغلات (CSE304)": {
+   "code": "CSE304",
+   "category": "electrical",
+   "about": "المحركات والمشغلات الكهربية والهيدروليكية وطرق التحكم فيها.",
+   "credit_hours": null
+  },
+  "آلات موائع (MPE302)": {
+   "code": "MPE302",
+   "category": "fluids",
+   "about": "آلات الموائع: مضخات وتوربينات وضواغط وخصائص تشغيلها.",
+   "credit_hours": null
+  },
+  "المتحكمات المنطقية (CSE302)": {
+   "code": "CSE302",
+   "category": "control",
+   "about": "المتحكمات المنطقية PLC وبرمجتها للأتمتة الصناعية وخطوط الإنتاج.",
+   "credit_hours": null
+  },
+  "الكهروميكانيكا والتحكم في الحركة (DPE408)": {
+   "code": "DPE408",
+   "category": "electrical",
+   "about": "الأنظمة الكهروميكانيكية والتحكم الحركي: محركات حثية وبدء تشغيل وفرملة وتحكم سرعة.",
+   "credit_hours": null
+  },
+  "التصميم والتصنيع بالحاسب (CAD/CAM)": {
+   "code": "CAD/CAM",
+   "category": "design",
+   "about": "التصميم والتصنيع بالحاسب CAD/CAM: نمذجة ثلاثية وتصنيع مبرمج CNC.",
+   "credit_hours": null
+  },
+  "تطبيقات الحاسب في الميكاترونيك (DPE401)": {
+   "code": "DPE401",
+   "category": "programming",
+   "about": "تطبيقات الحاسب في الميكاترونيك: برمجة ومحاكاة وربط الأنظمة.",
+   "credit_hours": null
+  },
+  "تكنولوجيا المحاكاة (DPE407)": {
+   "code": "DPE407",
+   "category": "simulation",
+   "about": "تكنولوجيا المحاكاة: محاكاة الأحداث المنفصلة ونظرية الطوابير وSimio.",
+   "credit_hours": null
+  },
+  "المتحكمات الدقيقة (CSE401)": {
+   "code": "CSE401",
+   "category": "embedded",
+   "about": "المتحكمات الدقيقة: برمجة الميكروكنترولر وربطه بالحساسات والمشغلات.",
+   "credit_hours": null
+  },
+  "مشروع مختار 1 (MPE402)": {
+   "code": "MPE402",
+   "category": "project",
+   "about": "مشروع مختار 1: تطبيق عملي متكامل في الميكاترونكس على مرحلتين.",
+   "credit_hours": null
+  },
+  "الروبوتات 2 (DPE403)": {
+   "code": "DPE403",
+   "category": "robotics",
+   "about": "الروبوتات 2: ديناميكا وتحكم متقدم وتخطيط مسار للروبوتات.",
+   "credit_hours": null
+  },
+  "مشروع مختار 2 (DPE404)": {
+   "code": "DPE404",
+   "category": "project",
+   "about": "مشروع مختار 2: استكمال المشروع وتقديم النتائج والمناقشة.",
+   "credit_hours": null
+  },
+  "أنظمة قوى الموائع (MPE405)": {
+   "code": "MPE405",
+   "category": "fluids",
+   "about": "أنظمة قوى الموائع: هيدروليك ونيوماتيك ودوائر التحكم فيها.",
+   "credit_hours": null
+  }
+ }
+}
