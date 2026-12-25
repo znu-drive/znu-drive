@@ -545,10 +545,7 @@ background:var(--glass);border:1px solid var(--border);color:var(--text);font-si
 .themebtn:hover{box-shadow:none}
 .err{color:#e8a458;font-size:14px;min-height:20px;margin-top:12px}
 .shake{animation:shake .4s}@keyframes shake{0%,100%{transform:none}25%{transform:translateX(7px)}75%{transform:translateX(-7px)}}
-@view-transition{navigation:auto}
-.card{view-transition-name:morph-hero}
-h1{view-transition-name:page-title;font-size:30px}
-.icon{view-transition-name:morph-logo}
+h1{font-size:30px}
 .card>*{animation:float-in .55s cubic-bezier(.22,1,.36,1) both}
 .card>*:nth-child(2){animation-delay:40ms}.card>*:nth-child(3){animation-delay:110ms}
 .card>*:nth-child(4){animation-delay:180ms}.card>*:nth-child(5){animation-delay:250ms}

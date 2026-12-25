@@ -29,10 +29,10 @@ svg{display:block}
 .ic svg{width:22px;height:22px}
 /* header: one simple block */
 .topbar{position:sticky;top:0;z-index:30;background:var(--header);backdrop-filter:blur(16px);
-border-bottom:1px solid var(--border);padding-top:env(safe-area-inset-top);view-transition-name:site-header}
+border-bottom:1px solid var(--border);padding-top:env(safe-area-inset-top)}
 .topbar .inner{max-width:1080px;margin:0 auto;padding:12px 16px}
 .hrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.12rem;cursor:pointer;view-transition-name:morph-logo}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.12rem;cursor:pointer}
 .logo .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:var(--on-accent);
 background:linear-gradient(135deg,var(--accent),var(--accent2))}
 .themebtn{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--surface);
@@ -67,7 +67,7 @@ font-size:.78rem;padding:1px 10px;border-radius:999px}
 @media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr);gap:16px}}
 @media(min-width:1000px){.grid{grid-template-columns:repeat(4,1fr)}}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;cursor:pointer;
-display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;animation:float-in .45s cubic-bezier(.22,1,.36,1) both}
+display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
 .card:hover{transform:translateY(-3px);box-shadow:0 12px 28px var(--shadow)}
 .card:active{transform:scale(.98)}
 .card.empty{opacity:.72}
@@ -83,7 +83,7 @@ padding:1px 9px;border-radius:999px;font-weight:800;font-size:.72rem;direction:l
 .levelgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .levelcard{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px 16px;
 cursor:pointer;display:flex;flex-direction:column;gap:6px;transition:transform .25s,box-shadow .25s;
-animation:float-in .45s cubic-bezier(.22,1,.36,1) both;text-align:start;color:var(--text)}
+text-align:start;color:var(--text)}
 .levelcard:hover{transform:translateY(-3px);box-shadow:0 12px 28px var(--shadow)}
 .levelcard:active{transform:scale(.98)}
 .levelcard .ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;color:var(--accent);
@@ -96,7 +96,7 @@ background:rgba(43,179,163,.14)}
 .crumbs a{color:var(--accent);cursor:pointer;display:inline-flex;align-items:center;gap:4px}
 .crumbs a svg{width:16px;height:16px}
 .subjecthead{display:flex;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--border);
-border-radius:16px;padding:14px;margin-bottom:14px;animation:float-in .45s ease both}
+border-radius:16px;padding:14px;margin-bottom:14px}
 .subjecthead .art{width:104px;height:64px;border-radius:12px;overflow:hidden;flex-shrink:0}
 .subjecthead .art svg{width:100%;height:100%}
 .subjecthead h2{font-size:1.12rem;font-weight:900;line-height:1.4}
@@ -104,7 +104,7 @@ border-radius:16px;padding:14px;margin-bottom:14px;animation:float-in .45s ease 
 .subjecthead .meta{justify-content:flex-start;gap:16px}
 .list{display:flex;flex-direction:column;gap:10px}
 .row{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--border);
-border-radius:14px;padding:12px 14px;animation:float-in .4s ease both}
+border-radius:14px;padding:12px 14px}
 .row .ic{color:var(--accent);flex-shrink:0}
 .row .name{flex:1;font-weight:700;word-break:break-word;font-size:.95rem;min-width:0}
 .row .meta{border:none;padding:0;margin:0;justify-content:flex-start;font-size:.78rem}
@@ -119,9 +119,8 @@ color:var(--text);padding:8px 16px;border-radius:999px;font-weight:800;font-size
 .storagebar{margin:0 0 12px;padding:10px 14px;border-radius:12px;font-weight:700;font-size:.9rem;
 background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.35);color:var(--warn)}
 .storagebar.ok{background:rgba(74,222,128,.12);border-color:rgba(74,222,128,.35);color:var(--ok)}
-/* bottom nav: one clear bar, always fixed above content.
-   No view-transition-name here: naming a fixed bar makes Chrome Android
-   capture it into the transition snapshot and it can vanish afterwards. */
+/* bottom nav: one clear bar, always fixed above content, outside #app
+   so page transitions never snapshot or duplicate it. */
 .bottomnav{display:flex!important;position:fixed!important;bottom:0;left:0;right:0;width:100%;
 z-index:1000;background:var(--bg);border-top:1px solid var(--border);
 box-shadow:0 -8px 28px var(--shadow);transform:translateZ(0);visibility:visible;opacity:1;
@@ -163,16 +162,14 @@ background:var(--input);color:var(--text);font-family:inherit;font-size:16px;out
 background:var(--surface2);border:1px solid var(--border);box-shadow:0 14px 36px var(--shadow);
 padding:11px 22px;border-radius:999px;font-weight:700;transition:.35s;opacity:0;pointer-events:none;max-width:92vw;text-align:center}
 .toast.show{transform:translateX(50%);opacity:1}
-/* motion: morph + gentle entrances */
-@keyframes float-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-#app{transition:opacity .25s,transform .25s}
-#app.leaving{opacity:0;transform:translateY(10px)}
-#app.entering{animation:float-in .45s cubic-bezier(.22,1,.36,1) both}
-::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
-::view-transition-old(root){animation:vt-out .3s ease both}
-::view-transition-new(root){animation:vt-in .42s ease both}
-@keyframes vt-out{to{opacity:0;transform:translateY(-8px)}}
-@keyframes vt-in{from{opacity:0;transform:translateY(14px)}}
+/* motion: one gentle page-level fade/float only.
+   No View Transitions / shared-element morph: on mobile it snapshots the
+   header + bottom bar and overlaps old/new pages (distortion + white flash).
+   Header and bottom nav live outside #app, so they never duplicate. */
+@keyframes float-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#app{transition:opacity .16s ease,transform .16s ease;will-change:opacity,transform}
+#app.leaving{opacity:0;transform:translateY(6px);pointer-events:none}
+#app.entering{animation:float-in .28s cubic-bezier(.22,1,.36,1) both}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 @media(max-width:560px){
   .row{flex-wrap:wrap}
@@ -302,12 +299,22 @@ $('#modalDownload').innerHTML=icon('download')+'تحميل';
 function setAdminBtn(){$('#adminBtn').innerHTML=icon(admin?'check':'lock')+'الأدمن';
   const cb=$('#codesBtn');cb.style.display=admin?'':'none';cb.innerHTML=icon('lock')+'الأكواد'}
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let transitionToken=0;
 function transition(update){
-  if(reduced){update();return}
-  if(document.startViewTransition){document.startViewTransition(()=>{update()});return}
-  const app=$('#app');app.classList.add('leaving');
-  setTimeout(()=>{update();app.classList.remove('leaving');app.classList.remove('entering');
-    void app.offsetWidth;app.classList.add('entering')},190);
+  const app=$('#app');
+  if(reduced||!app){update();return}
+  const token=++transitionToken;
+  app.classList.remove('entering');
+  app.classList.add('leaving');
+  setTimeout(()=>{
+    if(token!==transitionToken)return; // a newer tap superseded this one
+    update();
+    window.scrollTo({top:0,behavior:'instant'});
+    app.classList.remove('leaving');
+    void app.offsetWidth;
+    app.classList.add('entering');
+    setTimeout(()=>{if(token===transitionToken)app.classList.remove('entering')},320);
+  },170);
 }
 function setActiveNav(id){document.querySelectorAll('.bottomnav button').forEach(b=>b.classList.toggle('active',b.id===id))}
 function goHome(){level='الكل';setActiveNav('bnHome');transition(()=>renderHome())}
@@ -417,10 +424,10 @@ function renderHome(){
     </section>
     <h2 class="sectiontitle">${level==='الكل'?'كل المواد':level.replace('Level ','مواد مستوى ')} <span>${subjects.length}</span></h2>
     <div class="grid">${subjects.map((s,i)=>{const c=countFiles(s),inf=s.info||{};return`
-      <article class="card ${c?'':'empty'}" style="animation-delay:${Math.min(i,12)*35}ms;view-transition-name:card-${s.id}" onclick="openSubject('${s.id}')">
-        <div class="art" style="view-transition-name:art-${s.id}">${courseArt(s)}${inf.code?`<span class="code">${esc(inf.code)}</span>`:''}</div>
+      <article class="card ${c?'':'empty'}" onclick="openSubject('${s.id}')">
+        <div class="art">${courseArt(s)}${inf.code?`<span class="code">${esc(inf.code)}</span>`:''}</div>
         <div class="body">
-          <h3 style="view-transition-name:title-${s.id}">${esc(s.name.replace(/\s*\([^)]*\)\s*$/,''))}</h3>
+          <h3>${esc(s.name.replace(/\s*\([^)]*\)\s*$/,''))}</h3>
           <p class="about">${esc(inf.about||'')}</p>
           <div class="meta"><span>${s.level.replace('Level ','مستوى ')} • ترم ${s.semester}</span><span>${c?c+' ملف':'قريباً'}</span></div>
         </div>
@@ -436,7 +443,7 @@ function renderLevels(){
     <div class="levelgrid" style="margin-top:18px">${levels.map((l,i)=>{
       const subs=catalog.subjects.filter(x=>l==='الكل'||x.level===l);
       const files=subs.reduce((a,x)=>a+countFiles(x),0);
-      return `<button class="levelcard ${l===level?'active':''}" style="animation-delay:${i*45}ms" onclick="setLevel('${l}')">
+      return `<button class="levelcard ${l===level?'active':''}" onclick="setLevel('${l}')">
         <span class="ic">${icon(levelIcon[l]||'book')}</span>
         <h3>${l==='الكل'?'كل المواد':l.replace('Level ','مستوى ')}</h3>
         <p>${subs.length} مادة • ${files} ملف</p></button>`}).join('')}</div>`;
@@ -465,8 +472,8 @@ function renderFolder(){
   const files=node.files||[];
   $('#app').innerHTML=`
     <div class="crumbs">${crumbs}</div>
-    ${!current.path.length?`<div class="subjecthead" style="view-transition-name:card-${s.id}"><div class="art" style="view-transition-name:art-${s.id}">${courseArt(s)}</div>
-      <div class="shbody"><h2 style="view-transition-name:title-${s.id}">${esc(s.name)}</h2><div class="about">${esc((s.info||{}).about||'')}</div>
+    ${!current.path.length?`<div class="subjecthead"><div class="art">${courseArt(s)}</div>
+      <div class="shbody"><h2>${esc(s.name)}</h2><div class="about">${esc((s.info||{}).about||'')}</div>
       <div class="meta"><span>${s.level.replace('Level ','مستوى ')} • ترم ${s.semester}</span><span>الساعات: ${(s.info||{}).credit_hours??'—'}</span><span>${countFiles(s)} ملف</span></div></div></div>`:''}
     ${admin?`<div id="storageBar"></div><div class="toolbar">
       <label style="display:flex;align-items:center;gap:8px;font-weight:700">وجهة الرفع:
@@ -477,11 +484,11 @@ function renderFolder(){
       <button class="btn" onclick="newFolder()">${icon('folderPlus')}فولدر جديد</button></div>`:''}
     <div class="list">
     ${folders.map(([name,child],i)=>`
-      <div class="row" style="animation-delay:${Math.min(i,12)*45}ms;view-transition-name:row-${i};cursor:pointer" onclick='openSubject("${s.id}",${JSON.stringify([...current.path,name])})'>
+      <div class="row" style="cursor:pointer" onclick='openSubject("${s.id}",${JSON.stringify([...current.path,name])})'>
         <span class="ic">${icon('folder')}</span><span class="name">${esc(name)}</span>
         <span class="meta">${countFiles(child)} ملف</span></div>`).join('')}
     ${files.map((f,i)=>`
-      <div class="row" style="animation-delay:${Math.min(folders.length+i,12)*45}ms;view-transition-name:row-${folders.length+i}">
+      <div class="row">
         <span class="ic">${fileIcon(f.name,f.kind)}</span>
         <span class="name">${esc(f.name)}<div class="meta">${esc(fileMeta(f))}</div></span>
         <span class="actions">
@@ -555,9 +562,9 @@ function onSearchInput(v){
     const b=document.getElementById('searchResults'); if(!b)return;
     b.innerHTML=`<h2 class="sectiontitle">نتائج «${esc(q)}» <span>${results.length}</span></h2>
     <div class="list">${results.map((r,i)=>{
-      if(r.type==='subject')return`<div class="row" style="animation-delay:${Math.min(i,12)*40}ms;cursor:pointer" onclick="openSubject('${r.subjectId}')"><span class="ic">${icon('book')}</span><span class="name">${esc(r.subjectName)}</span><span class="meta">مادة</span></div>`;
-      if(r.type==='folder')return`<div class="row" style="animation-delay:${Math.min(i,12)*40}ms;cursor:pointer" onclick='openSubject("${r.subjectId}",${JSON.stringify(r.folderPath)})'><span class="ic">${icon('folder')}</span><span class="name">${esc(r.name)}</span><span class="meta">${esc(r.subjectName)}</span></div>`;
-      return`<div class="row" style="animation-delay:${Math.min(i,12)*40}ms"><span class="ic">${fileIcon(r.name,r.kind)}</span>
+      if(r.type==='subject')return`<div class="row" style="cursor:pointer" onclick="openSubject('${r.subjectId}')"><span class="ic">${icon('book')}</span><span class="name">${esc(r.subjectName)}</span><span class="meta">مادة</span></div>`;
+      if(r.type==='folder')return`<div class="row" style="cursor:pointer" onclick='openSubject("${r.subjectId}",${JSON.stringify(r.folderPath)})'><span class="ic">${icon('folder')}</span><span class="name">${esc(r.name)}</span><span class="meta">${esc(r.subjectName)}</span></div>`;
+      return`<div class="row"><span class="ic">${fileIcon(r.name,r.kind)}</span>
         <span class="name">${esc(r.name)}<div class="meta">${esc(r.subjectName)}${r.folderPath.length?' ← '+r.folderPath.map(esc).join(' ← '):''}${fileMeta(r)?' • '+esc(fileMeta(r)):''}</div></span>
         <span class="actions"><button class="iconbtn" onclick="preview('${r.key}','${esc(r.name).replace(/'/g,'')}')">${icon('eye')}معاينة</button>
         <a class="iconbtn" href="/api/file/${r.key}/download">${icon('download')}تحميل</a></span></div>`;
