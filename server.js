@@ -13,6 +13,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const zlib = require('zlib');
 
 const PORT = process.env.PORT || 3000;
 const TOKEN = process.env.TELEGRAM_BOT_TOKEN || '';
@@ -391,6 +392,7 @@ function sendBuffer(req, res, buf, name, inline) {
 }
 
 async function serveFile(req, res, key, inline) {
+  if (!inline) trackDownload(key);
   const hit = findFile(key);
   if (!hit) return json(res, 404, { error: 'file not found' });
   const f = hit.file;
@@ -617,6 +619,18 @@ function recordVisitor(req, name) {
   try { fs.writeFileSync(VISITORS_PATH, JSON.stringify(visitors)); } catch (_) {}
 }
 
+const STATS_PATH = path.join(ROOT, 'stats.json');
+let stats = { subjects: {}, files: {} };
+try { const d = JSON.parse(fs.readFileSync(STATS_PATH, 'utf8')); if (d && d.subjects && d.files) stats = d; } catch (_) {}
+let statsTimer = null;
+function saveStats() { clearTimeout(statsTimer);
+  statsTimer = setTimeout(() => { try { fs.writeFileSync(STATS_PATH, JSON.stringify(stats)); } catch (_) {} }, 1500); }
+function trackOpen(kind, id) { const bucket = kind === 'subject' ? stats.subjects : stats.files;
+  const e = bucket[id] || (bucket[id] = { opens: 0, downloads: 0, last: null });
+  e.opens++; e.last = new Date().toISOString(); saveStats(); }
+function trackDownload(id) { const e = stats.files[id] || (stats.files[id] = { opens: 0, downloads: 0, last: null });
+  e.downloads++; e.last = new Date().toISOString(); saveStats(); }
+
 function deviceInfo(ua) {
   ua = String(ua || '');
   const type = /iPad|Tablet/i.test(ua) ? 'تابلت'
@@ -642,6 +656,18 @@ function json(res, status, obj) {
   const body = JSON.stringify(obj);
   res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' });
   res.end(body);
+}
+function jsonCached(req, res, obj) {
+  const body = JSON.stringify(obj);
+  const etag = '"' + crypto.createHash('sha1').update(body).digest('hex') + '"';
+  if (req.headers['if-none-match'] === etag) { res.writeHead(304, { ETag: etag }); return res.end(); }
+  const headers = { 'Content-Type': 'application/json; charset=utf-8', ETag: etag,
+    'Cache-Control': 'private, max-age=60, must-revalidate' };
+  if (body.length > 1024 && /gzip/.test(req.headers['accept-encoding'] || '')) {
+    headers['Content-Encoding'] = 'gzip'; headers.Vary = 'Accept-Encoding';
+    res.writeHead(200, headers); return res.end(zlib.gzipSync(body));
+  }
+  res.writeHead(200, headers); return res.end(body);
 }
 function readBody(req, limit = 60 * 1024 * 1024) {
   return new Promise((resolve, reject) => {
@@ -678,7 +704,7 @@ function parseMultipart(body, contentType) {
   return null;
 }
 
-const STATIC_TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.ico': 'image/x-icon' };
+const STATIC_TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.ico': 'image/x-icon', '.json': 'application/manifest+json' };
 
 const server = http.createServer(async (req, res) => {
   const u = new URL(req.url, 'http://localhost');
@@ -751,19 +777,29 @@ const server = http.createServer(async (req, res) => {
     }
 
     // ---- public API ----
-    if (p === '/api/catalog') return json(res, 200, publicCatalog());
+    if (p === '/api/catalog') return jsonCached(req, res, publicCatalog());
+
+    if (p === '/api/track' && req.method === 'POST') {
+      const body = JSON.parse((await readBody(req, 4096)).toString('utf8') || '{}');
+      if (body.kind === 'subject' && catalog.subjects.some(x => x.id === body.id)) trackOpen('subject', body.id);
+      else if (body.kind === 'file' && findFile(body.id)) trackOpen('file', body.id);
+      return json(res, 200, { ok: true });
+    }
 
     if (p === '/api/search') {
       const q = normalize(u.searchParams.get('q') || '');
+      const typeFilter = u.searchParams.get('type') || 'all';
       if (!q) return json(res, 200, { results: [] });
       const results = [];
       for (const s of catalog.subjects) {
-        if (normalize(s.name).includes(q)) {
+        const info = coursesInfo[s.name] || {};
+        if (typeFilter === 'all' && (normalize(s.name).includes(q) ||
+            normalize(info.code || '').includes(q) || normalize(info.about || '').includes(q))) {
           results.push({ type: 'subject', subjectId: s.id, subjectName: s.name, level: s.level, semester: s.semester });
         }
         const walkFolders = (node, folderPath) => {
           for (const [name, child] of Object.entries(node.folders || {})) {
-            if (normalize(name).includes(q)) {
+            if (typeFilter === 'all' && normalize(name).includes(q)) {
               results.push({ type: 'folder', subjectId: s.id, subjectName: s.name, folderPath: [...folderPath, name], name });
             }
             walkFolders(child, [...folderPath, name]);
@@ -771,7 +807,11 @@ const server = http.createServer(async (req, res) => {
         };
         walkFolders(s, []);
         for (const { file, folderPath } of walkFiles(s, s, [])) {
-          if (normalize(file.name).includes(q)) {
+          const ext = (file.name.split('.').pop() || '').toLowerCase();
+          const ftype = ext === 'pdf' ? 'pdf'
+            : ['png','jpg','jpeg','gif','webp','svg'].includes(ext) ? 'image'
+            : ['mp4','mkv','mov','webm'].includes(ext) ? 'video' : 'other';
+          if ((typeFilter === 'all' || typeFilter === ftype) && normalize(file.name).includes(q)) {
             results.push({ type: 'file', subjectId: s.id, subjectName: s.name, folderPath, key: file.key, name: file.name, kind: file.kind, size: file.size || null, added_at: file.added_at || null });
           }
         }
@@ -799,6 +839,19 @@ const server = http.createServer(async (req, res) => {
 
     if (p.startsWith('/api/admin/')) {
       if (!isAdmin(req)) return json(res, 401, { error: 'admin only' });
+
+      if (p === '/api/admin/stats') {
+        const topSubjects = Object.entries(stats.subjects)
+          .map(([id, v]) => { const sub = catalog.subjects.find(x => x.id === id);
+            return sub ? { id, name: sub.name, opens: v.opens, last: v.last } : null; })
+          .filter(Boolean).sort((a, b) => b.opens - a.opens).slice(0, 10);
+        const topFiles = Object.entries(stats.files)
+          .map(([key, v]) => { const hit = findFile(key);
+            return hit ? { key, name: hit.file.name, subjectName: hit.subject.name,
+              opens: v.opens, downloads: v.downloads, last: v.last } : null; })
+          .filter(Boolean).sort((a, b) => (b.opens + b.downloads) - (a.opens + a.downloads)).slice(0, 15);
+        return json(res, 200, { topSubjects, topFiles });
+      }
 
       if (p === '/api/admin/visitors') {
         const byName = {};
@@ -1004,7 +1057,14 @@ const server = http.createServer(async (req, res) => {
     const filePath = p === '/' ? path.join(PUBLIC_DIR, 'index.html')
       : path.join(PUBLIC_DIR, path.normalize(p).replace(/^(\.\.[/\\])+/, ''));
     if (filePath.startsWith(PUBLIC_DIR) && fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
-      res.writeHead(200, { 'Content-Type': STATIC_TYPES[path.extname(filePath)] || 'application/octet-stream' });
+      const ext = path.extname(filePath);
+      const cache = ext === '.html' ? 'no-cache' : 'public, max-age=86400';
+      if (ext === '.html' && /gzip/.test(req.headers['accept-encoding'] || '')) {
+        res.writeHead(200, { 'Content-Type': STATIC_TYPES[ext], 'Cache-Control': cache,
+          'Content-Encoding': 'gzip', Vary: 'Accept-Encoding' });
+        return fs.createReadStream(filePath).pipe(zlib.createGzip()).pipe(res);
+      }
+      res.writeHead(200, { 'Content-Type': STATIC_TYPES[ext] || 'application/octet-stream', 'Cache-Control': cache });
       return fs.createReadStream(filePath).pipe(res);
     }
     // SPA fallback

@@ -9,6 +9,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" type="image/webp" href="/assets/logo.webp">
 <link rel="apple-touch-icon" href="/assets/logo.webp">
+<link rel="manifest" href="/manifest.json">
 <script>(function(){try{var t=localStorage.getItem('theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='dark'}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -179,6 +180,28 @@ padding:11px 22px;border-radius:999px;font-weight:700;transition:.35s;opacity:0;
 #app.leaving{opacity:0;transform:translateY(6px);pointer-events:none}
 #app.entering{animation:float-in .28s cubic-bezier(.22,1,.36,1) both}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.favbtn{position:absolute;top:6px;inset-inline-end:6px;width:34px;height:34px;border-radius:50%;
+border:1px solid var(--border);background:rgba(8,30,32,.55);color:#cfe8e3;display:grid;place-items:center;z-index:2}
+.favbtn svg{width:18px;height:18px}.favbtn.on{color:#ffd37a}.favbtn.on svg path{fill:#ffd37a}
+.card{position:relative}
+.grid.listview{grid-template-columns:1fr}
+.grid.listview .card{flex-direction:row;align-items:stretch}
+.grid.listview .card .art{width:110px;height:auto;min-height:74px}
+.homebar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0 4px}
+.homebar select{padding:9px 12px;border-radius:12px;border:1px solid var(--border);
+background:var(--input);color:var(--text);font-family:inherit;font-size:.92rem;font-weight:700}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.chips button{height:36px;padding:0 16px;border-radius:999px;border:1px solid var(--border);
+background:var(--surface);color:var(--muted);font-weight:800;font-size:.9rem}
+.chips button.active{background:var(--accent);border-color:transparent;color:var(--on-accent)}
+.recentrow{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}
+.recentrow::-webkit-scrollbar{display:none}
+.recentcard{min-width:190px;max-width:190px;background:var(--surface);border:1px solid var(--border);
+border-radius:14px;padding:12px;cursor:pointer;text-align:start;color:var(--text)}
+.recentcard .t{font-weight:800;font-size:.9rem;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.recentcard .m{color:var(--muted);font-size:.78rem;margin-top:4px}
+.modal .box.full{max-width:100vw;width:100vw;height:100dvh;max-height:100dvh;border-radius:0}
+.modal .box.full iframe,.modal .box.full img,.modal .box.full video{height:calc(100dvh - 64px);max-height:none;width:100%}
 @media(max-width:560px){
   .row{flex-wrap:wrap}
   .row .actions{width:100%}
@@ -210,6 +233,8 @@ padding:11px 22px;border-radius:999px;font-weight:700;transition:.35s;opacity:0;
 <footer>هندسة الميكاترونكس — جامعة الزقازيق الأهلية • ملفاتك محفوظة سحابياً بأمان</footer>
 <div class="modal" id="modal"><div class="box">
   <div class="head"><span class="name" id="modalTitle"></span>
+    <button class="iconbtn" id="modalShare" onclick="shareCurrentFile()" title="مشاركة الرابط"></button>
+    <button class="iconbtn" id="modalFull" onclick="toggleStudyMode()" title="وضع المذاكرة بملء الشاشة"></button>
     <a class="iconbtn" id="modalDownload" href="#"></a>
     <button class="iconbtn" data-icon="close" onclick="closeModal()"></button></div>
   <div id="modalBody"></div>
@@ -249,6 +274,12 @@ padding:11px 22px;border-radius:999px;font-weight:700;transition:.35s;opacity:0;
   </div>
 </div></div>
 
+<div class="modal" id="statsModal"><div class="box">
+  <div class="head"><span class="name">📊 إحصائيات الاستخدام</span>
+    <button class="iconbtn" data-icon="close" onclick="closeModalAnimated('statsModal')"></button></div>
+  <div class="pad" id="statsBody" style="max-height:72vh;overflow:auto">جارٍ التحميل…</div>
+</div></div>
+
 <div class="toast" id="toast"></div>
 <input type="file" id="fileInput" hidden>
 
@@ -285,6 +316,13 @@ const ICONS={
  cap:'<svg viewBox="0 0 24 24" fill="none" stroke="#8dffb0" stroke-width="1.9" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v5"/></svg>',
  sun:'<svg viewBox="0 0 24 24" fill="none" stroke="#f5b301" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg>',
  moon:'<svg viewBox="0 0 24 24" fill="none" stroke="#8ea6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>',
+ star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/></svg>',
+ share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="5.5" r="2.6"/><circle cx="18" cy="18.5" r="2.6"/><path d="M8.3 10.8l7.4-4M8.3 13.2l7.4 4"/></svg>',
+ expand:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
+ chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-8"/></svg>',
+ clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>',
+ grid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>',
+ list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>',
  empty:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8.5 11h5"/></svg>'
 };
 const icon=n=>ICONS[n]||ICONS.file;
@@ -296,6 +334,8 @@ function toggleTheme(){const next=document.documentElement.dataset.theme==='ligh
 paintThemeBtn();
 setNav();
 $('#modalDownload').innerHTML=icon('download')+'تنزيل';
+$('#modalShare').innerHTML=icon('share')+'مشاركة';
+$('#modalFull').innerHTML=icon('expand')+'مذاكرة';
 function setAdminBtn(){const b=$('#adminPanelBtn');if(b){b.hidden=!admin;b.innerHTML=icon('lock')+'لوحة الأدمن'}
   const cb=$('#codesBtn');if(cb){cb.style.display=admin?'':'none';cb.innerHTML=icon('lock')+'الأكواد'}
   const vb=$('#visitorsBtn');if(vb)vb.style.display=admin?'':'none'}
@@ -403,16 +443,101 @@ function goLevels(){setActiveNav('bnLevels');transition(()=>renderLevels())}
 function focusSearch(){setActiveNav('bnSearch');transition(()=>renderSearch())}
 async function siteLogout(){await fetch('/api/site/logout',{method:'POST'}).catch(()=>{});location.href='/login'}
 
+
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(_){return d}},
+set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}};
+let favSubjects=new Set(store.get('favSubjects',[]));
+let favFiles=new Set(store.get('favFiles',[]));
+let recentItems=store.get('recentItems',[]);
+let sortMode=store.get('sortMode','level');
+let viewMode=store.get('viewMode','grid');
+let searchType='all';let currentFile=null;
+function saveFavs(){store.set('favSubjects',[...favSubjects]);store.set('favFiles',[...favFiles])}
+function toggleFavSubject(id,ev){if(ev)ev.stopPropagation();
+  favSubjects.has(id)?favSubjects.delete(id):favSubjects.add(id);saveFavs();
+  toast(favSubjects.has(id)?'أُضيفت المادة إلى المفضلة ⭐':'أُزيلت المادة من المفضلة');
+  if(current&&current.subjectId===id)renderFolder();else renderHome();}
+function toggleFavFile(key,ev){if(ev)ev.stopPropagation();
+  favFiles.has(key)?favFiles.delete(key):favFiles.add(key);saveFavs();
+  toast(favFiles.has(key)?'أُضيف الملف إلى المفضلة ⭐':'أُزيل الملف من المفضلة');
+  if(current)renderFolder();}
+function pushRecent(item){
+  recentItems=recentItems.filter(r=>!(r.type===item.type&&(r.key||r.id)===(item.key||item.id)));
+  recentItems.unshift({...item,at:Date.now()});recentItems=recentItems.slice(0,12);
+  store.set('recentItems',recentItems);}
+function track(kind,id){fetch('/api/track',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind,id})}).catch(()=>{})}
+function subjectLink(id,path){const u=new URL(location.href);u.search='';u.searchParams.set('subject',id);
+  if(path&&path.length)u.searchParams.set('path',JSON.stringify(path));return u.toString()}
+function fileLink(key){const u=new URL(location.href);u.search='';u.searchParams.set('file',key);return u.toString()}
+async function shareLink(url,title){
+  if(navigator.share){try{await navigator.share({title:title||'درايف الميكاترونكس',url});return}catch(_){}}
+  try{await navigator.clipboard.writeText(url);toast('تم نسخ الرابط ✅ شاركه مع زمايلك')}catch(_){toast(url)}}
+function shareSubject(id,ev){if(ev)ev.stopPropagation();const s=subjectById(id);
+  shareLink(subjectLink(id,current&&current.subjectId===id?current.path:[]),s?s.name:'')}
+function shareFile(key,name,ev){if(ev)ev.stopPropagation();shareLink(fileLink(key),name)}
+function shareCurrentFile(){if(currentFile)shareLink(fileLink(currentFile.key),currentFile.name)}
+function toggleStudyMode(){const box=document.querySelector('#modal .box');if(!box)return;
+  const full=box.classList.toggle('full');
+  $('#modalFull').innerHTML=icon('expand')+(full?'تصغير':'مذاكرة');
+  if(full&&box.requestFullscreen)box.requestFullscreen().catch(()=>{});
+  if(!full&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});}
+function setSort(v){sortMode=v;store.set('sortMode',v);renderHome()}
+function setView(v){viewMode=v;store.set('viewMode',v);renderHome()}
+function sortSubjects(list){const arr=[...list];
+  if(sortMode==='alpha')arr.sort((a,b)=>a.name.localeCompare(b.name,'ar'));
+  else if(sortMode==='files')arr.sort((a,b)=>countFiles(b)-countFiles(a));
+  else if(sortMode==='fav')arr.sort((a,b)=>(favSubjects.has(b.id)-favSubjects.has(a.id))||a.name.localeCompare(b.name,'ar'));
+  return arr;}
+function findFileLocal(key){for(const s of catalog.subjects){
+  const walk=(node,path)=>{for(const f of node.files||[])if(f.key===key)return{file:f,subject:s,path};
+    for(const [n,c] of Object.entries(node.folders||{})){const r=walk(c,[...path,n]);if(r)return r}return null};
+  const hit=walk(s,[]);if(hit)return hit;}return null;}
+function recentSection(){
+  const items=recentItems.filter(r=>r.type==='subject'?subjectById(r.id):findFileLocal(r.key)).slice(0,8);
+  if(!items.length)return '';
+  return `<h2 class="sectiontitle">${icon('clock')} أكمل من حيث وقفت <span>${items.length}</span></h2>
+  <div class="recentrow">${items.map(r=>r.type==='subject'
+    ?`<button class="recentcard" onclick="openSubject('${r.id}')"><div class="t">${esc(r.name)}</div><div class="m">مادة • ${esc(r.subjectName||'')}</div></button>`
+    :`<button class="recentcard" onclick="preview('${r.key}','${esc(r.name).replace(/'/g,'')}')"><div class="t">${esc(r.name)}</div><div class="m">${esc(r.subjectName||'')}</div></button>`).join('')}</div>`;}
+function favSection(){
+  const subs=catalog.subjects.filter(s=>favSubjects.has(s.id));
+  const files=[...favFiles].map(k=>findFileLocal(k)).filter(Boolean);
+  if(!subs.length&&!files.length)return '';
+  return `<h2 class="sectiontitle">${icon('star')} المفضلة <span>${subs.length+files.length}</span></h2>
+  <div class="recentrow">
+    ${subs.map(s=>`<button class="recentcard" onclick="openSubject('${s.id}')"><div class="t">⭐ ${esc(s.name)}</div><div class="m">مادة • ${countFiles(s)} ملف</div></button>`).join('')}
+    ${files.map(h=>`<button class="recentcard" onclick="preview('${h.file.key}','${esc(h.file.name).replace(/'/g,'')}')"><div class="t">⭐ ${esc(h.file.name)}</div><div class="m">${esc(h.subject.name)}</div></button>`).join('')}
+  </div>`;}
+async function showStats(){openModalAnimated('statsModal');const body=$('#statsBody');
+  const r=await fetch('/api/admin/stats');
+  if(!r.ok){body.textContent='تعذّر تحميل الإحصائيات ❌';return}
+  const d=await r.json();
+  if(!d.topSubjects.length&&!d.topFiles.length){body.innerHTML='<p>لا توجد بيانات استخدام بعد. ستظهر هنا أكثر المواد والملفات فتحاً.</p>';return}
+  body.innerHTML=`<h3 style="margin:4px 0 10px">أكثر المواد فتحاً</h3>`+
+    (d.topSubjects.map((x,i)=>`<div class="row"><span class="ic">${icon('book')}</span><span class="name">${i+1}. ${esc(x.name)}</span><span class="meta">${x.opens} مرة</span></div>`).join('')||'<p>—</p>')+
+    `<h3 style="margin:16px 0 10px">أكثر الملفات فتحاً وتنزيلاً</h3>`+
+    (d.topFiles.map((x,i)=>`<div class="row"><span class="ic">${fileIcon(x.name)}</span><span class="name">${i+1}. ${esc(x.name)}<div class="meta">${esc(x.subjectName)}</div></span><span class="meta">فتح ${x.opens} • تنزيل ${x.downloads}</span></div>`).join('')||'<p>—</p>')+
+    `<p style="opacity:.65;margin-top:12px"><small>قد تُصفَّر الإحصائيات عند إعادة نشر الموقع على الخطة المجانية.</small></p>`;}
+
 async function load(){
   catalog=await (await fetch('/api/catalog')).json();
   admin=(await (await fetch('/api/admin/me')).json()).admin;
   setAdminBtn();
   setNav();
-  renderHome();
+  const params=new URLSearchParams(location.search);
+  const sid=params.get('subject'),fkey=params.get('file');
+  if(sid&&subjectById(sid)){
+    let path=[];try{path=JSON.parse(params.get('path')||'[]')}catch(_){}
+    current={subjectId:sid,path:Array.isArray(path)?path:[]};
+    try{nodeAt(subjectById(sid),current.path)}catch(_){current.path=[]}
+    renderFolder();
+  }else{renderHome();
+    if(fkey){const hit=findFileLocal(fkey);if(hit)preview(hit.file.key,hit.file.name)}}
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
 }
 function renderHome(){
   current=null;
-  const subjects=catalog.subjects.filter(s=>level==='الكل'||s.level===level);
+  const subjects=sortSubjects(catalog.subjects.filter(s=>level==='الكل'||s.level===level));
   const total=catalog.subjects.reduce((a,s)=>a+countFiles(s),0);
   $('#app').innerHTML=`
     <section class="intro">
@@ -420,11 +545,23 @@ function renderHome(){
         <h1>مواد هندسة الميكاترونكس</h1>
         <p>${catalog.subjects.length} مادة • ${total} ملف • جامعة الزقازيق الأهلية</p>
       </div>
-      ${admin?`<div class="admintools"><button class="btn" id="visitorsBtn" onclick="showVisitors()">${icon('eye')}الزوّار</button><button class="btn" id="codesBtn">${icon('lock')}الأكواد</button></div>`:''}
+      ${admin?`<div class="admintools"><button class="btn" id="visitorsBtn" onclick="showVisitors()">${icon('eye')}الزوّار</button><button class="btn" onclick="showStats()">${icon('chart')}الإحصائيات</button><button class="btn" id="codesBtn">${icon('lock')}الأكواد</button></div>`:''}
     </section>
+    ${level==='الكل'?recentSection()+favSection():''}
+    <div class="homebar">
+      <label style="font-weight:700;color:var(--muted)">ترتيب:</label>
+      <select onchange="setSort(this.value)" aria-label="ترتيب المواد">
+        <option value="level" ${sortMode==='level'?'selected':''}>حسب المستوى</option>
+        <option value="alpha" ${sortMode==='alpha'?'selected':''}>أبجدي</option>
+        <option value="files" ${sortMode==='files'?'selected':''}>الأكثر ملفات</option>
+        <option value="fav" ${sortMode==='fav'?'selected':''}>المفضلة أولاً</option>
+      </select>
+      <button class="iconbtn" onclick="setView('${viewMode==='grid'?'list':'grid'}')" title="تبديل العرض">${icon(viewMode==='grid'?'list':'grid')}${viewMode==='grid'?'قائمة':'شبكة'}</button>
+    </div>
     <h2 class="sectiontitle">${level==='الكل'?'كل المواد':level.replace('Level ','مواد مستوى ')} <span>${subjects.length}</span></h2>
-    <div class="grid">${subjects.map((s,i)=>{const c=countFiles(s),inf=s.info||{};return`
+    <div class="grid ${viewMode==='list'?'listview':''}">${subjects.map((s,i)=>{const c=countFiles(s),inf=s.info||{};return`
       <article class="card ${c?'':'empty'}" onclick="openSubject('${s.id}')">
+        <button class="favbtn ${favSubjects.has(s.id)?'on':''}" onclick="toggleFavSubject('${s.id}',event)" title="المفضلة" aria-label="إضافة المادة إلى المفضلة">${icon('star')}</button>
         <div class="art">${courseArt(s)}${inf.code?`<span class="code">${esc(inf.code)}</span>`:''}</div>
         <div class="body">
           <h3>${esc(s.name.replace(/\s*\([^)]*\)\s*$/,''))}</h3>
@@ -454,7 +591,11 @@ function renderSearch(){
   $('#app').innerHTML=`
     <section class="intro"><div><h1>البحث</h1><p>ابحث عن مادة أو مجلد أو ملف</p></div></section>
     <div class="search" style="margin-top:16px"><span>${icon('search')}</span>
-      <input id="search" placeholder="اكتب اسم المادة أو الملف…" oninput="onSearchInput(this.value)" autocomplete="off"></div>
+      <input id="search" placeholder="اكتب اسم المادة أو الكود أو الملف…" oninput="onSearchInput(this.value)" autocomplete="off"></div>
+    <div class="chips" id="typeChips">
+      ${[['all','الكل'],['pdf','PDF'],['image','صور'],['video','فيديو'],['other','أخرى']].map(([v,l])=>
+        `<button class="${searchType===v?'active':''}" onclick="setSearchType('${v}')">${l}</button>`).join('')}
+    </div>
     <div id="searchResults"><div class="row"><span class="ic">${icon('search')}</span><span class="name">ابدأ الكتابة لتظهر النتائج</span></div></div>`;
   window.scrollTo({top:0});
   setTimeout(()=>{const i=$('#search');if(i)i.focus()},120);
@@ -462,7 +603,9 @@ function renderSearch(){
 function setLevel(l){level=l;setActiveNav(l==='الكل'?'bnHome':'bnLevels');transition(()=>renderHome())}
 function subjectById(id){return catalog.subjects.find(s=>s.id===id)}
 function nodeAt(subject,path){let n=subject;for(const p of path)n=n.folders[p];return n}
-function openSubject(id,path=[]){transition(()=>{current={subjectId:id,path};renderFolder()})}
+function openSubject(id,path=[]){const s=subjectById(id);
+  if(s&&!path.length){pushRecent({type:'subject',id,name:s.name,subjectName:s.level.replace('Level ','مستوى ')});track('subject',id)}
+  transition(()=>{current={subjectId:id,path};renderFolder()})}
 function renderFolder(){
   const s=subjectById(current.subjectId), node=nodeAt(s,current.path);
   const crumbs=[`<a onclick="goHome()">${icon('home')} الرئيسية</a>`,
@@ -474,7 +617,11 @@ function renderFolder(){
     <div class="crumbs">${crumbs}</div>
     ${!current.path.length?`<div class="subjecthead"><div class="art">${courseArt(s)}</div>
       <div class="shbody"><h2>${esc(s.name)}</h2><div class="about">${esc((s.info||{}).about||'')}</div>
-      <div class="meta"><span>${s.level.replace('Level ','مستوى ')} • ترم ${s.semester}</span><span>الساعات: ${(s.info||{}).credit_hours??'—'}</span><span>${countFiles(s)} ملف</span></div></div></div>`:''}
+      <div class="meta"><span>${s.level.replace('Level ','مستوى ')} • ترم ${s.semester}</span><span>الساعات: ${(s.info||{}).credit_hours??'—'}</span><span>${countFiles(s)} ملف</span></div>
+      <div class="admintools" style="margin-top:10px">
+        <button class="btn" onclick="toggleFavSubject('${s.id}',event)">${icon('star')}${favSubjects.has(s.id)?'في المفضلة':'أضف للمفضلة'}</button>
+        <button class="btn" onclick="shareSubject('${s.id}',event)">${icon('share')}مشاركة الرابط</button>
+      </div></div></div>`:''}
     ${admin?`<div id="storageBar"></div><div class="toolbar">
       <label style="display:flex;align-items:center;gap:8px;font-weight:700">وجهة الرفع:
         <select id="destSelect" style="padding:10px 14px;border-radius:12px;border:1px solid var(--border);background:var(--input-bg);color:var(--text);font-size:15px">
@@ -492,6 +639,8 @@ function renderFolder(){
         <span class="ic">${fileIcon(f.name,f.kind)}</span>
         <span class="name">${esc(f.name)}<div class="meta">${esc(fileMeta(f))}</div></span>
         <span class="actions">
+          <button class="iconbtn" onclick="toggleFavFile('${f.key}',event)" title="المفضلة" style="${favFiles.has(f.key)?'color:#ffd37a':''}">${icon('star')}</button>
+          <button class="iconbtn" onclick="shareFile('${f.key}','${esc(f.name).replace(/'/g,'')}',event)" title="مشاركة الرابط">${icon('share')}</button>
           <button class="iconbtn" onclick="preview('${f.key}','${esc(f.name).replace(/'/g,'')}')">${icon('eye')}معاينة</button>
           <a class="iconbtn" href="/api/file/${f.key}/download">${icon('download')}تنزيل</a>
           ${admin?`<button class="iconbtn" onclick="deleteFile('${f.key}')">${icon('trash')}</button>`:''}
@@ -519,6 +668,8 @@ async function showStorageBar(){
   }catch(_){}
 }
 async function preview(key,name){
+  currentFile={key,name};const hit=findFileLocal(key);
+  pushRecent({type:'file',key,name,subjectName:hit?hit.subject.name:''});track('file',key);
   const e=(name.split('.').pop()||'').toLowerCase();
   $('#modalTitle').textContent=name;
   $('#modalDownload').href='/api/file/'+key+'/download';
@@ -547,10 +698,15 @@ async function preview(key,name){
      <a class="btn primary" href="/api/file/${key}/download">${icon('download')}تنزيل الملف</a></div>`;
   openModalAnimated('modal');
 }
-function closeModal(){closeModalAnimated('modal');setTimeout(()=>{$('#modalBody').innerHTML=''},270)}
+function closeModal(){const box=document.querySelector('#modal .box');if(box)box.classList.remove('full');
+  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+  closeModalAnimated('modal');setTimeout(()=>{$('#modalBody').innerHTML=''},270)}
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
 
 let searchTimer;
+function setSearchType(v){searchType=v;
+  document.querySelectorAll('#typeChips button').forEach((b,i)=>b.classList.toggle('active',['all','pdf','image','video','other'][i]===v));
+  const i=$('#search');if(i&&i.value.trim())onSearchInput(i.value)}
 function onSearchInput(v){
   clearTimeout(searchTimer);
   const q=v.trim(), box=document.getElementById('searchResults');
@@ -558,7 +714,7 @@ function onSearchInput(v){
   if(!q){box.innerHTML='<div class="row"><span class="ic">'+icon('search')+'</span><span class="name">ابدأ الكتابة لتظهر النتائج</span></div>';return}
   box.innerHTML='<div class="row"><span class="name">جارٍ البحث…</span></div>';
   searchTimer=setTimeout(async()=>{
-    const {results}=await (await fetch('/api/search?q='+encodeURIComponent(q))).json();
+    const {results}=await (await fetch('/api/search?q='+encodeURIComponent(q)+'&type='+searchType)).json();
     const b=document.getElementById('searchResults'); if(!b)return;
     b.innerHTML=`<h2 class="sectiontitle">نتائج «${esc(q)}» <span>${results.length}</span></h2>
     <div class="list">${results.map((r,i)=>{
@@ -566,7 +722,7 @@ function onSearchInput(v){
       if(r.type==='folder')return`<div class="row" style="cursor:pointer" onclick='openSubject("${r.subjectId}",${JSON.stringify(r.folderPath)})'><span class="ic">${icon('folder')}</span><span class="name">${esc(r.name)}</span><span class="meta">${esc(r.subjectName)}</span></div>`;
       return`<div class="row"><span class="ic">${fileIcon(r.name,r.kind)}</span>
         <span class="name">${esc(r.name)}<div class="meta">${esc(r.subjectName)}${r.folderPath.length?' ← '+r.folderPath.map(esc).join(' ← '):''}${fileMeta(r)?' • '+esc(fileMeta(r)):''}</div></span>
-        <span class="actions"><button class="iconbtn" onclick="preview('${r.key}','${esc(r.name).replace(/'/g,'')}')">${icon('eye')}معاينة</button>
+        <span class="actions"><button class="iconbtn" onclick="shareFile('${r.key}','${esc(r.name).replace(/'/g,'')}',event)" title="مشاركة الرابط">${icon('share')}</button><button class="iconbtn" onclick="preview('${r.key}','${esc(r.name).replace(/'/g,'')}')">${icon('eye')}معاينة</button>
         <a class="iconbtn" href="/api/file/${r.key}/download">${icon('download')}تنزيل</a></span></div>`;
     }).join('')||'<div class="row"><span class="ic">'+icon('empty')+'</span><span class="name">لا توجد نتائج مطابقة</span></div>'}</div>`;
   },300);

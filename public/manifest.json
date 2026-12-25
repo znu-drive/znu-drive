@@ -1,0 +1,7 @@
+{
+  "name": "درايف الميكاترونكس", "short_name": "درايف الميكاترونكس",
+  "description": "مواد وملفات هندسة الميكاترونكس — جامعة الزقازيق الأهلية",
+  "lang": "ar", "dir": "rtl", "start_url": "/", "scope": "/", "display": "standalone",
+  "background_color": "#0e1b1d", "theme_color": "#0e1b1d",
+  "icons": [{ "src": "/assets/logo.webp", "sizes": "512x512", "type": "image/webp", "purpose": "any" }]
+}
