@@ -422,7 +422,7 @@ async function serveFile(req, res, key, inline) {
   if (f.local_path) {
     const localPath = path.join(UPLOADS_DIR, path.basename(f.local_path));
     if (!fs.existsSync(localPath)) {
-      return json(res, 410, { error: 'الملف ده كان متخزن مؤقتاً على السيرفر ومبقاش موجود، ارفعه تاني' });
+      return json(res, 410, { error: 'هذا الملف كان محفوظاً مؤقتاً على الخادم ولم يعد موجوداً، ارفعه مرة أخرى' });
     }
     return sendBuffer(req, res, fs.readFileSync(localPath), f.name, inline);
   }
@@ -516,7 +516,9 @@ const LOGIN_PAGE = `<!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
-<title>درايف الميكاترونكس — دخول</title>
+<title>درايف الميكاترونكس — تسجيل الدخول</title>
+<link rel="icon" type="image/webp" href="/assets/logo.webp">
+<link rel="apple-touch-icon" href="/assets/logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <script>(function(){try{var t=localStorage.getItem('theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='dark'}})();</script>
@@ -530,7 +532,7 @@ background:var(--bg)}body::before{content:'';position:fixed;inset:0;background:l
 border:1px solid var(--border);border-radius:28px;padding:42px 34px;width:min(92vw,380px);
 text-align:center;box-shadow:0 24px 60px var(--shadow);animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
 @keyframes pop{from{opacity:0;transform:scale(.92) translateY(14px)}to{opacity:1;transform:none}}
-.icon{font-size:44px;animation:float 3s ease-in-out infinite}
+.logoimg{width:96px;height:96px;border-radius:26px;object-fit:cover;display:block;margin:0 auto;box-shadow:0 12px 32px var(--shadow);animation:float 3s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 h1{font-size:26px;font-weight:900;margin:10px 0 4px}p{color:var(--muted);font-size:14px;margin:0 0 20px}
 input{width:100%;padding:13px 16px;border-radius:14px;border:1px solid var(--border);
@@ -552,23 +554,23 @@ h1{font-size:30px}
 .card>*:nth-child(6){animation-delay:320ms}.card>*:nth-child(7){animation-delay:390ms}
 @keyframes float-in{from{opacity:0;transform:translateY(16px) scale(.99)}to{opacity:1;transform:none}}
 body::before{inset:-4%}
-@media (prefers-reduced-motion:reduce){.card>*,.icon{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.card>*,.logoimg{animation:none!important}}
 
 </style></head><body>
 <div class="card" id="card">
 <button class="themebtn" id="themeBtn" aria-label="تبديل الوضع الليلي والنهاري" title="الوضع الليلي / النهاري"></button>
-<div class="icon">🔐</div>
+<img class="logoimg" src="/assets/logo.webp" alt="شعار درايف الميكاترونكس">
 <h1>درايف الميكاترونكس</h1>
-<p>اكتب اسمك وكود الدخول عشان تشوف المواد والملفات</p>
-<input id="nm" type="text" placeholder="اسمك" autocomplete="name" style="margin-bottom:12px">
+<p>اكتب اسمك وكود الدخول لعرض المواد والملفات</p>
+<input id="nm" type="text" placeholder="الاسم" autocomplete="name" style="margin-bottom:12px">
 <input id="pw" type="password" placeholder="كود الدخول" autocomplete="current-password">
-<button id="go">دخول</button>
+<button id="go">تسجيل الدخول</button>
 <div class="err" id="err"></div>
 </div>
 <script>
 const pw=document.getElementById('pw'),nm=document.getElementById('nm'),err=document.getElementById('err'),card=document.getElementById('card');
 async function login(){
-  if(!nm.value.trim()){err.textContent='اكتب اسمك الأول';nm.focus();
+  if(!nm.value.trim()){err.textContent='من فضلك اكتب اسمك أولاً';nm.focus();
 const themeBtn=document.getElementById('themeBtn');
 function paintTheme(){themeBtn.textContent=document.documentElement.dataset.theme==='light'?'🌙':'☀️'}
 themeBtn.onclick=function(){const next=document.documentElement.dataset.theme==='light'?'dark':'light';
@@ -577,7 +579,7 @@ paintTheme();return;}
   const r=await fetch('/api/site/login',{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({name:nm.value.trim(),password:pw.value})});
   if(r.ok){location.href='/';}
-  else{const d=await r.json().catch(()=>({}));err.textContent=d.error||'الكود غلط، جرب تاني';card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake');}
+  else{const d=await r.json().catch(()=>({}));err.textContent=d.error||'الكود غير صحيح، حاول مرة أخرى';card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake');}
 }
 document.getElementById('go').onclick=login;
 pw.addEventListener('keydown',e=>{if(e.key==='Enter')login();});
@@ -683,8 +685,8 @@ const server = http.createServer(async (req, res) => {
   const p = u.pathname;
   try {
     // ---- viewer gate ----
-    if (p === '/assets/hero-bg.webp') {
-      const fp = path.join(PUBLIC_DIR, 'assets', 'hero-bg.webp');
+    if (p === '/assets/hero-bg.webp' || p === '/assets/logo.webp' || p === '/favicon.ico') {
+      const fp = path.join(PUBLIC_DIR, 'assets', p === '/assets/hero-bg.webp' ? 'hero-bg.webp' : 'logo.webp');
       if (fs.existsSync(fp)) { res.writeHead(200, { 'Content-Type': 'image/webp', 'Cache-Control': 'public, max-age=86400' }); return fs.createReadStream(fp).pipe(res); }
       res.writeHead(404); return res.end();
     }
@@ -713,15 +715,15 @@ const server = http.createServer(async (req, res) => {
       const code = accessCodes.find(c => c.code === entered);
       if (code) {
         const status = codeStatus(code);
-        if (status === 'revoked') return json(res, 401, { error: 'الكود ده ملغي، كلم الأدمن يديك كود جديد' });
-        if (status === 'expired') return json(res, 401, { error: 'الكود ده انتهت صلاحيته، كلم الأدمن يجددلك' });
+        if (status === 'revoked') return json(res, 401, { error: 'هذا الكود ملغي، تواصل مع الأدمن للحصول على كود جديد' });
+        if (status === 'expired') return json(res, 401, { error: 'انتهت صلاحية هذا الكود، تواصل مع الأدمن لتجديده' });
         code.use_count = (code.use_count || 0) + 1;
         code.last_used_at = new Date().toISOString();
         code.last_used_by = name;
         saveCodes();
         return grant(code.id, code.expires_at, code.expires_at ? null : 31536000); // lifetime code: 1-year cookie
       }
-      return json(res, 401, { error: 'الكود غلط، جرب تاني' });
+      return json(res, 401, { error: 'الكود غير صحيح، حاول مرة أخرى' });
     }
     if (p === '/api/site/logout' && req.method === 'POST') {
       res.writeHead(200, { 'Content-Type': 'application/json',
@@ -826,19 +828,19 @@ const server = http.createServer(async (req, res) => {
         const lifetime = body.days === 'lifetime' || body.lifetime === true;
         const days = lifetime ? null : Number(body.days);
         if (!lifetime && (!Number.isInteger(days) || days < 1 || days > 3650)) {
-          return json(res, 400, { error: 'المدة لازم تكون عدد أيام من 1 لـ 3650 أو مدى الحياة' });
+          return json(res, 400, { error: 'المدة يجب أن تكون عدد أيام من 1 إلى 3650 أو مدى الحياة' });
         }
         // Omar can write his own custom code, or leave it empty for a random one.
         let code = String(body.code || '').trim();
         if (code) {
           if (code.length < 4 || code.length > 64 || !/^[\p{L}\p{N}._-]+$/u.test(code)) {
-            return json(res, 400, { error: 'الكود المخصص لازم يكون من 4 لـ 64 حرف/رقم، من غير مسافات (مسموح - و _ و .)' });
+            return json(res, 400, { error: 'الكود المخصص يجب أن يكون من 4 إلى 64 حرفاً أو رقماً، دون مسافات (يُسمح بـ - و _ و .)' });
           }
           if (code === SITE_PASSWORD || (ADMIN_PASSWORD && code === ADMIN_PASSWORD)) {
-            return json(res, 409, { error: 'الكود ده مستخدم أصلاً ككود رئيسي/أدمن، اختار كود تاني' });
+            return json(res, 409, { error: 'هذا الكود مستخدم بالفعل ككود رئيسي، اختر كوداً آخر' });
           }
           if (accessCodes.some(c => c.code === code)) {
-            return json(res, 409, { error: 'الكود ده موجود أصلاً، اختار كود تاني أو ولّد واحد عشوائي' });
+            return json(res, 409, { error: 'هذا الكود موجود بالفعل، اختر كوداً آخر أو ولّد كوداً عشوائياً' });
           }
         } else {
           do { code = generateCode(); } while (accessCodes.some(c => c.code === code));
@@ -886,9 +888,9 @@ const server = http.createServer(async (req, res) => {
         const first = destinations.find(d => d.enabled);
         return json(res, 200, first
           ? { mode: first.id, durable: true, destinations,
-              message: `التخزين: ${first.label} ✅ الرفع بيتحفظ على طول، وتقدر تغير وجهة الرفع من تحت` }
+              message: `التخزين: ${first.label} ✅ تُحفظ الملفات المرفوعة بشكل دائم، ويمكنك تغيير وجهة الرفع من الأسفل` }
           : { mode: 'local', durable: false, destinations,
-              message: '⚠️ التخزين السحابي مش مضبوط، الرفع هيتخزن مؤقتاً على السيرفر وممكن يضيع مع إعادة النشر' });
+              message: '⚠️ التخزين السحابي غير مُفعَّل، ستُحفظ الملفات مؤقتاً على الخادم وقد تضيع عند إعادة النشر' });
       }
 
       if (p === '/api/admin/upload' && req.method === 'POST') {
@@ -911,37 +913,37 @@ const server = http.createServer(async (req, res) => {
         let warning = null;
         const dest = u.searchParams.get('dest') || '';
         if (dest === 'r2' && !R2_ENABLED) {
-          return json(res, 503, { error: 'سحابة R2 مش مضبوطة في إعدادات الاستضافة' });
+          return json(res, 503, { error: 'سحابة R2 غير مُفعَّلة في إعدادات الاستضافة' });
         }
         if (dest === 'drive' && !DRIVE_ENABLED) {
-          return json(res, 503, { error: 'جوجل درايف مش مضبوط في إعدادات الاستضافة' });
+          return json(res, 503, { error: 'جوجل درايف غير مُفعَّل في إعدادات الاستضافة' });
         }
         if (dest === 'repo' && !GITHUB_TOKEN) {
-          return json(res, 503, { error: 'مستودع المشروع مش مضبوط في إعدادات الاستضافة' });
+          return json(res, 503, { error: 'مستودع المشروع غير مُفعَّل في إعدادات الاستضافة' });
         }
         if (dest === 'r2' || (!dest && R2_ENABLED)) {
           try {
             entry.r2_key = await r2Upload(key, part.filename, part.data);
           } catch (_) {
-            return json(res, 502, { error: 'تعذر حفظ الملف في سحابة R2، اتأكد من مفاتيح التخزين' });
+            return json(res, 502, { error: 'تعذّر حفظ الملف في سحابة R2، تحقق من مفاتيح التخزين' });
           }
         } else if (dest === 'drive' || (!dest && DRIVE_ENABLED)) {
           try {
             entry.drive_id = await driveUpload(part.filename, part.data);
           } catch (_) {
-            return json(res, 502, { error: 'تعذر حفظ الملف في جوجل درايف، اتأكد من إعدادات الربط' });
+            return json(res, 502, { error: 'تعذّر حفظ الملف في جوجل درايف، تحقق من إعدادات الربط' });
           }
         } else if (GITHUB_TOKEN) {
           try {
             entry.github_path = await githubUpload(key, part.filename, part.data);
           } catch (_) {
-            return json(res, 502, { error: 'تعذر حفظ الملف في مستودع المشروع، اتأكد من مفتاح الرفع' });
+            return json(res, 502, { error: 'تعذّر حفظ الملف في مستودع المشروع، تحقق من مفتاح الرفع' });
           }
         } else {
           fs.mkdirSync(UPLOADS_DIR, { recursive: true });
           entry.local_path = `${key}-${safeRepoName(part.filename)}`;
           fs.writeFileSync(path.join(UPLOADS_DIR, entry.local_path), part.data);
-          warning = 'اترفع مؤقتاً على السيرفر، اضبط التخزين السحابي عشان الحفظ يبقى دائم';
+          warning = 'حُفظ مؤقتاً على الخادم، فعِّل التخزين السحابي ليكون الحفظ دائماً';
         }
         target.node.files = target.node.files || [];
         target.node.files.push(entry);

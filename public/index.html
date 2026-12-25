@@ -7,6 +7,8 @@
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" id="themeColor" content="#0e1b1d">
 <meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" type="image/webp" href="/assets/logo.webp">
+<link rel="apple-touch-icon" href="/assets/logo.webp">
 <script>(function(){try{var t=localStorage.getItem('theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='dark'}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -33,8 +35,8 @@ border-bottom:1px solid var(--border);padding-top:env(safe-area-inset-top)}
 .topbar .inner{max-width:1080px;margin:0 auto;padding:12px 16px}
 .hrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.12rem;cursor:pointer}
-.logo .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:var(--on-accent);
-background:linear-gradient(135deg,var(--accent),var(--accent2))}
+.logo img{width:42px;height:42px;border-radius:13px;object-fit:cover;flex-shrink:0;
+box-shadow:0 4px 14px var(--shadow)}
 .themebtn{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--surface);
 color:var(--text);display:grid;place-items:center;flex-shrink:0}
 .themebtn svg{width:20px;height:20px}
@@ -184,7 +186,7 @@ padding:11px 22px;border-radius:999px;font-weight:700;transition:.35s;opacity:0;
 <header class="topbar">
   <div class="inner">
     <div class="hrow">
-      <div class="logo" onclick="goHome()"><span class="ic" data-icon="gear"></span>درايف الميكاترونكس</div>
+      <div class="logo" onclick="goHome()"><img src="/assets/logo.webp" alt="شعار درايف الميكاترونكس">درايف الميكاترونكس</div>
       <button class="themebtn" id="themeBtn" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي والنهاري" title="الوضع الليلي / النهاري"></button>
     </div>
   </div>
@@ -197,8 +199,8 @@ padding:11px 22px;border-radius:999px;font-weight:700;transition:.35s;opacity:0;
   <button id="bnLogout" onclick="siteLogout()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>خروج</span></button>
 </nav>
 <button id="adminBtn" hidden></button>
-<main id="app"><section class="intro"><div><h1>جاري التحميل...</h1></div></section></main>
-<footer>هندسة الميكاترونكس — جامعة الزقازيق الأهلية • الملفات متخزنة سحابياً بأمان</footer>
+<main id="app"><section class="intro"><div><h1>جارٍ التحميل…</h1></div></section></main>
+<footer>هندسة الميكاترونكس — جامعة الزقازيق الأهلية • ملفاتك محفوظة سحابياً بأمان</footer>
 <div class="modal" id="modal"><div class="box">
   <div class="head"><span class="name" id="modalTitle"></span>
     <a class="iconbtn" id="modalDownload" href="#"></a>
@@ -216,20 +218,20 @@ padding:11px 22px;border-radius:999px;font-weight:700;transition:.35s;opacity:0;
 </div></div>
 
 <div class="modal" id="visitorsModal"><div class="box">
-  <div class="head"><span class="name">👥 مين دخل الموقع</span>
+  <div class="head"><span class="name">👥 زوّار الموقع</span>
     <button class="iconbtn" data-icon="close" onclick="closeVisitors()"></button></div>
-  <div class="pad" id="visitorsBody" style="max-height:65vh;overflow:auto">جاري التحميل...</div>
+  <div class="pad" id="visitorsBody" style="max-height:65vh;overflow:auto">جارٍ التحميل…</div>
 </div></div>
 
 <div class="modal" id="codesModal"><div class="box">
   <div class="head"><span class="name">🔑 أكواد الدخول</span>
     <button class="iconbtn" data-icon="close" onclick="closeCodes()"></button></div>
   <div class="pad" style="max-height:78vh;overflow:auto">
-    <p style="color:var(--muted)">اعمل كود لكل واحد بمدة صلاحية مختلفة (10 أيام، 30 يوم، سنة، أو مدى الحياة).
-    الكود الرئيسي العام شغال دايماً من غير انتهاء.</p>
+    <p style="color:var(--muted)">أنشئ كوداً خاصاً لكل شخص بالمدة التي تناسبه (10 أيام، 30 يوماً، سنة، أو مدى الحياة).
+    الكود الرئيسي يعمل دائماً دون انتهاء.</p>
     <input id="codeLabel" placeholder="اسم الشخص (اختياري)">
     <div style="display:flex;gap:10px;flex-wrap:wrap">
-      <input id="codeCustom" placeholder="اكتب كود مخصص بنفسك (أو سيبه فاضي)" style="flex:1;min-width:200px" autocomplete="off">
+      <input id="codeCustom" placeholder="كود مخصص من اختيارك (أو اتركه فارغاً)" style="flex:1;min-width:200px" autocomplete="off">
       <button class="btn" onclick="fillRandomCode()">🎲 توليد عشوائي</button>
     </div>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
@@ -238,14 +240,14 @@ padding:11px 22px;border-radius:999px;font-weight:700;transition:.35s;opacity:0;
         <option value="30" selected>30 يوم</option>
         <option value="90">90 يوم</option>
         <option value="365">سنة (365 يوم)</option>
-        <option value="lifetime">♾️ مدى الحياة (من غير انتهاء)</option>
+        <option value="lifetime">♾️ مدى الحياة (دون انتهاء)</option>
         <option value="custom">مدة مخصصة...</option>
       </select>
       <input id="codeCustomDays" type="number" min="1" max="3650" placeholder="عدد الأيام" style="flex:1;min-width:120px;display:none">
     </div>
     <button class="btn primary" onclick="createCode()">إنشاء كود جديد</button>
-    <div id="codesList">جاري التحميل...</div>
-    <p style="opacity:.65"><small>الأكواد محفوظة على سيرفر الاستضافة، وعلى Render المجاني بتتصفر مع إعادة النشر.</small></p>
+    <div id="codesList">جارٍ التحميل…</div>
+    <p style="opacity:.65"><small>الأكواد محفوظة على خادم الاستضافة، وقد تُصفَّر عند إعادة نشر الموقع على الخطة المجانية.</small></p>
   </div>
 </div></div>
 
@@ -295,7 +297,7 @@ function toggleTheme(){const next=document.documentElement.dataset.theme==='ligh
   document.documentElement.dataset.theme=next;try{localStorage.setItem('theme',next)}catch(e){}paintThemeBtn()}
 paintThemeBtn();
 setNav();
-$('#modalDownload').innerHTML=icon('download')+'تحميل';
+$('#modalDownload').innerHTML=icon('download')+'تنزيل';
 function setAdminBtn(){$('#adminBtn').innerHTML=icon(admin?'check':'lock')+'الأدمن';
   const cb=$('#codesBtn');cb.style.display=admin?'':'none';cb.innerHTML=icon('lock')+'الأكواد'}
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -439,7 +441,7 @@ function renderLevels(){
   current=null;
   const levels=['الكل','Level 000','Level 100','Level 200','Level 300','Level 400'];
   $('#app').innerHTML=`
-    <section class="intro"><div><h1>المستويات</h1><p>اختار مستوى عشان تشوف مواده</p></div></section>
+    <section class="intro"><div><h1>المستويات</h1><p>اختر مستوى لعرض مواده</p></div></section>
     <div class="levelgrid" style="margin-top:18px">${levels.map((l,i)=>{
       const subs=catalog.subjects.filter(x=>l==='الكل'||x.level===l);
       const files=subs.reduce((a,x)=>a+countFiles(x),0);
@@ -452,10 +454,10 @@ function renderLevels(){
 function renderSearch(){
   current=null;
   $('#app').innerHTML=`
-    <section class="intro"><div><h1>البحث</h1><p>ابحث عن مادة أو فولدر أو ملف</p></div></section>
+    <section class="intro"><div><h1>البحث</h1><p>ابحث عن مادة أو مجلد أو ملف</p></div></section>
     <div class="search" style="margin-top:16px"><span>${icon('search')}</span>
-      <input id="search" placeholder="اكتب اسم المادة أو الملف..." oninput="onSearchInput(this.value)" autocomplete="off"></div>
-    <div id="searchResults"><div class="row"><span class="ic">${icon('search')}</span><span class="name">ابدأ الكتابة عشان تظهر النتائج</span></div></div>`;
+      <input id="search" placeholder="اكتب اسم المادة أو الملف…" oninput="onSearchInput(this.value)" autocomplete="off"></div>
+    <div id="searchResults"><div class="row"><span class="ic">${icon('search')}</span><span class="name">ابدأ الكتابة لتظهر النتائج</span></div></div>`;
   window.scrollTo({top:0});
   setTimeout(()=>{const i=$('#search');if(i)i.focus()},120);
 }
@@ -481,7 +483,7 @@ function renderFolder(){
           <option value="">تلقائي</option>
         </select></label>
       <button class="btn primary" onclick="document.getElementById('fileInput').click()">${icon('upload')}رفع ملف هنا</button>
-      <button class="btn" onclick="newFolder()">${icon('folderPlus')}فولدر جديد</button></div>`:''}
+      <button class="btn" onclick="newFolder()">${icon('folderPlus')}مجلد جديد</button></div>`:''}
     <div class="list">
     ${folders.map(([name,child],i)=>`
       <div class="row" style="cursor:pointer" onclick='openSubject("${s.id}",${JSON.stringify([...current.path,name])})'>
@@ -493,10 +495,10 @@ function renderFolder(){
         <span class="name">${esc(f.name)}<div class="meta">${esc(fileMeta(f))}</div></span>
         <span class="actions">
           <button class="iconbtn" onclick="preview('${f.key}','${esc(f.name).replace(/'/g,'')}')">${icon('eye')}معاينة</button>
-          <a class="iconbtn" href="/api/file/${f.key}/download">${icon('download')}تحميل</a>
+          <a class="iconbtn" href="/api/file/${f.key}/download">${icon('download')}تنزيل</a>
           ${admin?`<button class="iconbtn" onclick="deleteFile('${f.key}')">${icon('trash')}</button>`:''}
         </span></div>`).join('')}
-    ${!folders.length&&!files.length?'<div class="row"><span class="ic">'+icon('empty')+'</span><span class="name">لسه مفيش محتوى هنا</span></div>':''}
+    ${!folders.length&&!files.length?'<div class="row"><span class="ic">'+icon('empty')+'</span><span class="name">لا يوجد محتوى هنا بعد</span></div>':''}
     </div>`;
   window.scrollTo({top:0});
   if(admin)showStorageBar();
@@ -511,8 +513,8 @@ async function showStorageBar(){
     if(sel&&d.destinations){
       const prev=localStorage.getItem('uploadDest')||'';
       sel.innerHTML=d.destinations.map(x=>
-        `<option value="${x.id}" ${x.enabled?'':'disabled'}>${x.label}${x.enabled?'':' (مش مضبوط)'}</option>`).join('')
-        +'<option value="">تلقائي (أول متاح)</option>';
+        `<option value="${x.id}" ${x.enabled?'':'disabled'}>${x.label}${x.enabled?'':' (غير مُفعَّل)'}</option>`).join('')
+        +'<option value="">تلقائي (أول خيار متاح)</option>';
       sel.value=d.destinations.some(x=>x.id===prev&&x.enabled)?prev:(d.mode!=='local'?d.mode:'');
       sel.onchange=()=>localStorage.setItem('uploadDest',sel.value);
     }
@@ -529,7 +531,7 @@ async function preview(key,name){
   else if(['mp4','webm','mov'].includes(e)) body.innerHTML=`<video src="${url}" controls autoplay></video>`;
   else if(['mp3','wav','ogg','m4a'].includes(e)) body.innerHTML=`<audio src="${url}" controls autoplay></audio>`;
   else if(['txt','md','csv','json'].includes(e)){
-    body.innerHTML='<div class="pad" style="text-align:center">جاري تحميل المعاينة...</div>';
+    body.innerHTML='<div class="pad" style="text-align:center">جارٍ تحميل المعاينة…</div>';
     openModalAnimated('modal');
     try{
       const r=await fetch(url);
@@ -537,14 +539,14 @@ async function preview(key,name){
       body.innerHTML='<pre></pre>';
       body.querySelector('pre').textContent=await r.text();
     }catch(_){
-      body.innerHTML=`<div class="pad" style="text-align:center"><p>تعذرت المعاينة، حمّل الملف على جهازك.</p>
-        <a class="btn primary" href="/api/file/${key}/download">${icon('download')}تحميل الملف</a></div>`;
+      body.innerHTML=`<div class="pad" style="text-align:center"><p>تعذّرت المعاينة، نزّل الملف على جهازك.</p>
+        <a class="btn primary" href="/api/file/${key}/download">${icon('download')}تنزيل الملف</a></div>`;
     }
     return;
   }
   else body.innerHTML=`<div class="pad" style="text-align:center"><div style="font-size:60px;display:grid;place-items:center">${fileIcon(name)}</div>
-     <p>النوع ده ملوش معاينة داخل الموقع، حمّله على جهازك.</p>
-     <a class="btn primary" href="/api/file/${key}/download">${icon('download')}تحميل الملف</a></div>`;
+     <p>هذا النوع لا يدعم المعاينة داخل الموقع، نزّله على جهازك.</p>
+     <a class="btn primary" href="/api/file/${key}/download">${icon('download')}تنزيل الملف</a></div>`;
   openModalAnimated('modal');
 }
 function closeModal(){closeModalAnimated('modal');setTimeout(()=>{$('#modalBody').innerHTML=''},270)}
@@ -555,8 +557,8 @@ function onSearchInput(v){
   clearTimeout(searchTimer);
   const q=v.trim(), box=document.getElementById('searchResults');
   if(!box)return;
-  if(!q){box.innerHTML='<div class="row"><span class="ic">'+icon('search')+'</span><span class="name">ابدأ الكتابة عشان تظهر النتائج</span></div>';return}
-  box.innerHTML='<div class="row"><span class="name">جاري البحث...</span></div>';
+  if(!q){box.innerHTML='<div class="row"><span class="ic">'+icon('search')+'</span><span class="name">ابدأ الكتابة لتظهر النتائج</span></div>';return}
+  box.innerHTML='<div class="row"><span class="name">جارٍ البحث…</span></div>';
   searchTimer=setTimeout(async()=>{
     const {results}=await (await fetch('/api/search?q='+encodeURIComponent(q))).json();
     const b=document.getElementById('searchResults'); if(!b)return;
@@ -567,8 +569,8 @@ function onSearchInput(v){
       return`<div class="row"><span class="ic">${fileIcon(r.name,r.kind)}</span>
         <span class="name">${esc(r.name)}<div class="meta">${esc(r.subjectName)}${r.folderPath.length?' ← '+r.folderPath.map(esc).join(' ← '):''}${fileMeta(r)?' • '+esc(fileMeta(r)):''}</div></span>
         <span class="actions"><button class="iconbtn" onclick="preview('${r.key}','${esc(r.name).replace(/'/g,'')}')">${icon('eye')}معاينة</button>
-        <a class="iconbtn" href="/api/file/${r.key}/download">${icon('download')}تحميل</a></span></div>`;
-    }).join('')||'<div class="row"><span class="ic">'+icon('empty')+'</span><span class="name">مفيش نتائج</span></div>'}</div>`;
+        <a class="iconbtn" href="/api/file/${r.key}/download">${icon('download')}تنزيل</a></span></div>`;
+    }).join('')||'<div class="row"><span class="ic">'+icon('empty')+'</span><span class="name">لا توجد نتائج مطابقة</span></div>'}</div>`;
   },300);
 }
 
@@ -582,10 +584,10 @@ $('#adminBtn').onclick=()=>{setActiveNav('bnAdmin'); if(admin)showVisitors(); el
 function fmtTime(t){try{return new Date(t).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'})}catch(_){return t}}
 function ago(t){
   const s=Math.max(0,(Date.now()-Date.parse(t))/1000);
-  if(s<90)return 'من لحظات';
-  if(s<3600)return `من ${Math.round(s/60)} دقيقة`;
-  if(s<86400)return `من ${Math.round(s/3600)} ساعة`;
-  return `من ${Math.round(s/86400)} يوم`;
+  if(s<90)return 'قبل لحظات';
+  if(s<3600)return `قبل ${Math.round(s/60)} دقيقة`;
+  if(s<86400)return `قبل ${Math.round(s/3600)} ساعة`;
+  return `قبل ${Math.round(s/86400)} يوم`;
 }
 let visitorsTimer=null;
 async function showVisitors(){
@@ -597,52 +599,52 @@ async function showVisitors(){
 async function refreshVisitors(){
   const body=$('#visitorsBody');
   const r=await fetch('/api/admin/visitors');
-  if(!r.ok){body.textContent='مش قادر أجيب السجل ❌';return}
+  if(!r.ok){body.textContent='تعذّر تحميل سجل الزوّار ❌';return}
   const d=await r.json();
-  if(!d.people.length){body.innerHTML='<p>لسه محدش دخل الموقع.</p>';return}
+  if(!d.people.length){body.innerHTML='<p>لم يدخل أحد الموقع بعد.</p>';return}
   const online=d.people.filter(p=>p.active).length;
-  body.innerHTML=`<p>نشط دلوقتي: <b>${online}</b> — إجمالي مرات الدخول: <b>${d.total}</b> — عدد الأشخاص: <b>${d.people.length}</b></p>`+
+  body.innerHTML=`<p>نشط الآن: <b>${online}</b> — إجمالي مرات الدخول: <b>${d.total}</b> — عدد الأشخاص: <b>${d.people.length}</b></p>`+
     d.people.map(p=>`<div class="row" style="align-items:flex-start">
       <span class="ic">${icon('eye')}</span>
       <span style="flex:1"><span class="name">${esc(p.name)}</span>
-      ${p.active?'<span style="color:#4ade80">● نشط دلوقتي</span>':`<span style="opacity:.75">نشط ${ago(p.lastSeen)}</span>`}<br>
+      ${p.active?'<span style="color:#4ade80">● نشط الآن</span>':`<span style="opacity:.75">نشط ${ago(p.lastSeen)}</span>`}<br>
       <small>الجهاز: ${esc(p.device?p.device.label:'')} — آخر ظهور: ${fmtTime(p.lastSeen)} — دخل ${p.count} مرة<br>
       IP: ${esc(p.ip)}</small></span></div>`).join('')+
-    `<p style="opacity:.65"><small>السجل بيتصفر مع إعادة نشر الموقع على الاستضافة المجانية.</small></p>`;
+    `<p style="opacity:.65"><small>قد يُصفَّر السجل عند إعادة نشر الموقع على الخطة المجانية.</small></p>`;
 }
 function closeVisitors(){$('#visitorsModal').classList.remove('open');clearInterval(visitorsTimer)}
 async function login(){
   const r=await fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({password:$('#adminPass').value})});
   if(r.ok){admin=true;setAdminBtn();
-    closeLogin();toast('أهلاً يا أدمن ✅');
+    closeLogin();toast('مرحباً بك في لوحة الأدمن ✅');
     current?renderFolder():renderHome();}
-  else toast('كلمة السر غلط ❌');
+  else toast('كلمة السر غير صحيحة ❌');
 }
 $('#fileInput').addEventListener('change',async e=>{
   const file=e.target.files[0]; if(!file||!current)return;
-  toast('جاري رفع الملف... ⏳');
+  toast('جارٍ رفع الملف… ⏳');
   const form=new FormData(); form.append('file',file);
   const dest=(document.getElementById('destSelect')||{}).value||'';
   const url=`/api/admin/upload?subject=${encodeURIComponent(current.subjectId)}&path=${encodeURIComponent(JSON.stringify(current.path))}${dest?'&dest='+encodeURIComponent(dest):''}`;
   const r=await fetch(url,{method:'POST',body:form});
   const data=await r.json().catch(()=>({}));
-  if(r.ok){toast(data.warning?('اترفع ✅ '+data.warning):'اترفع واتحفظ بنجاح ✅');await load();openSubject(current.subjectId,current.path);}
-  else toast('الرفع فشل: '+(data.error||r.status));
+  if(r.ok){toast(data.warning?('تم الرفع ✅ '+data.warning):'تم رفع الملف وحفظه بنجاح ✅');await load();openSubject(current.subjectId,current.path);}
+  else toast('تعذّر الرفع: '+(data.error||r.status));
   e.target.value='';
 });
 async function newFolder(){
-  const name=prompt('اسم الفولدر الجديد:'); if(!name)return;
+  const name=prompt('اسم المجلد الجديد:'); if(!name)return;
   const r=await fetch('/api/admin/folder',{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({subject:current.subjectId,path:current.path,name})});
-  if(r.ok){toast('اتعمل الفولدر ✅');const keep={...current};await load();openSubject(keep.subjectId,keep.path);}
-  else toast('فشل إنشاء الفولدر ❌');
+  if(r.ok){toast('تم إنشاء المجلد ✅');const keep={...current};await load();openSubject(keep.subjectId,keep.path);}
+  else toast('تعذّر إنشاء المجلد ❌');
 }
 async function deleteFile(key){
-  if(!confirm('متأكد إنك عايز تمسح الملف ده من الموقع؟'))return;
+  if(!confirm('هل أنت متأكد من حذف هذا الملف من الموقع؟'))return;
   const r=await fetch('/api/admin/file/'+key,{method:'DELETE'});
-  if(r.ok){toast('اتمسح ✅');const keep={...current};await load();openSubject(keep.subjectId,keep.path);}
-  else toast('المسح فشل ❌');
+  if(r.ok){toast('تم حذف الملف ✅');const keep={...current};await load();openSubject(keep.subjectId,keep.path);}
+  else toast('تعذّر حذف الملف ❌');
 }
 // ---- access codes (per-person, with expiry) ----
 document.addEventListener('click',e=>{if(e.target.closest('#codesBtn'))showCodes()});
@@ -651,27 +653,27 @@ function toggleCustomDays(){
 }
 async function showCodes(){openModalAnimated('codesModal');await refreshCodes()}
 function closeCodes(){closeModalAnimated('codesModal')}
-const statusLabel={active:'شغال',expired:'منتهي',revoked:'ملغي'};
+const statusLabel={active:'فعّال',expired:'منتهي',revoked:'ملغي'};
 function remaining(c){
   if(c.status!=='active')return '';
   if(!c.expires_at)return ' — ♾️ مدى الحياة';
   const d=Math.ceil((Date.parse(c.expires_at)-Date.now())/86400000);
-  return ` — فاضل ${d} يوم`;
+  return ` — متبقٍّ ${d} يوم`;
 }
 async function refreshCodes(){
   const list=$('#codesList');
   const r=await fetch('/api/admin/codes');
-  if(!r.ok){list.textContent='مش قادر أجيب الأكواد ❌';return}
+  if(!r.ok){list.textContent='تعذّر تحميل الأكواد ❌';return}
   const {codes}=await r.json();
-  if(!codes.length){list.innerHTML='<p>لسه معملتش أكواد. اعمل أول كود من فوق 👆</p>';return}
+  if(!codes.length){list.innerHTML='<p>لا توجد أكواد بعد. أنشئ أول كود من الأعلى 👆</p>';return}
   list.innerHTML=[...codes].reverse().map(c=>`<div class="row" style="align-items:flex-start">
     <span class="ic">${icon('lock')}</span>
     <span style="flex:1">
       <span class="codeval">${esc(c.code)}</span>
       <span class="badge ${c.status}">${statusLabel[c.status]}</span>${remaining(c)}<br>
-      <small>${c.label?'لـ: '+esc(c.label)+' — ':''}المدة: ${c.expires_at?c.days+' يوم':'♾️ مدى الحياة'}<br>
-      اتعمل: ${fmtTime(c.created_at)} — ${c.expires_at?'ينتهي: '+fmtTime(c.expires_at):'مش بينتهي (لحد ما تلغيه)'}<br>
-      دخل بيه ${c.use_count||0} مرة${c.last_used_at?' — آخر استخدام: '+fmtTime(c.last_used_at)+(c.last_used_by?' بواسطة '+esc(c.last_used_by):''):''}</small>
+      <small>${c.label?'لـ: '+esc(c.label)+' — ':''}المدة: ${c.expires_at?c.days+' يوماً':'♾️ مدى الحياة'}<br>
+      أُنشئ: ${fmtTime(c.created_at)} — ${c.expires_at?'ينتهي: '+fmtTime(c.expires_at):'لا ينتهي (حتى تلغيه)'}<br>
+      استُخدم ${c.use_count||0} مرة${c.last_used_at?' — آخر استخدام: '+fmtTime(c.last_used_at)+(c.last_used_by?' بواسطة '+esc(c.last_used_by):''):''}</small>
     </span>
     <span class="actions">
       <button class="iconbtn" onclick="copyCode('${esc(c.code)}')">نسخ</button>
@@ -684,31 +686,31 @@ function fillRandomCode(){
   let out='';const buf=new Uint32Array(10);crypto.getRandomValues(buf);
   for(let i=0;i<10;i++)out+=chars[buf[i]%chars.length];
   $('#codeCustom').value='Znu-'+out;
-  toast('اتولد كود عشوائي 🎲 دوس إنشاء عشان يتحفظ');
+  toast('تم توليد كود عشوائي 🎲 اضغط «إنشاء» لحفظه');
 }
 async function createCode(){
   const sel=$('#codeDays').value;
   const days=sel==='lifetime'?'lifetime':(sel==='custom'?Number($('#codeCustomDays').value):Number(sel));
-  if(days!=='lifetime'&&(!Number.isInteger(days)||days<1||days>3650)){toast('اكتب عدد أيام صحيح من 1 لـ 3650');return}
+  if(days!=='lifetime'&&(!Number.isInteger(days)||days<1||days>3650)){toast('اكتب عدد أيام صحيحاً من 1 إلى 3650');return}
   const r=await fetch('/api/admin/codes',{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({label:$('#codeLabel').value.trim(),days,code:$('#codeCustom').value.trim()})});
   const d=await r.json().catch(()=>({}));
-  if(r.ok){toast('اتعمل الكود ✅ '+d.code.code);$('#codeLabel').value='';$('#codeCustom').value='';await refreshCodes();}
-  else toast('فشل إنشاء الكود: '+(d.error||r.status));
+  if(r.ok){toast('تم إنشاء الكود ✅ '+d.code.code);$('#codeLabel').value='';$('#codeCustom').value='';await refreshCodes();}
+  else toast('تعذّر إنشاء الكود: '+(d.error||r.status));
 }
 function copyCode(code){
-  if(navigator.clipboard)navigator.clipboard.writeText(code).then(()=>toast('اتنسخ الكود ✅'));
+  if(navigator.clipboard)navigator.clipboard.writeText(code).then(()=>toast('تم نسخ الكود ✅'));
   else toast(code);
 }
 async function revokeCode(id){
-  if(!confirm('متأكد إنك عايز تلغي الكود ده؟ اللي معاه مش هيقدر يدخل بيه تاني.'))return;
+  if(!confirm('هل أنت متأكد من إلغاء هذا الكود؟ لن يستطيع صاحبه الدخول به مرة أخرى.'))return;
   const r=await fetch('/api/admin/codes/'+id+'/revoke',{method:'POST'});
-  if(r.ok){toast('اتلغى الكود ✅');await refreshCodes();}else toast('الإلغاء فشل ❌');
+  if(r.ok){toast('تم إلغاء الكود ✅');await refreshCodes();}else toast('تعذّر إلغاء الكود ❌');
 }
 async function deleteCode(id){
-  if(!confirm('متأكد إنك عايز تمسح الكود ده نهائياً؟'))return;
+  if(!confirm('هل أنت متأكد من حذف هذا الكود نهائياً؟'))return;
   const r=await fetch('/api/admin/codes/'+id,{method:'DELETE'});
-  if(r.ok){toast('اتمسح الكود ✅');await refreshCodes();}else toast('المسح فشل ❌');
+  if(r.ok){toast('تم حذف الكود ✅');await refreshCodes();}else toast('تعذّر حذف الملف ❌');
 }
 load();
 </script>
